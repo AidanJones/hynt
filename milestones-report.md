@@ -1,5 +1,7 @@
 # Events, religion, territorial extent and focus — 15 November 2026
 
+**Current status, 22 November:** the 16 November identity refresh yields 1,444 entities, 112 alias groups and 1,525 temporal pairs while preserving all polity geometries and dates. The counts describing the four-correction pass below are historical. See [the subsequent review](review-pass-2026-11-16.md), [current verification](verification.md) and [the spatial/subyear proposal](SPREAD_STORAGE_DESIGN.md).
+
 ## Events and independently dated campaigns
 
 Five selected events, two dated campaigns and two cited political relations are available. In 1066, Fulford, Stamford Bridge, Pevensey and Hastings can be explored on an intra-year day slider with playback. The Yorkshire route uses the 18 September Riccall anchorage, 20 September Fulford battle and 25 September Stamford Bridge battle; William’s route uses 28 September Pevensey, 1 October Hastings camp and 14 October battle. English Heritage/Historic England sources date each anchor. Interpolation is illustrative, not a surveyed itinerary or measured speed.

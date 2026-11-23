@@ -1,0 +1,769 @@
+{
+  "sources": {
+    "uis-maths-framework": {
+      "title": "Global Proficiency Framework — Mathematics",
+      "author": "UNESCO Institute for Statistics, 2020",
+      "url": "https://www.uis.unesco.org/en/publication/global-proficiency-framework-gpf-mathematics",
+      "locator": "Global framework for mathematical learning. Context for a modern availability assumption, not a survey of presence in every locality."
+    },
+    "uis-reading-framework": {
+      "title": "Global Proficiency Framework for Reading, December 2020",
+      "author": "UNESCO Institute for Statistics, 2020",
+      "url": "https://www.uis.unesco.org/sites/default/files/medias/fichiers/2025/02/Global-Proficiency-Framework-Reading%20%281%29.pdf",
+      "locator": "Grades 1–9 reading framework, December 2020. Context for written knowledge in modern education, not proof of universal literacy or local adoption dates."
+    },
+    "mactutor-nine-chapters": {
+      "title": "Nine Chapters on the Mathematical Art",
+      "author": "J. J. O’Connor and E. F. Robertson, University of St Andrews",
+      "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Nine_chapters/",
+      "locator": "Practical mathematical subjects and Liu Hui’s commentary of 263 CE."
+    },
+    "mactutor-euclid": {
+      "title": "Euclid of Alexandria",
+      "author": "J. J. O’Connor and E. F. Robertson, University of St Andrews",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Euclid/",
+      "locator": "Alexandrian teaching, the Elements and uncertain biographical chronology."
+    },
+    "mactutor-arithmetic-transmission": {
+      "title": "The Arabic numeral system",
+      "author": "J. J. O’Connor and E. F. Robertson, University of St Andrews",
+      "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Arabic_numerals/",
+      "locator": "Indian, eastern Arabic and western Arabic traditions; several arithmetic systems coexisted in the eleventh century."
+    },
+    "danna-arithmetic": {
+      "title": "The Spread of Hindu-Arabic Numerals in the European Tradition of Practical Arithmetic",
+      "author": "Raffaele Danna, University of Cambridge, doctoral thesis, 2020",
+      "url": "https://www.repository.cam.ac.uk/items/3f47eb18-93fd-40b0-9dba-3917c8a0f19d",
+      "locator": "Public abstract: Italian merchant adoption in the thirteenth century and widespread European diffusion by the end of the sixteenth; the full thesis was not consulted."
+    },
+    "mactutor-maya": {
+      "title": "Mayan mathematics",
+      "author": "J. J. O’Connor and E. F. Robertson, University of St Andrews",
+      "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Mayan_mathematics/",
+      "locator": "Independent Maya numerical and calendrical traditions; regional model uses a conservative Classic-period endpoint, not an invention date."
+    }
+  },
+  "coverage": [
+    {
+      "id": "modern-mathematics",
+      "package": "mathematics",
+      "name": "Modern mathematical knowledge · broad availability",
+      "basis": "regional assumption",
+      "scope": {
+        "kind": "world-land"
+      },
+      "from_year": 2021,
+      "through_year": 2026,
+      "date_label": "Modern baseline · 2021–2026",
+      "components": [
+        "arithmetic",
+        "measurement",
+        "geometry"
+      ],
+      "meaning": "Regional availability of foundational mathematical knowledge",
+      "summary": "Foundational mathematics is treated as broadly available across the modern world. This is an explicit atlas assumption, not a measured proficiency rate or a claim about every settlement.",
+      "assumption": "The 2020 UNESCO framework provides educational context; worldwide availability is the atlas's modelling choice. Shading uses all present-day land cells as a coarse regional display, including uninhabited land. It does not establish knowledge in every locality, equal access, universal proficiency, or the first arrival of mathematics. The 2021 start is a display benchmark after the framework, not a historical diffusion event. Retained only through the atlas's 2026 endpoint.",
+      "sources": [
+        "uis-maths-framework"
+      ]
+    },
+    {
+      "id": "modern-writing",
+      "package": "writing",
+      "name": "Modern written knowledge · broad availability",
+      "basis": "regional assumption",
+      "scope": {
+        "kind": "world-land"
+      },
+      "from_year": 2021,
+      "through_year": 2026,
+      "date_label": "Modern baseline · 2021–2026",
+      "components": [
+        "written communication",
+        "reading and teaching"
+      ],
+      "meaning": "Regional availability of written knowledge",
+      "summary": "Written communication is treated as broadly available across the modern world. This is an explicit atlas assumption, not universal literacy or evidence that every language has a written tradition.",
+      "assumption": "The December 2020 UNESCO reading framework provides educational context; worldwide availability is the atlas's modelling choice. All present-day land cells provide a coarse regional display, including uninhabited land. Shading does not measure local literacy, equal access, or the first arrival of writing. The 2021 start is a display benchmark, not an adoption date. Retained only through the atlas's 2026 endpoint.",
+      "sources": [
+        "uis-reading-framework"
+      ]
+    },
+    {
+      "id": "math-region-nile",
+      "package": "mathematics",
+      "name": "Nile valley calculation",
+      "basis": "regional assumption",
+      "scope": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                29.0,
+                23.0
+              ],
+              [
+                33.5,
+                23.0
+              ],
+              [
+                33.5,
+                31.5
+              ],
+              [
+                29.0,
+                31.5
+              ],
+              [
+                29.0,
+                23.0
+              ]
+            ]
+          ]
+        }
+      },
+      "from_year": -1850,
+      "through_year": 2026,
+      "date_label": "Regional milestone · 1850 BCE",
+      "components": [
+        "arithmetic",
+        "measurement"
+      ],
+      "meaning": "Likely regional availability within a selected mathematical tradition",
+      "summary": "The Moscow papyrus supports Egyptian mathematical practice. The valley footprint is a regional-contact assumption around that tradition.",
+      "assumption": "Original schematic contact envelope, clipped to present-day land and indexed by overlapping cells. The source supports the named tradition; exact boundaries and uniform adoption are atlas assumptions. The milestone is a conservative display date, not first invention or local arrival. Coverage is retained as a hypothesis through 2026, not proof of uninterrupted teaching or equal access. Blank regions are research gaps, including other independent traditions.",
+      "sources": [
+        "ou-egyptian-maths"
+      ]
+    },
+    {
+      "id": "math-region-mesopotamia",
+      "package": "mathematics",
+      "name": "Mesopotamian calculation",
+      "basis": "regional assumption",
+      "scope": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                42.0,
+                29.0
+              ],
+              [
+                49.0,
+                29.0
+              ],
+              [
+                49.0,
+                36.0
+              ],
+              [
+                42.0,
+                36.0
+              ],
+              [
+                42.0,
+                29.0
+              ]
+            ]
+          ]
+        }
+      },
+      "from_year": -1600,
+      "through_year": 2026,
+      "date_label": "Regional milestone · 1600 BCE",
+      "components": [
+        "arithmetic",
+        "geometry"
+      ],
+      "meaning": "Likely regional availability within a selected mathematical tradition",
+      "summary": "Old Babylonian calculation supports a mathematical tradition. This regional footprint starts after the selected tablet’s latest possible year.",
+      "assumption": "Original schematic contact envelope, clipped to present-day land and indexed by overlapping cells. The source supports the named tradition; exact boundaries and uniform adoption are atlas assumptions. The milestone is a conservative display date, not first invention or local arrival. Coverage is retained as a hypothesis through 2026, not proof of uninterrupted teaching or equal access. Blank regions are research gaps, including other independent traditions.",
+      "sources": [
+        "fowler-robson-ybc"
+      ]
+    },
+    {
+      "id": "math-region-hellenistic",
+      "package": "mathematics",
+      "name": "Eastern Mediterranean geometry",
+      "basis": "regional assumption",
+      "scope": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                36.0,
+                34.0
+              ],
+              [
+                36.0,
+                29.0
+              ],
+              [
+                29.0,
+                29.0
+              ],
+              [
+                29.0,
+                33.0
+              ],
+              [
+                22.0,
+                33.0
+              ],
+              [
+                22.0,
+                41.0
+              ],
+              [
+                30.0,
+                41.0
+              ],
+              [
+                30.0,
+                34.0
+              ],
+              [
+                36.0,
+                34.0
+              ]
+            ]
+          ]
+        }
+      },
+      "from_year": -250,
+      "through_year": 2026,
+      "date_label": "Regional milestone · 250 BCE",
+      "components": [
+        "geometry",
+        "mathematical teaching"
+      ],
+      "meaning": "Likely regional availability within a selected mathematical tradition",
+      "summary": "Alexandrian geometry provides a scholarly anchor. The connected eastern Mediterranean footprint is a hypothesis, not a measured adoption boundary; the display date is deliberately later than Euclid’s conventional period.",
+      "assumption": "Original schematic contact envelope, clipped to present-day land and indexed by overlapping cells. The source supports the named tradition; exact boundaries and uniform adoption are atlas assumptions. The milestone is a conservative display date, not first invention or local arrival. Coverage is retained as a hypothesis through 2026, not proof of uninterrupted teaching or equal access. Blank regions are research gaps, including other independent traditions.",
+      "sources": [
+        "mactutor-euclid"
+      ]
+    },
+    {
+      "id": "math-region-china",
+      "package": "mathematics",
+      "name": "Chinese practical mathematics",
+      "basis": "regional assumption",
+      "scope": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                104.0,
+                27.0
+              ],
+              [
+                121.0,
+                27.0
+              ],
+              [
+                121.0,
+                40.0
+              ],
+              [
+                104.0,
+                40.0
+              ],
+              [
+                104.0,
+                27.0
+              ]
+            ]
+          ]
+        }
+      },
+      "from_year": 263,
+      "through_year": 2026,
+      "date_label": "Regional milestone · 263 CE",
+      "components": [
+        "arithmetic",
+        "surveying",
+        "geometry"
+      ],
+      "meaning": "Likely regional availability within a selected mathematical tradition",
+      "summary": "The Nine Chapters tradition and Liu Hui’s dated commentary support mathematical scholarship. The footprint represents a hypothesised broad contact region, not all of historical China.",
+      "assumption": "Original schematic contact envelope, clipped to present-day land and indexed by overlapping cells. The source supports the named tradition; exact boundaries and uniform adoption are atlas assumptions. The milestone is a conservative display date, not first invention or local arrival. Coverage is retained as a hypothesis through 2026, not proof of uninterrupted teaching or equal access. Blank regions are research gaps, including other independent traditions.",
+      "sources": [
+        "mactutor-nine-chapters"
+      ]
+    },
+    {
+      "id": "math-region-india",
+      "package": "mathematics",
+      "name": "Northwestern and central Indian mathematics",
+      "basis": "regional assumption",
+      "scope": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                68.0,
+                20.0
+              ],
+              [
+                80.0,
+                20.0
+              ],
+              [
+                80.0,
+                30.0
+              ],
+              [
+                68.0,
+                30.0
+              ],
+              [
+                68.0,
+                20.0
+              ]
+            ]
+          ]
+        }
+      },
+      "from_year": 628,
+      "through_year": 2026,
+      "date_label": "Regional milestone · 628 CE",
+      "components": [
+        "arithmetic",
+        "geometry",
+        "mathematical astronomy"
+      ],
+      "meaning": "Likely regional availability within a selected mathematical tradition",
+      "summary": "Brahmagupta’s dated work and mathematical centres support this regional scholarship model. It does not imply that mathematics began in India in 628.",
+      "assumption": "Original schematic contact envelope, clipped to present-day land and indexed by overlapping cells. The source supports the named tradition; exact boundaries and uniform adoption are atlas assumptions. The milestone is a conservative display date, not first invention or local arrival. Coverage is retained as a hypothesis through 2026, not proof of uninterrupted teaching or equal access. Blank regions are research gaps, including other independent traditions.",
+      "sources": [
+        "mactutor-brahmagupta"
+      ]
+    },
+    {
+      "id": "math-region-maya",
+      "package": "mathematics",
+      "name": "Maya calculation and calendars",
+      "basis": "regional assumption",
+      "scope": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -93.0,
+                14.0
+              ],
+              [
+                -87.0,
+                14.0
+              ],
+              [
+                -87.0,
+                21.5
+              ],
+              [
+                -93.0,
+                21.5
+              ],
+              [
+                -93.0,
+                14.0
+              ]
+            ]
+          ]
+        }
+      },
+      "from_year": 900,
+      "through_year": 2026,
+      "date_label": "Regional milestone · 900 CE",
+      "components": [
+        "arithmetic",
+        "calendrical calculation"
+      ],
+      "meaning": "Likely regional availability within a selected mathematical tradition",
+      "summary": "Maya numerical traditions developed independently. The conservative display milestone uses the late Classic period, not first invention or a transfer from Eurasia.",
+      "assumption": "Original schematic contact envelope, clipped to present-day land and indexed by overlapping cells. The source supports the named tradition; exact boundaries and uniform adoption are atlas assumptions. The milestone is a conservative display date, not first invention or local arrival. Coverage is retained as a hypothesis through 2026, not proof of uninterrupted teaching or equal access. Blank regions are research gaps, including other independent traditions.",
+      "sources": [
+        "mactutor-maya"
+      ]
+    },
+    {
+      "id": "math-region-arabic-east",
+      "package": "mathematics",
+      "name": "Eastern Arabic mathematical networks",
+      "basis": "regional assumption",
+      "scope": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                35.0,
+                28.0
+              ],
+              [
+                65.0,
+                28.0
+              ],
+              [
+                65.0,
+                40.0
+              ],
+              [
+                35.0,
+                40.0
+              ],
+              [
+                35.0,
+                28.0
+              ]
+            ]
+          ]
+        }
+      },
+      "from_year": 1000,
+      "through_year": 2026,
+      "date_label": "Regional milestone · 1000 CE",
+      "components": [
+        "arithmetic",
+        "geometry",
+        "mathematical astronomy"
+      ],
+      "meaning": "Likely regional availability within a selected mathematical tradition",
+      "summary": "Several mathematical traditions and reckoning systems circulated. This selected contact envelope does not represent a single uniform numeral system.",
+      "assumption": "Original schematic contact envelope, clipped to present-day land and indexed by overlapping cells. The source supports the named tradition; exact boundaries and uniform adoption are atlas assumptions. The milestone is a conservative display date, not first invention or local arrival. Coverage is retained as a hypothesis through 2026, not proof of uninterrupted teaching or equal access. Blank regions are research gaps, including other independent traditions.",
+      "sources": [
+        "mactutor-arithmetic-transmission"
+      ]
+    },
+    {
+      "id": "math-region-arabic-west",
+      "package": "mathematics",
+      "name": "North African and Iberian mathematical networks",
+      "basis": "regional assumption",
+      "scope": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                14.0,
+                37.0
+              ],
+              [
+                14.0,
+                30.0
+              ],
+              [
+                -10.0,
+                30.0
+              ],
+              [
+                -10.0,
+                36.0
+              ],
+              [
+                -10.0,
+                37.0
+              ],
+              [
+                -10.0,
+                42.0
+              ],
+              [
+                0.0,
+                42.0
+              ],
+              [
+                0.0,
+                37.0
+              ],
+              [
+                14.0,
+                37.0
+              ]
+            ]
+          ]
+        }
+      },
+      "from_year": 1200,
+      "through_year": 2026,
+      "date_label": "Regional milestone · 1200 CE",
+      "components": [
+        "arithmetic",
+        "written calculation"
+      ],
+      "meaning": "Likely regional availability within a selected mathematical tradition",
+      "summary": "Western Arabic transmission provides context for a North African and Iberian contact footprint. The 1200 milestone is a conservative display choice, not first mathematics in these regions.",
+      "assumption": "Original schematic contact envelope, clipped to present-day land and indexed by overlapping cells. The source supports the named tradition; exact boundaries and uniform adoption are atlas assumptions. The milestone is a conservative display date, not first invention or local arrival. Coverage is retained as a hypothesis through 2026, not proof of uninterrupted teaching or equal access. Blank regions are research gaps, including other independent traditions.",
+      "sources": [
+        "mactutor-arithmetic-transmission"
+      ]
+    },
+    {
+      "id": "math-region-italy",
+      "package": "mathematics",
+      "name": "Italian merchant arithmetic",
+      "basis": "regional assumption",
+      "scope": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                7.0,
+                37.0
+              ],
+              [
+                18.0,
+                37.0
+              ],
+              [
+                18.0,
+                47.0
+              ],
+              [
+                7.0,
+                47.0
+              ],
+              [
+                7.0,
+                37.0
+              ]
+            ]
+          ]
+        }
+      },
+      "from_year": 1300,
+      "through_year": 2026,
+      "date_label": "Regional milestone · 1300 CE",
+      "components": [
+        "commercial arithmetic",
+        "fractions"
+      ],
+      "meaning": "Likely regional availability within a selected mathematical tradition",
+      "summary": "Research identifies thirteenth-century merchant adoption. The display begins at the interval’s end and uses a schematic Italian region.",
+      "assumption": "Original schematic contact envelope, clipped to present-day land and indexed by overlapping cells. The source supports the named tradition; exact boundaries and uniform adoption are atlas assumptions. The milestone is a conservative display date, not first invention or local arrival. Coverage is retained as a hypothesis through 2026, not proof of uninterrupted teaching or equal access. Blank regions are research gaps, including other independent traditions.",
+      "sources": [
+        "danna-arithmetic"
+      ]
+    },
+    {
+      "id": "math-region-western-europe",
+      "package": "mathematics",
+      "name": "Western European practical arithmetic",
+      "basis": "regional assumption",
+      "scope": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -11.0,
+                36.0
+              ],
+              [
+                19.0,
+                36.0
+              ],
+              [
+                19.0,
+                59.0
+              ],
+              [
+                -11.0,
+                59.0
+              ],
+              [
+                -11.0,
+                36.0
+              ]
+            ]
+          ]
+        }
+      },
+      "from_year": 1600,
+      "through_year": 2026,
+      "date_label": "Regional milestone · 1600 CE",
+      "components": [
+        "commercial arithmetic",
+        "written calculation"
+      ],
+      "meaning": "Likely regional availability within a selected mathematical tradition",
+      "summary": "The research places widespread diffusion by the end of the sixteenth century. This records one arithmetic tradition, not the arrival of all mathematics in Europe.",
+      "assumption": "Original schematic contact envelope, clipped to present-day land and indexed by overlapping cells. The source supports the named tradition; exact boundaries and uniform adoption are atlas assumptions. The milestone is a conservative display date, not first invention or local arrival. Coverage is retained as a hypothesis through 2026, not proof of uninterrupted teaching or equal access. Blank regions are research gaps, including other independent traditions.",
+      "sources": [
+        "danna-arithmetic"
+      ]
+    },
+    {
+      "id": "math-region-new-england",
+      "package": "mathematics",
+      "name": "New England navigation, surveying and teaching",
+      "basis": "regional assumption",
+      "scope": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -69.5,
+                41.0
+              ],
+              [
+                -69.5,
+                45.0
+              ],
+              [
+                -73.5,
+                45.0
+              ],
+              [
+                -73.5,
+                41.0
+              ],
+              [
+                -69.5,
+                41.0
+              ]
+            ]
+          ]
+        }
+      },
+      "from_year": 1650,
+      "through_year": 2026,
+      "date_label": "Regional milestone · 1650 CE",
+      "components": [
+        "navigation",
+        "surveying",
+        "calculation"
+      ],
+      "meaning": "Likely regional availability of selected mathematical practices",
+      "summary": "Harvard’s early teaching and the colony’s mathematical navigation and surveying support regional availability. The mid-century footprint is a contact model, not a first-arrival claim.",
+      "assumption": "Original schematic regional envelope, clipped to present-day land and indexed by overlapping cells. The references support mathematical practices, not these exact boundaries or universal adoption. Availability is retained forward as a hypothesis; this does not assert that an institution, empire, curriculum or accounting system survived unchanged. The model does not establish a first-arrival date, compulsory education, or mathematical absence outside this region. Indigenous knowledge did not depend on European arrival.",
+      "sources": [
+        "harvard-colonial-maths"
+      ]
+    },
+    {
+      "id": "math-region-atlantic-america",
+      "package": "mathematics",
+      "name": "Atlantic North American practical mathematics",
+      "basis": "regional assumption",
+      "scope": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -70.0,
+                31.0
+              ],
+              [
+                -70.0,
+                41.0
+              ],
+              [
+                -82.0,
+                41.0
+              ],
+              [
+                -82.0,
+                31.0
+              ],
+              [
+                -70.0,
+                31.0
+              ]
+            ]
+          ]
+        }
+      },
+      "from_year": 1750,
+      "through_year": 2026,
+      "date_label": "Regional milestone · 1750 CE",
+      "components": [
+        "geometry",
+        "trigonometry",
+        "surveying",
+        "calculation"
+      ],
+      "meaning": "Likely regional availability of selected mathematical practices",
+      "summary": "Surviving exercises and institutional teaching document mathematics before 1771. This model extends regional availability along selected Atlantic colonial connections; it does not label the entire American continent as uniformly educated.",
+      "assumption": "Original schematic regional envelope, clipped to present-day land and indexed by overlapping cells. The references support mathematical practices, not these exact boundaries or universal adoption. Availability is retained forward as a hypothesis; this does not assert that an institution, empire, curriculum or accounting system survived unchanged. The model does not establish a first-arrival date, compulsory education, or mathematical absence outside this region. Indigenous knowledge did not depend on European arrival.",
+      "sources": [
+        "loc-washington-maths",
+        "harvard-colonial-maths"
+      ]
+    },
+    {
+      "id": "math-region-andes",
+      "package": "mathematics",
+      "name": "Andean numerical accounting",
+      "basis": "regional assumption",
+      "scope": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -67.0,
+                -19.0
+              ],
+              [
+                -67.0,
+                -4.0
+              ],
+              [
+                -79.0,
+                -4.0
+              ],
+              [
+                -79.0,
+                -19.0
+              ],
+              [
+                -67.0,
+                -19.0
+              ]
+            ]
+          ]
+        }
+      },
+      "from_year": 1500,
+      "through_year": 2026,
+      "date_label": "Regional milestone · 1500 CE",
+      "components": [
+        "numerical accounting",
+        "tax and labour records"
+      ],
+      "meaning": "Likely regional availability of selected mathematical practices",
+      "summary": "The museum describes Inka quantitative administration over more than a century. This is an independent Indigenous mathematical tradition; the 1500 display milestone is inside that broad historical period, not the precise date of a particular khipu.",
+      "assumption": "Original schematic regional envelope, clipped to present-day land and indexed by overlapping cells. The references support mathematical practices, not these exact boundaries or universal adoption. Availability is retained forward as a hypothesis; this does not assert that an institution, empire, curriculum or accounting system survived unchanged. The model does not establish a first-arrival date, compulsory education, or mathematical absence outside this region. Indigenous knowledge did not depend on European arrival.",
+      "sources": [
+        "smithsonian-inka-khipu"
+      ]
+    }
+  ]
+}

@@ -33,14 +33,28 @@ def test_inference_uses_latest_date_dated_borders_and_never_recurses():
 
 
 def test_actual_ledger_references_real_facts_cells_and_preserves_sources():
+    import gzip
     data=json.loads((ROOT/'atlas/data/technology-regions.json').read_text(encoding='utf-8'))
     tech=load_curated();records={a['id']:a for a in tech['attestations']}
-    cells={c['id'] for c in data['cells']['features']}
-    assert len(data['direct'])==len(records)
-    for fact in data['direct']:
-        assert fact['cell'] in cells and fact['attestation'] in records
-    for model in data['inferred']:
-        assert model['year']==records[model['attestation']]['date_to']
-        assert set(model['cells'])<=cells
-        assert model['polity']['from']<=model['year']<model['polity']['to']
-        assert model['source']=='cliopatria'
+    read=lambda p:json.loads(gzip.decompress((ROOT/'atlas'/p['url']).read_bytes()))
+    cells={c['id'] for c in read(data['grid']['index'])}
+    targets=read(data['cell_sets'])
+    direct=[]
+    for pack in data['packages']:
+        payload=read(pack)
+        for claim in payload['claims']:
+            if claim.get('target'):assert set(targets[claim['target']])<=cells
+            if claim.get('coverage_id'):
+                coverage=next(c for c in tech['coverage'] if c['id']==claim['coverage_id'])
+                assert claim['sources']==coverage['sources'] and claim['technology']==coverage['package']
+                assert claim['basis']==coverage['basis'] and claim['effective_from']<claim['valid_to']
+                continue
+            assert claim['evidence'] in records and claim['sources']
+            if claim['basis']=='direct':direct.append(claim)
+            elif claim['basis']=='polity assumption':
+                assert claim['source_year']==records[claim['evidence']]['date_to']
+                assert claim['polity']['from']<=claim['source_year']<claim['polity']['to']
+                assert claim['source']=='cliopatria'
+            else:
+                assert claim['radius_km']==100 and shape(claim['display_geometry']).is_valid
+    assert len(direct)==len(records)

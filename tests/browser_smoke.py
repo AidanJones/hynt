@@ -25,7 +25,7 @@ with sync_playwright() as p:
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     started = time.monotonic()
-    page.goto(URL, wait_until='networkidle')
+    page.goto(URL+'/#y=117&l=polity,britain', wait_until='networkidle')
     page.wait_for_function('window.atlas?.map.loaded()', timeout=60000)
     first_view_seconds = time.monotonic() - started
     results = []

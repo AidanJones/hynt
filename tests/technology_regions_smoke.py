@@ -13,7 +13,7 @@ with sync_playwright() as p:
     page.goto(URL+'/#y=117&t=writing&tc=polity&l=technology',wait_until='networkidle')
     page.wait_for_function('window.atlas?.map.loaded()',timeout=60000)
     assert 'inferred only' in page.locator('#technology-region-count').inner_text()
-    page.locator('#technology-regional-controls details>summary').click()
+    page.get_by_text('Map-cell evidence & research gaps',exact=True).click()
     page.locator('#technology-area').fill('Europe')
     page.locator('#technology-research').select_option('inferred')
     page.locator('#technology-region-list button').first.click()
@@ -29,7 +29,7 @@ with sync_playwright() as p:
     page.locator('#technology-package').select_option('mathematics')
     page.locator('#year-input').fill('1700 BCE');page.locator('#year-input').press('Enter')
     assert page.locator('[data-attestation="math-ybc7289"]').count()==1
-    page.locator('#technology-regional-controls details>summary').click()
+    page.get_by_text('Map-cell evidence & research gaps',exact=True).click()
     page.locator('#technology-area').fill('Africa');page.locator('#technology-research').select_option('direct')
     page.locator('#technology-region-list button').first.click()
     assert 'Moscow Mathematical Papyrus' in page.locator('#details').inner_text()
@@ -39,6 +39,8 @@ with sync_playwright() as p:
     page.locator('#details .close').click()
     page.locator('#technology-coverage').select_option('off')
     assert page.locator('#technology-regional-controls').is_hidden()
+    page.locator('#technology-coverage').select_option('evidence')
+    page.wait_for_function('window.atlas.map.querySourceFeatures("technology-regions").length>0')
     assert not errors,errors
     print('Regional technology desktop/mobile, chronology, assumptions, citations and reload passed.')
     browser.close()

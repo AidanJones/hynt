@@ -1,4 +1,4 @@
-.PHONY: data test technologies technology-regions britain migrations audit cultures
+.PHONY: data test technologies technology-regions britain migrations audit cultures storage-study cell-pilot trade-routes
 data:
 	python -m pipeline.build
 test:
@@ -15,3 +15,9 @@ audit:
 	python -m pipeline.audit
 cultures:
 	python -m pipeline.cultures
+storage-study:
+	python -m pipeline.storage_study
+cell-pilot:
+	python -m pipeline.cell_pilot
+trade-routes:
+	python -m pipeline.trade_routes

@@ -1,6 +1,14 @@
 # Technology and knowledge layer
 
-## Coverage expansion
+## Current implementation
+
+The default is now inferred reach, with evidence available through map clicks and a separate evidence-only mode. [TRADE_ROUTES_AND_REACH.md](TRADE_ROUTES_AND_REACH.md) records local/route assumptions and the independent historical route catalogue.
+
+Updated 22 November 2026: **seven packages, 32 attestations, 28 source references and two cited connections**. Packages are farming/herding, ironworking, mathematics, algebra, printing, writing and paper. [Regional coverage](MAP_CELLS_AND_TIME.md) now uses 8,412 S2 land cells, sparse claims and optional polity assumptions. Local navigation includes **Explore technology spread**, first/previous/next evidence-date buttons, a package-start action, day navigation and download retry. See [usability QA](technology-usability-report.md) and [behaviour scenarios](tests/BEHAVIOURS.md). These changes remain unpublished.
+
+The source inputs are `pipeline/curated/technologies.json`, `technology-expansion.json` and `technology-regional.json`. `python -m pipeline.technologies` merges and validates them. The global timeline now supports optional day navigation with Gregorian/Julian calendar conversion, retaining source precision. The [original proposal](SPREAD_STORAGE_DESIGN.md) and [implementation guide](MAP_CELLS_AND_TIME.md) distinguish the design history from the migrated schema. The sections below describe earlier increments, with their original counts.
+
+## Coverage expansion on 15 November 2026
 
 The selection now has **six packages, 23 attestations and 19 source references**. Writing and paper join farming, ironworking, algebra and printing. Added records cover New Guinea cultivation, Mexican maize/squash, Uruk records, Shang inscriptions, Welsh iron objects, Meroe production, Brahmagupta's work at Bhinmal, Cai Lun's traditional report and an Egyptian paper object. These add regional evidence, not new unsupported transmission arrows.
 
@@ -21,6 +29,6 @@ Added 15 November 2026. The original curated compilation is in `pipeline/curated
 
 ## Limits
 
-This is a small curated starting selection, not a global inventory or technology ranking. Africa, the Americas, South Asia and many independent traditions require expansion. Ironworking currently has two Levantine production-site examples and no claimed origin point. Agriculture outside the selected Middle East/European sequence, paper, writing, steel and advanced mathematical traditions remain unpopulated. Guns, Germs, and Steel is inspiration for the feature, not the sole authority for its evidence.
+This is a small curated selection, not a global inventory or technology ranking. Africa, the Americas, South Asia and many independent traditions still require expansion. The current selection includes writing, paper, mathematics, farming in New Guinea and Mexico, Welsh iron objects and Meroe production; it does not establish universally earliest invention or adoption dates. Steel is not yet a separate researched package. Guns, Germs, and Steel is inspiration for the feature, not the sole authority for its evidence.
 
 The Britain/Wales evidence layer is now implemented separately, with archaeological sites, metalwork, named rulers and community attestations. Its interpretation rules and starting selection are recorded in `PRE_ROMAN_BRITAIN.md` and Bead `hynt-britain`.

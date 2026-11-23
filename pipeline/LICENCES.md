@@ -4,6 +4,10 @@ Application code: repository MIT licence. Data licences are separate.
 
 ## Distributed
 
+- **Trade-route catalogue and exploratory reach:** original factual summaries, place anchors, schematic connectors and generated model footprints are CC0. Linked UNESCO, museum, government and scholarly publications retain their own rights; no source maps, images, article text or bulk route geometries are imported. Land clipping uses public-domain Natural Earth. Polity-derived hypotheses retain Cliopatria CC BY 4.0 attribution. HydroBASINS has not been imported; valley-aware inference needs a separate version-specific data review.
+
+- **S2 map-cell index:** generated using `s2sphere` 0.2.5 (MIT, Python pipeline dependency) and its pinned `future` dependency. No S2 library is added to the browser bundle. Cell IDs are mathematical geographic identifiers; displayed land-clipped geometry derives from public-domain Natural Earth. Sparse polity coverage retains Cliopatria CC BY 4.0 attribution, seed sources and original polity IDs. The original culture dataset remains separate GPL data and is not used to construct this grid.
+
 - **Selected historical-basemaps culture snapshots:** André Ourednik and contributors, revision `4b5039e50d8d2464b065bd76ad6086cd4597108d`, GPL-3.0-only under the repository's published terms. Full licence, corresponding selected original features and transformation notice are bundled in `atlas/data/cultures/`. See `culture-report.md` for selection, changes and the still-open upstream clarification issue. This dataset is separate from the MIT application code.
 
 - **Events/campaigns/relations and religion observations:** original factual summaries and illustrative anchors are CC0. Linked institutional/scholarly publications retain their rights; no publication text, maps or bulk religion datasets are imported. Religion and ranking polygons derive from attributed Cliopatria CC BY 4.0. The cited Han identity crosswalk retains the original source QID and uses Wikidata CC0 facts.

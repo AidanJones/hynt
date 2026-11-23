@@ -3,9 +3,11 @@ import json
 from datetime import date
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
+from pipeline.temporal import occurrence
 
 
 def validate(data):
+    data['schema_version']=2
     ids=set()
     def common(r):
         assert r['id'] not in ids;ids.add(r['id'])
@@ -19,15 +21,18 @@ def validate(data):
         assert e['category'] in ['battle','landing','political','founding','religious','technology','catastrophe']
         assert 1<=e['importance']<=3
         if 'date' in e:assert date.fromisoformat(e['date']).year==e['year']
+        e['temporal']=occurrence(e)
     for c in data['campaigns']:
         common(c);assert c['attacker'] and c['defender'] and c['outcome']
         assert len(c['waypoints'])>=2
         dates=[]
         for w in c['waypoints']:
             coordinates(w['coordinates']);d=date.fromisoformat(w['date']);assert d.year==c['year'];dates.append(d)
+            w['temporal']=occurrence({'year':c['year'],'date':w['date'],'calendar':c.get('calendar','gregorian')})
         assert all(a<b for a,b in zip(dates,dates[1:]))
     for r in data['relations']:
         common(r);assert r['origin'] and r['destination'] and r['kind']
+        r['temporal']=occurrence(r)
         assert len(r['coordinates'])==2
         for p in r['coordinates']:coordinates(p)
     for s in data['sources'].values():assert s['url'].startswith('https://') and s['author'] and s['locator']

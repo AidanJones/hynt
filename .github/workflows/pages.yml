@@ -42,8 +42,14 @@ jobs:
         shell: bash
         run: |
           python -m http.server 8000 --bind 127.0.0.1 --directory atlas > /tmp/hynt-preview.log 2>&1 &
+          python tests/local_startup_e2e.py http://127.0.0.1:8000
+          python tests/modern_coverage_e2e.py http://127.0.0.1:8000
           python tests/browser_smoke.py http://127.0.0.1:8000
           python tests/technology_regions_smoke.py http://127.0.0.1:8000
+          python tests/technology_journey_e2e.py http://127.0.0.1:8000
+          python tests/subyear_spread_e2e.py http://127.0.0.1:8000
+          python tests/inferred_reach_e2e.py http://127.0.0.1:8000
+          python tests/trade_routes_e2e.py http://127.0.0.1:8000
           python tests/events_smoke.py http://127.0.0.1:8000
           python tests/religion_smoke.py http://127.0.0.1:8000
           python tests/focus_ranking_smoke.py http://127.0.0.1:8000

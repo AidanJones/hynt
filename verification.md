@@ -1,5 +1,49 @@
 # First-increment verification
 
+## American mathematics before 1771 — 23 November 2026
+
+Added Harvard teaching, Washington's copy books and a provenance-linked Inka accounting object, plus three regional hypotheses for New England (1650 display milestone), selected Atlantic colonial connections (1750), and Andean accounting (1500). Independent Maya coverage is retained. Sources support mathematical practices; footprint boundaries and persistence remain explicit assumptions. The dataset now has 35 observations, 114 sparse claims and 74 shared cell sets.
+
+**96 Python and 42 Node tests passed (138 total).** New behaviour checks require coverage for Boston, New York, Philadelphia, Virginia and Cusco at 1771, reject premature New England coverage, exclude California from the Atlantic footprint and avoid an invented Eurasia-to-Inka transmission. The expanded desktop/mobile Playwright journey checks the actual 1771 rendered map, a New York-area click and the historical sources/assumption panel. Screenshots were inspected. Scope remains partial; this does not certify mathematics in every American locality or universal education.
+
+## Historical regional maths correction — 23 November 2026
+
+Added ten independently sourced regional hypotheses before the modern benchmark, separate regional-date navigation, region fitting and mobile control dismissal. Full checks passed: **96 Python and 41 Node tests (137 total)**. The regional tests require growth across the ten milestones, no premature activation, finite expiry and evidence-only exclusion. The desktop/mobile modern coverage journey now also follows 262 → 263 CE through the actual regional-date button and confirms regional coverage before 2021 while unknown areas remain. Screenshots were inspected; only local checks are claimed. Global 2021 shading remains a labelled benchmark, not a historical diffusion event. [Scope and caveats](REGIONAL_TECHNOLOGY_COVERAGE.md).
+
+## Regional coverage foundation — 23 November 2026
+
+Added independent regional coverage records, sparse shared S2 memberships and finite validity intervals. Maths and writing now have explicit modern availability assumptions from the chosen 2021 benchmark through 2026, separate from point evidence. A modern button exposes them; blue areas open sources, meaning and limits. Evidence-only and polity-only modes exclude the assumptions. See [scope and remaining historical work](REGIONAL_TECHNOLOGY_COVERAGE.md).
+
+**96 Python and 40 Node tests passed (136 total).** Validation covers invalid dates/sources/scope, geometry-based membership, shared global targets, no point-seed fabrication, exact daily boundaries, pre-benchmark exclusion and finite expiry. Playwright's new modern-coverage journey passed on desktop and mobile, including real map clicks, source links, mathematics/writing switching and evidence-only exclusion. Existing technology chronology/share/keyboard/network-recovery and inferred-reach/source-drill-down journeys also passed. Desktop/mobile screenshots were inspected. The new journey is included in the verification workflow. These are local checks, not a remote CI or physical-phone result. Changes remain unpublished.
+
+## Default inferred reach and trade-route history — 22 November 2026
+
+Fresh views now select inferred writing coverage and show trade networks for the selected date. Hypothesis areas open their supporting observations and model parameters; evidence-only links remain explicit and persistent. The catalogue contains 14 sourced network phases, with type/search/history filters, actual line clicks, dated canal opening/closure behaviour and independent map state. It is a selected catalogue, not exhaustive global route coverage. [TRADE_ROUTES_AND_REACH.md](TRADE_ROUTES_AND_REACH.md) records scope and sources.
+
+The current 88 model/evidence claims include 32 local-distance scenarios, one hypothetical relocation corridor and one source-specific Silk Roads paper scenario. Geometry uses an illustrative 100 km width; it is neither a calibrated likelihood surface nor a valley-aware reconstruction. Intellectual endpoints do not generate a relocation corridor. Data, grid, route curation and model-code revisions are included in model provenance. The complete static atlas remains about 14.3 MB, below 15 MB.
+
+**90 Python and 39 Node tests passed (129 total).** New desktop/mobile Playwright tests passed default areas, map-to-source drill-down, source links, scenario timing, history/search/type filters, actual route clicks, precise Panama opening, the coarse Suez closure mask and the paper-to-route link. Existing technology, daily chronology, main-map, campaign/event, religion, ranking/filter, source-review, culture and device-harness regressions passed. Screenshots/traces are in ignored `test-results/`. These are local checks; physical-phone certification, terrain-aware valleys and historical border adjudication remain open. Changes are not published.
+
+## Implemented S2 cells and sparse daily claims — 22 November 2026
+
+**86 Python and 37 Node tests passed (123 total).** The documentation-link check and `git diff --check` also passed. Browser results below are local runs; a new remote CI/deployment run is not claimed.
+
+The local viewer and pipeline now use 8,412 S2 land cells and 54 sparse claims, with geometry, metadata and cell sets stored once and loaded independently. The seven technology claim files are 8,286 bytes combined, plus 4,451 bytes for shared memberships. Grid display geometry is 288,305 bytes and metadata 281,965 bytes. The complete atlas remains about 14.2 MB, within the 15 MB budget. [MAP_CELLS_AND_TIME.md](MAP_CELLS_AND_TIME.md) records schemas, source precision, resolution tradeoffs and rebuild commands; [the Wales pilot](benchmarks/s2-cell-pilot.json) quantifies approximation and overcoverage.
+
+The suite includes calendar/day arithmetic, month/BCE envelopes, source precision, old annual links, S2 seams/poles, non-recursive inference, every shard's checksum/count/geometry, package reproducibility and all prior unit checks. Playwright daily and technology journeys passed on desktop/mobile: Gregorian/Julian conversion, Hastings before/after, BCE/CE stepping, actual S2 polygons, source details, sharing, retry, package switching and coverage off/on. The new corruption scenario preserves file length while breaking its checksum, then verifies recovery. Browser traces and screenshots are in ignored `test-results/`.
+
+Existing main-map, deep-time, source-audit, cross-era race/corrupt-download, campaigns/events, religion comparison, rankings/filtering, source-review and culture suites passed after migration. The device-check harness also passed its desktop regression. The daily playback experiment exercised 120 real UI day steps with S2 geometry loaded; measurements are saved to `test-results/subyear-playback.json`. These laboratory checks do not certify physical iOS/Android performance or historical boundary accuracy. Changes remain local and unpublished.
+
+## Storage design research — 22 November 2026
+
+The standard-library storage study reproduces current ledger counts and byte sizes, verifies a lossless index/geometry round trip, and compares 32-bit year endpoints with 64-bit day endpoints for the same 32 direct records. Two new tests cover BCE/CE continuity, modern Gregorian agreement, deep-time range and preservation of competing source claims. Measurements and assumptions are in [SPREAD_STORAGE_DESIGN.md](SPREAD_STORAGE_DESIGN.md) and [the JSON result](benchmarks/storage-study-2026-11-22.json). No distributed data, viewer, calendar parser or grid was changed by the study. The 19 November browser results below remain the latest UI verification.
+
+**77 Python and 34 Node tests passed** on 22 November. Local links in the updated documentation and `git diff --check` also passed. Grid-library, database-codec and physical-device benchmarks are future work, rather than results of this storage experiment.
+
+## Technology exploration behaviours — 19 November 2026
+
+**75 Python and 34 Node tests passed.** Added behavioural scenarios and Playwright desktop/phone-size journeys for discovering technology spread, stepping through writing evidence, source inspection, share-link round trips, switching to iron/mathematics/algebra, keyboard and touch navigation, network retry and reversible polity assumptions. Existing main-map, regional technology, source-review, culture and religion browser checks passed. See [technology-usability-report.md](technology-usability-report.md) for improvements, artifacts and the distinction between selected evidence and complete diffusion or physical-device validation.
+
 ## Selected cultures and identity review — 16 November 2026
 
 **75 Python and 31 Node tests passed.** The culture and review-page browser checks pass on desktop and phone-size layouts, with screenshots inspected. They exercise rendered culture polygons, references and licence links, half-open date windows, share state, corrected identity details, review filters, keyboard stepping and mobile controls. The physical-device harness also passed its desktop regression and deployed CI; that is not a physical-phone result.

@@ -1,15 +1,27 @@
 import {element, link} from './panel.js';
+import {formatYear} from './timeline.js';
+import {queryDay,possible,uncertain,temporal,formatDate} from './temporal.js';
+
+// Navigate evidence arrivals, rather than pretending sparse sources form a continuous diffusion model.
+export function evidenceNavigation(data, year, packageID,day=null) {
+  const daily=Number.isSafeInteger(day);if(daily)year=day;
+  const years = [...new Set(data.attestations.filter(a => a.package === packageID).map(a => daily?temporal(a).earliest:a.date_from))].sort((a,b) => a-b);
+  return {first:years[0] ?? null, previous:years.filter(y => y < year).at(-1) ?? null,
+    next:years.find(y => y > year) ?? null, total:years.length,
+    reached:years.filter(y => y <= year).length,unit:daily?'day':'year'};
+}
 
 // Evidence accumulates as a historical record; it is never an adoption/ownership map.
-export function visibleAttestations(data, year, packageID = 'all', mode = 'cumulative') {
+export function visibleAttestations(data, year, packageID = 'all', mode = 'cumulative',day=null) {
+  const tick=queryDay({year,day});
   return data.attestations.filter(a => (packageID === 'all' || a.package === packageID)
-    && a.date_from <= year && (mode !== 'window' || year <= a.date_to));
+    && possible(a,tick) && (mode !== 'window' || tick < temporal(a).latest_exclusive));
 }
-export function visibleTransmissions(data, attestations, year) {
+export function visibleTransmissions(data, attestations, year,day=null) {
   const ids = new Set(attestations.map(a => a.id));
   const byID = new Map(data.attestations.map(a => [a.id, a]));
   return data.transmissions.filter(t => ids.has(t.origin) && ids.has(t.destination)
-    && byID.get(t.destination).date_to <= year);
+    && !uncertain(byID.get(t.destination),queryDay({year,day})));
 }
 const drawings = {
   mathematics: '<path d="M5 5h14M5 19h14M7 5l7 7-7 7m10-9h4m-2-2v4"/>',
@@ -40,9 +52,23 @@ export class TechnologyLayer {
   }
   update(state) {
     this.state = state;
-    const active = state.technology ? visibleAttestations(this.data, state.year, state.technologyPackage, state.technologyMode) : [];
+    const navigation = evidenceNavigation(this.data,state.year,state.technologyPackage,state.day);
+    document.querySelector('#technology-navigation').hidden = !state.technology || !navigation.total;
+    for (const [id,target] of [['first',navigation.first],['previous',navigation.previous],['next',navigation.next]]) {
+      document.querySelector(`#technology-${id}`).disabled = target === null || target === (navigation.unit==='day'?state.day:state.year);
+    }
+    const packageName = this.packages.get(state.technologyPackage)?.name || '';
+    const coverage=(this.data.coverage||[]).filter(c=>c.package===state.technologyPackage);
+    const hasModern=coverage.some(c=>c.scope.kind==='world-land');
+    document.querySelector('#technology-modern').hidden=!hasModern;
+    const regionalButton=document.querySelector('#technology-coverage-next');
+    regionalButton.hidden=!coverage.some(c=>c.scope.kind==='geometry');
+    regionalButton.disabled=!coverage.some(c=>c.from_year>state.year);
+    const modernActive=hasModern&&state.technologyCoverage==='model'&&coverage.some(c=>c.scope.kind==='world-land'&&state.year>=c.from_year&&state.year<=c.through_year);
+    document.querySelector('#technology-progress').textContent = `${packageName} · ${navigation.reached}/${navigation.total} selected evidence dates${navigation.next === null ? ' · latest selected date reached; this does not mark completed spread' : ` · next ${navigation.unit==='day'?formatDate(navigation.next,state.calendar):formatYear(navigation.next)}`}${hasModern?modernActive?' · Modern availability assumption shown in blue':' · Modern coverage available separately':''}`;
+    const active = state.technology ? visibleAttestations(this.data, state.year, state.technologyPackage, state.technologyMode,state.day) : [];
     const key = JSON.stringify([state.technology,state.technologyPackage,state.technologyMode,
-      active.map(a=>[a.id,state.year<a.date_to]),this.data.attestations.filter(a=>a.date_from>state.year).map(a=>a.id)]);
+      active.map(a=>[a.id,uncertain(a,queryDay(state))]),this.data.attestations.filter(a=>!possible(a,queryDay(state))).map(a=>a.id)]);
     if (key === this.renderKey) return;
     this.renderKey = key;
     this.markers.forEach(m => m.remove()); this.markers = [];
@@ -50,15 +76,15 @@ export class TechnologyLayer {
       const p = this.packages.get(a.package), button = element('button', undefined, 'technology-marker');
       button.style.setProperty('--tech-colour', p.colour);
       button.dataset.attestation = a.id;
-      button.classList.toggle('uncertain', state.year < a.date_to);
-      const title = `${p.name}: ${a.name} · ${a.date_label}${state.year < a.date_to ? ' · within date window' : ''}`;
+      button.classList.toggle('uncertain', uncertain(a,queryDay(state)));
+      const title = `${p.name}: ${a.name} · ${a.date_label}${uncertain(a,queryDay(state)) ? ' · within date window' : ''}`;
       button.title = title; button.setAttribute('aria-label', title); button.append(icon(a.package));
       button.onclick = event => {event.stopPropagation(); this.onSelect(a);};
       const marker = new maplibregl.Marker({element:button}).setLngLat(a.coordinates).addTo(this.map);
       this.markers.push(marker);
     }
     const records = new Map(this.data.attestations.map(a => [a.id,a]));
-    const edges = visibleTransmissions(this.data, active, state.year);
+    const edges = visibleTransmissions(this.data, active, state.year,state.day);
     this.map.getSource('technology-links').setData({type:'FeatureCollection', features:edges.map(t => ({
       type:'Feature', properties:{id:t.id, colour:this.packages.get(t.package).colour},
       geometry:{type:'LineString', coordinates:[records.get(t.origin).coordinates, records.get(t.destination).coordinates]},
@@ -77,14 +103,14 @@ export class TechnologyLayer {
     const all = this.data.attestations.filter(a => state.technologyPackage === 'all' || a.package === state.technologyPackage).sort((a,b) => a.date_from - b.date_from);
     for (const a of all) {
       const button = element('button', undefined, 'technology-stop');
-      button.classList.toggle('future-stop', a.date_from > state.year);
+      button.classList.toggle('future-stop', !possible(a,queryDay(state)));
       button.classList.toggle('current-stop', active.some(record => record.id === a.id));
       button.append(icon(a.package), element('span', a.name), element('small', a.date_label));
       button.onclick = () => this.onSelect(a, true);
       list.append(button);
     }
   }
-  showDetails(a, year) {
+  showDetails(a, year,day=null) {
     const panel = document.querySelector('#details'), p = this.packages.get(a.package);
     panel.replaceChildren(); panel.hidden = false;
     const close = element('button','×','close'); close.setAttribute('aria-label','Close technology details');
@@ -92,7 +118,8 @@ export class TechnologyLayer {
     panel.append(close, element('div','TECHNOLOGY & KNOWLEDGE','eyebrow'), element('h2',a.name));
     const badge = element('div',p.name,'technology-heading'); badge.prepend(icon(a.package)); panel.append(badge);
     panel.append(element('p',`${a.place} · ${a.date_label}`));
-    panel.append(element('span', year < a.date_from ? 'Not yet within this evidence date' : year < a.date_to ? 'Within the cited date window' : a.approximate ? 'Evidence at an approximate date' : 'Dated attestation', 'badge'));
+    panel.append(element('p',`Source date precision: ${temporal(a).precision}. Calendar/indexing: ${temporal(a).calendar||'Gregorian year envelope'}. Selecting a day does not sharpen this evidence.`));
+    panel.append(element('span', !possible(a,queryDay({year,day})) ? 'Not yet within this evidence date' : uncertain(a,queryDay({year,day})) ? 'Within the cited date window' : a.approximate ? 'Evidence at an approximate date' : 'Dated attestation', 'badge'));
     panel.append(element('p',a.summary), element('h3','What is evidenced here'));
     const components = element('div',undefined,'technology-components');
     for (const component of a.components) components.append(element('span',component));

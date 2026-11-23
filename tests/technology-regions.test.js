@@ -3,8 +3,37 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {coverageRows} from '../atlas/technology-regions.js';
 import {readState,serializeState} from '../atlas/state.js';
-const data=JSON.parse(readFileSync(new URL('../atlas/data/technology-regions.json',import.meta.url)));
+import {spreadFixture} from './spread-fixture.js';
+import {dayNumber} from '../atlas/temporal.js';
+const data=spreadFixture();
 const tech=JSON.parse(readFileSync(new URL('../atlas/data/technologies.json',import.meta.url)));
+
+test('modern coverage is a finite assumption, never backdated or presented as direct evidence',()=>{
+  for(const packageID of ['mathematics','writing']) {
+    const rows=(year,mode='model',day=null)=>coverageRows(data,tech,year,packageID,mode,day);
+    const modern=r=>r.regions.filter(c=>c.record.scope.kind==='world-land');
+    assert.ok(rows(2020).every(r=>!modern(r).length));
+    assert.ok(rows(2021,'model',dayNumber(2021)).every(r=>modern(r).length===1));
+    assert.ok(rows(2026).every(r=>modern(r).length===1&&r.status!=='unknown'));
+    assert.ok(rows(2027).every(r=>!r.regions.length));
+    for(const mode of ['evidence','polity'])assert.ok(rows(2026,mode).every(r=>!r.regions.length));
+    assert.ok(rows(2026).filter(r=>r.status==='regional').every(r=>!r.first&&r.regions[0].basis==='regional assumption'));
+  }
+  assert.ok(coverageRows(data,tech,2026,'iron','model').every(r=>!r.regions.length));
+});
+
+test('historical mathematics grows through dated regional milestones before the modern benchmark',()=>{
+  const count=year=>coverageRows(data,tech,year,'mathematics','model').filter(r=>r.regions.length).length;
+  const years=[-2000,-1850,-1600,-250,263,628,900,1000,1200,1300,1600];
+  const counts=years.map(count);
+  assert.equal(counts[0],0);
+  for(let i=1;i<counts.length;i++)assert.ok(counts[i]>counts[i-1],`${years[i]} should add regional coverage`);
+  assert.ok(count(2020)<count(2021));
+  for(const record of tech.coverage.filter(c=>c.package==='mathematics'&&c.scope.kind==='geometry')) {
+    assert.ok(coverageRows(data,tech,record.from_year-1,'mathematics','model').every(r=>!r.regions.some(c=>c.coverage_id===record.id)));
+    assert.ok(coverageRows(data,tech,record.from_year,'mathematics','model').some(r=>r.regions.some(c=>c.coverage_id===record.id)));
+  }
+});
 
 test('regional writing retains pre-Roman evidence and date uncertainty',()=>{
   const id=data.direct.find(a=>a.attestation==='writing-commius').cell;
@@ -13,6 +42,23 @@ test('regional writing retains pre-Roman evidence and date uncertainty',()=>{
   assert.equal(row(-30).status,'window');
   assert.equal(row(-25).status,'direct');
   assert.equal(row(2026).first.id,'writing-commius');
+});
+
+test('1771 American mathematics includes Atlantic practice and independent Andean accounting',()=>{
+  const rows=coverageRows(data,tech,1771,'mathematics','model');
+  // Stable S2 level-6 cells containing Boston, New York, Philadelphia, Virginia and Cusco.
+  for(const id of ['s2:6:89e3','s2:6:89c3','s2:6:89c7','s2:6:89b7','s2:6:916d']) {
+    const row=rows.find(r=>r.cell.id===id);
+    assert.ok(row?.regions.length,`${id} should have historical regional coverage in 1771`);
+    assert.notEqual(row.status,'unknown');
+  }
+  const before=coverageRows(data,tech,1649,'mathematics','model');
+  assert.ok(!before.find(r=>r.cell.id==='s2:6:89e3').regions.some(c=>c.coverage_id==='math-region-new-england'));
+  assert.ok(rows.find(r=>r.cell.id==='s2:6:916d').regions.some(c=>c.coverage_id==='math-region-andes'));
+  assert.ok(!rows.find(r=>r.cell.id==='s2:6:8095').regions.some(c=>c.coverage_id==='math-region-atlantic-america'));
+  const recorded=tech.attestations.filter(a=>a.package==='mathematics'&&a.date_to<1771);
+  assert.ok(recorded.some(a=>a.id==='math-harvard-colonial')&&recorded.some(a=>a.id==='math-washington-copybooks'));
+  assert.ok(!tech.transmissions.some(t=>t.destination==='math-inka-chulpaca'));
 });
 test('polity assumption is optional, starts at latest date and persists without new conquests',()=>{
   const model=data.inferred.find(m=>m.attestation==='writing-bloomberg'&&m.cells.some(id=>!data.direct.some(d=>d.cell===id&&tech.attestations.find(a=>a.id===d.attestation)?.package==='writing')));
@@ -25,9 +71,11 @@ test('polity assumption is optional, starts at latest date and persists without 
   assert.equal(row(2026,'polity').status,'inferred');
 });
 test('all coverage modes and old links round-trip safely',()=>{
-  for(const mode of ['off','evidence','polity']) {
+  for(const mode of ['off','evidence','polity','model']) {
     const state={...readState('#y=117'),technologyCoverage:mode};
     assert.equal(readState(serializeState(state)).technologyCoverage,mode);
   }
-  assert.equal(readState('#y=117&tc=bad').technologyCoverage,'evidence');
+  assert.equal(readState('#y=117&tc=bad').technologyCoverage,'model');
+  assert.equal(readState('').technologyPackage,'writing');
+  assert.equal(readState('').technologyCoverage,'model');
 });

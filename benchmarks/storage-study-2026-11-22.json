@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "inputs": {
+    "regional_sha256": "3bdf5d4523e0eb201262a2d2fee7e19f3a73a535697113c38576c3a429248857",
+    "technology_sha256": "f7ea62163bd22137c5448747b014bf089da02553ead3a2621a7a91d452d71b4f"
+  },
+  "counts": {
+    "cells": 955,
+    "packages": 7,
+    "attestations": 32,
+    "direct_rows": 32,
+    "inference_groups": 22,
+    "inferred_cell_memberships": 324
+  },
+  "current_ledger": {
+    "raw_bytes": 449285,
+    "gzip_bytes": 100558
+  },
+  "geometry_once": {
+    "raw_bytes": 439958,
+    "gzip_bytes": 98098
+  },
+  "current_ledger_without_geometry": {
+    "raw_bytes": 9318,
+    "gzip_bytes": 2085
+  },
+  "reference_index_without_geometry": {
+    "raw_bytes": 14691,
+    "gzip_bytes": 4078
+  },
+  "index_round_trip_equal": true,
+  "same_32_direct_rows": {
+    "year_32bit_record_bytes": 16,
+    "day_64bit_record_bytes": 24,
+    "annual_endpoints": {
+      "raw_bytes": 512,
+      "gzip_bytes": 306
+    },
+    "day_endpoints": {
+      "raw_bytes": 768,
+      "gzip_bytes": 418
+    },
+    "excludes": "Evidence/source dictionaries, grid geometry, spatial and temporal indexes. Day bounds do not change source precision."
+  },
+  "illustrative_scale_not_a_forecast": {
+    "cells": 100000,
+    "technologies": 100,
+    "years": 10000,
+    "one_byte_state_annual_bytes": 100000000000,
+    "one_byte_state_monthly_bytes": 1200000000000,
+    "one_byte_state_daily_bytes": 36500000000000,
+    "bitset_state_daily_bytes": 4562500000000,
+    "sparse_change_rows": 1000000,
+    "sparse_fixed_record_bytes": 32,
+    "sparse_changes_bytes": 32000000,
+    "sparse_excludes": "Geometry, citations, claim metadata, membership sets, indexes, checkpoints and codec overhead.",
+    "dense_assumption": "365-day illustrative year; one byte per cell/technology/time step. State only, no evidence/provenance."
+  },
+  "s2_candidate_counts": {
+    "6": 24576,
+    "7": 98304,
+    "8": 393216,
+    "9": 1572864
+  },
+  "interpretation": "Sparse storage scales with claims/changes and memberships, not the number of available playback instants. No H3/S2 or database codec benchmark was performed.",
+  "implemented_v2": {
+    "schema_version": 2,
+    "manifest_bytes": 16205,
+    "cell_count": 8412,
+    "geometry_bytes": 288305,
+    "metadata_bytes": 281965,
+    "claims_bytes": 31114,
+    "shared_cell_sets_bytes": 4451,
+    "claims": 88
+  },
+  "baseline_note": "The v1 experiment uses the archived pre-migration ledger. implemented_v2 reports current shipped partitions; the separate S2 pilot measures grid resolution."
+}

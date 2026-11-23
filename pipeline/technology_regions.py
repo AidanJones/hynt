@@ -90,24 +90,11 @@ def build_ledger(cells, attestations, polities):
 
 
 def main():
-    technology = validate(load_curated())
-    land_data = json.loads((DATA/'land.geojson').read_text(encoding='utf-8'))
-    land = unary_union([shape(f['geometry']) for f in land_data['features']])
-    cells = make_cells(land)
-    # Read only era packages needed for the dated evidence and deduplicate copies.
-    manifest = json.loads((DATA/'manifest.json').read_text(encoding='utf-8'))
-    years = [a['date_to'] for a in technology['attestations']]
-    polities = {}
-    for chunk in manifest['chunks']:
-        if not any(chunk['from'] <= y < chunk['to'] for y in years): continue
-        for f in read_collection(DATA/chunk['url'])['features']:
-            polities[f['properties']['id']] = f
-    ledger = build_ledger(cells, technology['attestations'], list(polities.values()))
-    result = {'schema_version':1, 'step_degrees':STEP, 'polity_revision':manifest['revision'],
-              'method':'A chunk contains selected evidence, or overlaps an attested polity at the latest endpoint of an evidence date window. Inferred coverage persists; it does not prove adoption or continuous use. No recursive spread or later-conquest inference.',
-              'cells':{'type':'FeatureCollection','features':cells}, **ledger}
-    (DATA/'technology-regions.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
-    print(f'Built {len(cells)} land chunks, {len(ledger["direct"])} direct records and {len(ledger["inferred"])} dated polity assumptions.')
+    # The old functions above remain the explicit v1 adapter/test contract.
+    from pipeline.map_cells import main as map_cells
+    from pipeline.spread import main as spread
+    cells,manifest=map_cells()
+    spread(cells,manifest)
 
 
 if __name__ == '__main__': main()

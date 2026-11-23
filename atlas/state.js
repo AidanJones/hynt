@@ -1,4 +1,5 @@
-import {parseYear} from './timeline.js';
+import {parseYear,MIN_YEAR,MAX_YEAR} from './timeline.js';
+import {parseDate,dateParts,formatDate,yearBounds} from './temporal.js';
 import {validBounds} from './spatial.js';
 const DEFAULT_CAMERA = [22, 24, 1.8];
 export function readState(hash = location.hash) {
@@ -7,12 +8,19 @@ export function readState(hash = location.hash) {
   const boundParts=(params.get('box')||'').split(',');
   const bounds=boundParts.every(v=>v.trim()!=='')?boundParts.map(Number):[];
   const validCamera = camera.length === 3 && camera.every(Number.isFinite) && Math.abs(camera[0]) <= 180 && Math.abs(camera[1]) <= 80 && camera[2] >= 0.5 && camera[2] <= 7;
-  return {year: parseYear(params.get('y')) ?? 117,
+  const calendar=params.get('cal')==='julian'?'julian':'gregorian';
+  let day=parseDate(params.get('date'),calendar);
+  if(day!==null&&(day<yearBounds(MIN_YEAR)[0]||day>=yearBounds(MAX_YEAR)[1]))day=null;
+  return {year: day!==null?dateParts(day).year:parseYear(params.get('y')) ?? 117,day,calendar,
     polity: !params.has('l') || params.get('l').split(',').includes('polity'),
     technology: !params.has('l') || params.get('l').split(',').includes('technology'),
-    technologyPackage: /^[a-z-]{1,30}$/.test(params.get('t') || '') ? params.get('t') : 'all',
+    technologyPackage: /^[a-z-]{1,30}$/.test(params.get('t') || '') ? params.get('t') : params.has('l')?'all':'writing',
     technologyMode: params.get('tm') === 'window' ? 'window' : 'cumulative',
-    technologyCoverage: ['off','polity'].includes(params.get('tc')) ? params.get('tc') : 'evidence',
+    technologyCoverage: ['off','polity','evidence'].includes(params.get('tc')) ? params.get('tc') : 'model',
+    trade:!params.has('l')||params.get('l').split(',').includes('trade'),
+    tradeMode:params.get('tradeMode')==='history'?'history':'active',
+    tradeKind:['land','sea','canal'].includes(params.get('tradeKind'))?params.get('tradeKind'):'all',
+    tradeRoute:/^[a-z-]{1,50}$/.test(params.get('route')||'')?params.get('route'):'all',
     events: params.has('l') && params.get('l').split(',').includes('events'),
     religion: params.has('l') && params.get('l').split(',').includes('religion'),
     religionKind: params.get('rk')==='majority'?'majority':'official',
@@ -33,7 +41,12 @@ export function readState(hash = location.hash) {
     camera: validCamera ? camera : [...DEFAULT_CAMERA]};
 }
 export function serializeState(state) {
-  const params = new URLSearchParams({y: state.year, l: [state.polity && 'polity',state.technology && 'technology',state.britain && 'britain',state.migration && 'migration',state.events && 'events',state.religion && 'religion',state.cultures&&'cultures'].filter(Boolean).join(',')});
+  const params = new URLSearchParams({y: state.year, l: [state.polity && 'polity',state.technology && 'technology',state.britain && 'britain',state.migration && 'migration',state.events && 'events',state.religion && 'religion',state.cultures&&'cultures',state.trade&&'trade'].filter(Boolean).join(',')});
+  if(state.tradeMode==='history')params.set('tradeMode','history');
+  if(state.tradeKind&&state.tradeKind!=='all')params.set('tradeKind',state.tradeKind);
+  if(state.tradeRoute&&state.tradeRoute!=='all')params.set('route',state.tradeRoute);
+  if(Number.isSafeInteger(state.day))params.set('date',formatDate(state.day,state.calendar));
+  if(state.calendar==='julian')params.set('cal','julian');
   if(state.cultureKind&&state.cultureKind!=='all')params.set('culture',state.cultureKind);
   if(state.religionKind==='majority')params.set('rk','majority');
   if(state.compareReligion)params.set('compare','religion');
@@ -45,9 +58,9 @@ export function serializeState(state) {
   if(state.migrationStory && state.migrationStory!=='all')params.set('m',state.migrationStory);
   if (state.britainKind && state.britainKind !== 'all') params.set('bk',state.britainKind);
   if (state.britainMode === 'window') params.set('bm','window');
-  if (state.technologyPackage && state.technologyPackage !== 'all') params.set('t',state.technologyPackage);
+  if (state.technologyPackage) params.set('t',state.technologyPackage);
   if (state.technologyMode === 'window') params.set('tm','window');
-  if (state.technologyCoverage && state.technologyCoverage !== 'evidence') params.set('tc',state.technologyCoverage);
+  if (state.technologyCoverage) params.set('tc',state.technologyCoverage);
   if (state.focus) params.set('f', state.focus);
   params.set('c', state.camera.map(x => Number(x.toFixed(3))).join(','));
   return '#' + params.toString();

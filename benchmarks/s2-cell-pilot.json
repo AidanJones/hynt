@@ -1,0 +1,49 @@
+{
+  "scope": "Wales bounding window only; geometric quantization pilot, not historical accuracy or phone performance.",
+  "bounds": [
+    -5.5,
+    51.3,
+    -2.5,
+    53.6
+  ],
+  "projection": "EPSG:6933",
+  "rows": [
+    {
+      "level": 6,
+      "global_cells": 24576,
+      "wales_intersecting_land_cells": 7,
+      "full_cell_overcoverage_km2": 40189.13,
+      "sampled_missing_target_km2": 1.8957,
+      "raw_geojson_gzip_bytes": 1741,
+      "build_seconds": 0.0146
+    },
+    {
+      "level": 7,
+      "global_cells": 98304,
+      "wales_intersecting_land_cells": 16,
+      "full_cell_overcoverage_km2": 11678.84,
+      "sampled_missing_target_km2": 0.0406,
+      "raw_geojson_gzip_bytes": 3436,
+      "build_seconds": 0.0308
+    },
+    {
+      "level": 8,
+      "global_cells": 393216,
+      "wales_intersecting_land_cells": 49,
+      "full_cell_overcoverage_km2": 5434.19,
+      "sampled_missing_target_km2": 0.0,
+      "raw_geojson_gzip_bytes": 9711,
+      "build_seconds": 0.0879
+    },
+    {
+      "level": 9,
+      "global_cells": 1572864,
+      "wales_intersecting_land_cells": 165,
+      "full_cell_overcoverage_km2": 3653.34,
+      "sampled_missing_target_km2": 0.0,
+      "raw_geojson_gzip_bytes": 33253,
+      "build_seconds": 0.4554
+    }
+  ],
+  "decision": "Use level 6 for current overview and retain source points/polygons. Finer cell coverings reduce coarse overcoverage but cost more geometry; no unsupported source precision is created. Grid contract records the level so finer indices can be introduced explicitly."
+}

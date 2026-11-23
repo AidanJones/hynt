@@ -1,4 +1,5 @@
 import {element,link} from './panel.js';
+import {queryDay,temporal} from './temporal.js';
 export function dayOfYear(iso) {
   const year=Number(iso.slice(0,4));
   return (Date.parse(iso+'T00:00:00Z')-Date.parse(`${year}-01-01T00:00:00Z`))/86400000+1;
@@ -18,7 +19,7 @@ export function campaignPrefix(campaign,day) {
 }
 export function activeEvents(data,state) {
   return state.events?data.events.filter(e=>e.year===state.year&&(state.eventCategory==='all'||e.category===state.eventCategory)
-    &&(!e.date||dayOfYear(e.date)<=state.campaignDay)):[];
+    &&(Number.isSafeInteger(state.day)?temporal(e).earliest<=queryDay(state):!e.date||dayOfYear(e.date)<=state.campaignDay)):[];
 }
 export class EventsLayer {
   constructor(map,data,onSelect) {

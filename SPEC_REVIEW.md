@@ -26,6 +26,8 @@ The November audit resolves six source end-year-zero records without assigning a
 
 ## First implementation boundary
 
+The initial boundary below describes the first increment. Subsequent delivered features and verification are documented in README.md and verification.md. The 22 November S2/sparse-day migration is documented in [MAP_CELLS_AND_TIME.md](MAP_CELLS_AND_TIME.md); [SPREAD_STORAGE_DESIGN.md](SPREAD_STORAGE_DESIGN.md) retains the original design comparison. The original brief remains intact, and annual source data keeps its precision.
+
 Deliver milestone 1 as a working local static atlas: real Cliopatria polygons, annual 3400 BCE–2026 CE navigation, playback, sourced details, entity search, region presets and shareable state. Add the other datasets in the existing milestone order after their licences and evidence contracts are checked. GitHub Pages remains the requested eventual host; this first increment does not publish the repository.
 
 ## Verified primary references

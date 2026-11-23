@@ -10,6 +10,21 @@
   <script type="module" src="app.js"></script>
 </head>
 <body>
+  <section id="local-file-help" hidden role="alert" style="position:fixed;inset:0;z-index:9999;background:#f9f7f0;color:#263b36;overflow:auto;padding:8vh max(24px,calc((100vw - 640px)/2));font:16px/1.7 'Segoe UI',sans-serif">
+    <h1 style="display:block">Open the atlas with its launcher</h1>
+    <p>This page was opened directly as a file. Browser security blocks the JavaScript modules and data it needs, so the map cannot start here.</p>
+    <p>Go to the <strong>hynt</strong> project folder and double-click <strong>Start Atlas.cmd</strong>. It starts the local server and opens the atlas in your browser. Keep its window running while using the map.</p>
+    <p>Or run <code>python serve_atlas.py</code> from the project folder.</p>
+    <p><a href="http://127.0.0.1:8765/">Open an already-running local atlas ↗</a></p>
+  </section>
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('local-file-help').hidden = false;
+      document.addEventListener('DOMContentLoaded', function () {
+        document.getElementById('status').textContent = 'Direct file opening is unsupported. Use Start Atlas.cmd.';
+      });
+    }
+  </script>
   <a class="skip" href="#year-input">Skip to timeline</a>
   <main id="map" aria-label="Historical polity map"></main>
   <div id="comparison-map" aria-label="Synchronized religion comparison map" hidden></div>
@@ -17,8 +32,10 @@
   <button id="controls-toggle" aria-controls="map-controls" aria-expanded="true">Hide controls</button>
   <header class="masthead"><a class="brand" href="./" aria-label="Hynt home">hynt<span>THE HUMAN HISTORY ATLAS</span></a><button id="about-button" class="quiet">About & sources ↗</button></header>
   <aside id="map-controls" class="controls card" aria-label="Map controls">
-    <div class="eyebrow">A WORLD IN MOTION</div><h1>History has<br>no fixed borders.</h1>
-    <p class="intro">Explore the lands people claimed and controlled. Follow the evidence through time.</p>
+    <div class="eyebrow">A WORLD IN MOTION</div><h1>Follow technology<br>through time.</h1>
+    <p class="intro">Explore inferred reach across the world. Click a shaded area to inspect its evidence, sources and assumptions.</p>
+    <button id="technology-tour" class="technology-entry">Explore technology spread ↗</button>
+    <button id="trade-entry" class="quiet">Explore trade-route history ↗</button>
     <label for="search">Find a polity</label><input id="search" type="search" placeholder="Rome, Mali, Mongols…" autocomplete="off" aria-controls="search-results" aria-expanded="false">
     <div id="search-results" class="search-results" hidden></div>
     <div id="entity-lifespan" hidden></div>
@@ -31,7 +48,7 @@
       <p>The polity source supplies no high/medium/low ratings. No confidence has been invented.</p>
     </details>
     <label for="region">Explore a region</label><select id="region"><option value="world">The whole world</option><option value="mediterranean">Mediterranean</option><option value="britain">British Isles</option><option value="asia">East Asia</option><option value="southasia">South Asia</option><option value="africa">Sub-Saharan Africa</option><option value="americas">The Americas</option></select>
-    <div class="section-title">MAP LAYERS <span>08 AVAILABLE</span></div>
+    <div class="section-title">MAP LAYERS <span>09 AVAILABLE</span></div>
     <label class="layer-row"><span><input id="polity-toggle" type="checkbox" checked> <span class="swatch"></span> Polities & empires</span><span class="live-dot" title="Available">●</span></label>
     <label class="opacity" for="opacity">Fill opacity<input id="opacity" type="range" min="10" max="90" value="58"></label>
     <label class="layer-row technology-toggle"><span><input id="migration-toggle" type="checkbox"> Migrations & early presence</span><span class="live-dot" title="Available">●</span></label>
@@ -56,19 +73,24 @@
       <summary>Explore technology packages</summary>
       <label for="technology-package">Follow a technology package</label>
       <select id="technology-package"><option value="all">All technology packages</option></select>
+      <button id="technology-start" class="quiet">Start at first selected evidence ↗</button>
+      <p>Follow writing, ironworking, mathematics and more using the evidence-date buttons above the timeline. This is a small sourced selection, not a complete map of invention or adoption. Separate inventions are not automatically connected.</p>
       <label for="technology-mode">Evidence display</label>
       <select id="technology-mode"><option value="cumulative">Recorded by this year</option><option value="window">Dated to this year</option></select>
       <label for="technology-coverage">Regional coverage · retained through time</label>
-      <select id="technology-coverage"><option value="evidence">Chunks with selected evidence</option><option value="polity">Include polity assumptions</option><option value="off">Hide regional coverage</option></select>
+      <select id="technology-coverage"><option value="model">Inferred reach · default</option><option value="polity">Polity assumptions only</option><option value="evidence">Evidence only</option><option value="off">Hide regional coverage</option></select>
       <p id="technology-regional-hint">Choose one package to see its regional coverage.</p>
       <div id="technology-regional-controls" hidden>
-        <p class="technology-key">Green: evidence in the chunk. Pale green: within its date window. Hatched ochre: polity assumption only. Grey: no coverage entered by this year. Chunk coverage is cumulative, even when icons show date windows.</p>
-        <p>Chunks are 5° grid cells clipped to present-day land. Any polity overlap can colour a whole chunk; this is a coarse model, not proof of use everywhere.</p>
+        <p class="technology-key">Green: evidence cells. Blue: regional availability assumptions, including historical maths traditions. Ochre hatching: polity assumptions. Teal: possible nearby reach. Purple: hypothetical relocation corridor. Click for sources and assumptions. Blank means a gap in this selection.</p>
+        <p>Nearby reach uses an illustrative 100 km radius. Corridors connect documented relocation endpoints; their paths and intermediate adoption are hypothetical. These are not calibrated probabilities or valley-aware reconstructions.</p>
+        <p>Map cells use a hierarchical S2 grid, with shared geometry loaded by region. Present-day land is a display mask. Polity overlap can mark a whole cell; this is an explicit hypothesis, not proof of use everywhere.</p>
         <div id="technology-region-count" role="status"></div>
-        <details><summary>Regional evidence & research gaps</summary>
-          <label for="technology-area">Find geographic chunks</label><input id="technology-area" type="search" placeholder="Europe, South Asia, 50°N…">
-          <label for="technology-research">Show chunks</label><select id="technology-research"><option value="all">All chunks</option><option value="direct">Selected evidence</option><option value="inferred">Polity assumption only</option><option value="unknown">Research gaps</option></select>
-          <div id="technology-region-list"></div><button id="technology-more" class="quiet">Show more chunks</button>
+        <details><summary>Possible reach & supporting evidence</summary><div id="technology-reach-list"></div></details>
+        <button id="technology-regional-retry" hidden>Retry regional evidence</button>
+        <details><summary>Map-cell evidence & research gaps</summary>
+          <label for="technology-area">Find map cells</label><input id="technology-area" type="search" placeholder="Europe, South Asia, 50°N…">
+          <label for="technology-research">Show map cells</label><select id="technology-research"><option value="all">All chunks</option><option value="direct">Selected evidence</option><option value="regional">Regional coverage</option><option value="inferred">Polity assumption only</option><option value="unknown">Research gaps</option></select>
+          <div id="technology-region-list"></div><button id="technology-more" class="quiet">Show more map cells</button>
         </details>
       </div>
       <p id="technology-summary"></p><div id="technology-components" class="technology-components"></div>
@@ -78,6 +100,16 @@
       <details class="technology-journey"><summary>Explore dated milestones</summary><div id="technology-trail"></div></details>
     </details>
     <label class="layer-row technology-toggle"><span><input id="culture-toggle" type="checkbox"> Archaeological cultures</span><span class="live-dot" title="Available">●</span></label>
+    <label class="layer-row technology-toggle"><span><input id="trade-toggle" type="checkbox"> Trade routes through history</span><span class="live-dot" title="Available">●</span></label>
+    <details id="trade-explorer" class="evidence-explorer" hidden><summary>Explore trade-route history</summary>
+      <p>Selected global networks and historical phases. Lines are schematic; this catalogue does not yet include every route or changing branch.</p>
+      <label for="trade-mode">Periods on the map</label><select id="trade-mode"><option value="active">Selected date only</option><option value="history">All catalogue periods · compare history</option></select>
+      <label for="trade-kind">Route type</label><select id="trade-kind"><option value="all">All types</option><option value="land">Land networks</option><option value="sea">Sea networks</option><option value="canal">Canals</option></select>
+      <label for="trade-search">Find a route, place or goods</label><input id="trade-search" type="search" placeholder="Silk Roads, salt, Santa Fe…">
+      <button id="trade-tour" class="quiet">Explore Silk Roads · 800 CE ↗</button><button id="trade-show-all" class="quiet">Show all routes for this filter</button>
+      <button id="trade-fit" class="quiet">Fit route overview ↗</button>
+      <div id="trade-count" role="status"></div><details><summary>Browse the complete current catalogue</summary><div id="trade-list"></div></details>
+    </details>
     <details id="culture-explorer" class="evidence-explorer" hidden><summary>Selected culture reconstructions</summary>
       <p>Partial source footprints, not ethnic, genetic or political borders. Snapshots are carried forward as a display assumption. Coverage is selected, not global.</p>
       <label for="culture-kind">Archaeological tradition</label><select id="culture-kind"><option value="all">All selected traditions</option></select>
@@ -109,10 +141,13 @@
     </details>
     <button id="clear-focus" class="quiet" hidden>Clear entity focus ×</button>
   </aside>
-  <section class="map-caption" aria-label="Map caveat"><span class="hatch"></span><span>Uncoloured land = no data in this layer.<br>Boundaries are approximate. Confidence is not assessed.</span></section>
+  <section class="map-caption" aria-label="Map caveat"><span class="hatch"></span><span id="map-caption-text">Uncoloured land = no data in this layer.<br>Boundaries are approximate. Confidence is not assessed.</span></section>
   <div id="status" class="status" role="status" aria-live="polite">Loading the historical record…</div><button id="retry" class="retry" hidden>Retry loading</button>
   <aside id="details" class="details card" aria-label="Selected historical evidence" hidden></aside>
   <section class="timeline card" aria-label="Historical timeline">
+    <div class="time-controls"><label for="time-precision">Time detail</label><select id="time-precision"><option value="year">Year overview</option><option value="day">Exact day</option></select><div id="date-controls" hidden><label for="date-input">Date · YYYY-MM-DD BCE/CE</label><input id="date-input" placeholder="1066-10-14 CE" aria-describedby="date-caveat"><label for="date-calendar">Calendar</label><select id="date-calendar"><option value="gregorian">Proleptic Gregorian</option><option value="julian">Julian</option></select></div></div>
+    <p id="date-caveat" class="time-caveat">Days refine navigation, not source accuracy. Year-only records retain their date windows; year overview includes evidence by year end.</p>
+    <nav id="technology-navigation" aria-label="Technology evidence dates" hidden><div id="technology-progress" role="status"></div><div class="technology-date-buttons"><button id="technology-first">First evidence date</button><button id="technology-previous">Previous evidence date</button><button id="technology-next">Next evidence date</button><button id="technology-coverage-next" hidden>Next regional date</button><button id="technology-modern" hidden>Modern coverage · 2026</button></div></nav>
     <div class="timeline-top"><div><div class="eyebrow">THE WORLD IN</div><output id="year-output">117 CE</output></div><div class="jump-presets"><button data-year="-2500">Early states</button><button data-year="117">Rome · 117</button><button data-year="1280">Mongols · 1280</button><button data-year="1920">1920</button></div><div class="year-entry"><label for="year-input">Jump to year</label><input id="year-input" value="117 CE" aria-describedby="year-help"><small id="year-help">BP: before 1950 CE · ya: before 2026 CE</small></div></div>
     <div class="track"><label class="sr-only" for="year-slider">Year</label><input id="year-slider" type="range" min="0" max="5425" value="3516" step="1"><div class="ticks" aria-hidden="true"><span>3400 BCE</span><span>2000 BCE</span><span>1000 BCE</span><span>1 CE</span><span>1000 CE</span><span>2026 CE</span></div></div>
     <div class="timeline-bottom"><div class="playback"><button id="previous" aria-label="Previous year">‹</button><button id="play" class="play" aria-label="Play timeline">▶</button><button id="next" aria-label="Next year">›</button><label class="sr-only" for="speed">Playback speed</label><select id="speed"><option value="1">1 year / sec</option><option value="10" selected>10 years / sec</option><option value="100">100 years / sec</option></select></div><span id="feature-count">Preparing data</span><button id="share" class="quiet">Copy view link ↗</button></div>

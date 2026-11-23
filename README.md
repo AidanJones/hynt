@@ -1,12 +1,28 @@
 # Hynt — Human History Atlas
 
+Updated 23 November 2026: the atlas now uses hierarchical S2 map cells, sparse dated technology claims and global day navigation, with trade-route history and regional maths coverage before 1771. See [the implementation guide](MAP_CELLS_AND_TIME.md). Publishing runs through the GitHub Pages verification workflow; dated reports describe the local validation performed before release.
+
 [Open the live atlas](https://aidanjones.github.io/hynt/).
 
 Hynt (Welsh: the course, the way taken) maps changing claimed or controlled territory, with sources attached to every shape.
 
-The viewer includes Cliopatria polities, regional technology evidence, Britain/Wales evidence, migration/site stories, dated events/campaigns, separately typed religion proxies, synchronized comparison, territorial rankings and geographic/entity filters. The original build spec remains the product brief; [SPEC_REVIEW.md](SPEC_REVIEW.md) records corrections and implementation decisions. Remaining source-review/device work is tracked in Beads.
+The viewer includes Cliopatria polities, regional technology evidence, Britain/Wales evidence, migration/site stories, selected archaeological culture snapshots, dated events/campaigns, separately typed religion proxies, synchronized comparison, territorial rankings and geographic/entity filters. The original build spec remains the product brief; [SPEC_REVIEW.md](SPEC_REVIEW.md) records corrections and implementation decisions. Remaining source-review/device work is tracked in Beads.
+
+Fresh views now default to inferred writing coverage, with map clicks leading to the underlying evidence and assumptions. **Explore trade-route history** opens a sourced global starting catalogue of 14 network phases, with date/history/type filters and source details. See [TRADE_ROUTES_AND_REACH.md](TRADE_ROUTES_AND_REACH.md) for the current models, catalogue coverage and the planned valley/catchment extension.
 
 ## Run locally
+
+[Technology map review (23 November)](TECHNOLOGY_MAP_REVIEW.md) identifies the missing regional/modern coverage, compares the model with Diamond's diffusion framing and records ordered Beads follow-ups. The current technology maps remain selected evidence and explicit scenarios, rather than complete adoption histories.
+
+The [first regional coverage increment](REGIONAL_TECHNOLOGY_COVERAGE.md) is implemented locally: maths and writing have a **Modern coverage · 2026** button, with blue availability assumptions and clickable sources. These begin at a chosen 2021 benchmark; intervening historical spread still needs regional evidence.
+
+Maths now also has ten historical regional hypotheses, from the Nile valley through Chinese, Indian, Maya, Arabic and European traditions. **Next regional date** navigates these areas separately from the evidence markers. The modern global benchmark remains a modelling boundary, not an arrival date.
+
+The American follow-up adds New England and Atlantic North American mathematical coverage before 1771, plus Andean accounting, bringing historical maths regions to thirteen. Sources include Harvard, the Library of Congress and the Smithsonian. Click the selected regions for the underlying evidence and boundary assumptions.
+
+On Windows, double-click **Start Atlas.cmd** in the project folder. It starts the loopback web server and opens the browser. Keep the launcher window running; Ctrl+C stops it. Running it again reopens the existing server for this workspace. Alternatively run `python serve_atlas.py`; it needs only Python's standard library.
+
+Use the `http://127.0.0.1:8765/` address printed by the launcher, rather than opening `atlas/index.html` as a `file://` URL. Direct file opens show a help screen because browsers block the modules and data requests in that mode. If the default port is occupied, the launcher chooses another and opens the correct address.
 
 No viewer build, package install, CDN, API key or backend is required. From the repository root:
 
@@ -16,9 +32,9 @@ python -m http.server 8000 --bind 127.0.0.1 --directory atlas
 
 Open http://127.0.0.1:8000 in a browser with WebGL 2 and the standard gzip `DecompressionStream` API (current major browsers). Serve over HTTP; opening `index.html` as a file does not support modules and data fetching.
 
-The viewer supports 300,000 BP–2026 CE with a piecewise slider: 1,000-year prehistoric steps to 12,000 BP, then 50-year steps to 3400 BCE, then annual steps. There is no civil year zero. `BP` means before 1950 CE; `ya` means before the atlas's fixed 2026 endpoint. Precise BCE/CE and BP input, playback, sourced details, search, regions and shareable state are supported. Polity coverage remains 3400 BCE–2024 CE and is not extrapolated.
+The viewer supports 300,000 BP–2026 CE with a piecewise slider: 1,000-year prehistoric steps to 12,000 BP, then 50-year steps to 3400 BCE, then annual slider steps. **Time detail → Exact day** adds daily input, previous/next and playback using Gregorian or Julian calendars. Source precision is retained; year-only records remain year-level reconstructions. There is no civil year zero. `BP` means before 1950 CE; `ya` means before the atlas's fixed 2026 endpoint. Precise BCE/CE and BP input, playback, sourced details, search, regions and shareable state are supported. Polity coverage remains 3400 BCE–2024 CE and is not extrapolated.
 
-Enable **Technologies & knowledge**, choose farming/herding, ironworking, algebra, printing, writing or paper, and open **Explore dated milestones** to jump between evidence records. Each marker lists the package's locally evidenced components and citations. Hollow markers show a dating window; dashed connections are schematic and individually sourced. Past markers represent recorded evidence, not continuous use or universal adoption. Example: `http://127.0.0.1:8000/#y=1145&l=polity,technology&t=algebra&c=20,35,2`. See [technology-report.md](technology-report.md) for coverage and [PRE_ROMAN_BRITAIN.md](PRE_ROMAN_BRITAIN.md) for the Wales/Britain investigation.
+Choose **Explore technology spread** to begin writing at 3200 BCE, then use **Next evidence date** and **Previous evidence date** above the timeline. To follow farming/herding, ironworking, mathematics, algebra, printing or paper, open the technology explorer, choose a package and select **Start at first selected evidence**. On phones, **Show controls** reopens the package selector. **Explore dated milestones** lists individual sources. Each marker lists locally evidenced components and citations. Hollow markers show a dating window; dashed connections are schematic and individually sourced. Past markers represent recorded evidence, not continuous use or universal adoption. Regional coverage defaults to inferred reach; an evidence-only view is available. Modelled areas link to their seed records and assumptions. See [technology-report.md](technology-report.md), [behaviour scenarios](tests/BEHAVIOURS.md), [usability QA](technology-usability-report.md) and [PRE_ROMAN_BRITAIN.md](PRE_ROMAN_BRITAIN.md).
 
 Enable **Britain & Wales evidence**, expand its explorer, and choose **Explore Wales · 700 BCE**. Browse archaeological sites, metalwork, communities and named rulers, or search for Caratacus, Tasciovanus or Llyn Fawr. **Recorded by this year** keeps earlier evidence; **Dating overlaps this year** uses the actual cited interval. Points are approximate evidence anchors, not kingdoms or tribal boundaries. Example: `http://127.0.0.1:8000/#y=51&l=britain&bk=ruler&bm=window&c=-3,52,5`.
 
@@ -38,7 +54,7 @@ The first build fetches a pinned archive to ignored `pipeline/raw/`. Use `--offl
 
 Outputs include packed era files, a manifest, citations, an entity index, [build-report.md](build-report.md) and [pipeline/quarantine.json](pipeline/quarantine.json). Invalid source dates are quarantined without guessing; other validation failures stop the build. Geography is simplified for overview use, not precise boundary analysis. Packaging then deduplicates exact geometry, delta-encodes coordinates with exact exceptions and gzips the result. Every chunk must reproduce all validated coordinates and properties exactly. The viewer reconstructs standard GeoJSON before passing it to MapLibre. See [performance-report.md](performance-report.md).
 
-Technology data is edited in `pipeline/curated/technologies.json`, `technology-expansion.json` and `technology-regional.json`. Rebuild with `python -m pipeline.technologies`; validation requires dates, citations, coordinates, BP epoch consistency and chronological connections. There are seven packages and 32 attestations, including writing, paper and mathematics. Then run `python -m pipeline.technology_regions` to refresh the 955 land chunks and optional dated-polity coverage assumptions. The full pipeline includes both steps. See [technology-regions-report.md](technology-regions-report.md) for the inference rules and research limits.
+Technology data is edited in `pipeline/curated/technologies.json`, `technology-expansion.json`, `technology-regional.json` and `technology-americas.json`; regional areas are in `technology-coverage.json`. Rebuild with `python -m pipeline.technologies`; validation requires dates, citations, coordinates, BP epoch consistency and chronological connections. There are seven packages and 35 attestations, including writing, paper and mathematics. Then run `python -m pipeline.technology_regions` to refresh 8,412 S2 land cells and seven lazy sparse-claim files, with optional dated-polity coverage assumptions. The full pipeline includes both steps. See [technology-regions-report.md](technology-regions-report.md) for the inference rules and research limits.
 
 British evidence is edited in `pipeline/curated/britain.json`; rebuild with `python -m pipeline.britain`. The full pipeline includes both curated layers. `python -m pipeline.package` converts a legacy manifest/GeoJSON export to the packed format; it is also part of the full build. To inspect a packed chunk in Python, use `pipeline.package.read_collection(path)`.
 
@@ -64,10 +80,16 @@ node --test tests/*.test.js
 ./.venv/Scripts/python.exe tests/audit_smoke.py http://127.0.0.1:8000
 ./.venv/Scripts/python.exe tests/cross_era_smoke.py http://127.0.0.1:8000
 ./.venv/Scripts/python.exe tests/technology_regions_smoke.py http://127.0.0.1:8000
+./.venv/Scripts/python.exe tests/technology_journey_e2e.py http://127.0.0.1:8000
+./.venv/Scripts/python.exe tests/subyear_spread_e2e.py http://127.0.0.1:8000
+./.venv/Scripts/python.exe tests/inferred_reach_e2e.py http://127.0.0.1:8000
+./.venv/Scripts/python.exe tests/trade_routes_e2e.py http://127.0.0.1:8000
 ./.venv/Scripts/python.exe tests/events_smoke.py http://127.0.0.1:8000
 ./.venv/Scripts/python.exe tests/religion_smoke.py http://127.0.0.1:8000
 ./.venv/Scripts/python.exe tests/focus_ranking_smoke.py http://127.0.0.1:8000
 ./.venv/Scripts/python.exe tests/review_polish_smoke.py http://127.0.0.1:8000
+./.venv/Scripts/python.exe tests/cultures_review_smoke.py http://127.0.0.1:8000
+./.venv/Scripts/python.exe tests/device_check_smoke.py http://127.0.0.1:8000
 # Run separately from other browser tests:
 ./.venv/Scripts/python.exe tests/browser_performance.py http://127.0.0.1:8000
 # Windows Direct3D test; inspect the reported renderer, not just this flag:
@@ -86,8 +108,12 @@ bd show hynt-deep
 
 Beads tracks the initial milestones and follow-up work, including technologies and pre-Roman Britain/Wales. `.beads/issues.jsonl` is an interchange snapshot; the local Dolt database holds live state. Refresh it with `bd export -o .beads/issues.jsonl`. In a fresh clone, initialize Beads and import the snapshot; JSONL is not a full database history backup.
 
+## Storage design research
+
+[SPREAD_STORAGE_DESIGN.md](SPREAD_STORAGE_DESIGN.md) records the original design comparison. [MAP_CELLS_AND_TIME.md](MAP_CELLS_AND_TIME.md) documents the implemented S2 grid and sparse day-capable claims. Run `python -m pipeline.storage_study` to reproduce [the storage measurements](benchmarks/storage-study-2026-11-22.json). The script is offline and does not modify viewer data. S2 and day navigation are implemented; no database or daily snapshot archive is required. Run `python -m pipeline.cell_pilot` for the resolution comparison. Follow-ups are tracked in Beads and [TODO.md](TODO.md).
+
 ## Evidence and licences
 
-Application code is MIT. Cliopatria data is **CC BY 4.0**, attributed to its contributors and the Seshat Global History Databank. Natural Earth land is public domain; MapLibre is BSD-3-Clause. See [pipeline/LICENCES.md](pipeline/LICENCES.md) and the viewer's About dialog for attribution and transformations.
+Application code is MIT. Cliopatria data is **CC BY 4.0**, attributed to its contributors and the Seshat Global History Databank. The six selected historical-basemaps culture snapshots are separately **GPL-3.0-only**, with licence, source and transformation notice bundled. Original curated factual summaries are CC0. Natural Earth land is public domain; MapLibre is BSD-3-Clause. See [pipeline/LICENCES.md](pipeline/LICENCES.md) and the viewer's About dialog for attribution and transformations.
 
 Blank land means missing data. Confidence is shown as not assessed, because the source does not provide individual ratings. A polity shape does not represent a homogeneous people or religion. Present-day coastlines provide context. The atlas is published through the verified GitHub Pages workflow.

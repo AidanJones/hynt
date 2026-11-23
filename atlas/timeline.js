@@ -1,4 +1,5 @@
 import {ordinal,civil,bpToCivil,civilToBP} from './chronology.js';
+import {parseDate,dateParts,formatDate,dayNumber,yearBounds} from './temporal.js';
 export {ordinal,civil};
 export const MIN_YEAR = bpToCivil(300000);
 export const MAX_YEAR = 2026;
@@ -39,7 +40,22 @@ export function bindTimeline(onYear) {
   const input = document.querySelector('#year-input');
   const play = document.querySelector('#play');
   const speed = document.querySelector('#speed');
-  let current = 117, running = false, last = 0, accumulated = 0;
+  let current = 117, selectedDay=null,calendar='gregorian',running = false, last = 0, accumulated = 0;
+  const precision=document.querySelector('#time-precision'),dateInput=document.querySelector('#date-input'),calendarInput=document.querySelector('#date-calendar');
+  function onDay(day) {
+    const clipped=Math.max(yearBounds(MIN_YEAR)[0],Math.min(yearBounds(MAX_YEAR)[1]-1,day));
+    onYear(dateParts(clipped).year,clipped,calendar);
+  }
+  precision.onchange=()=>{stop();if(precision.value==='day')onDay(dayNumber(current,1,1,calendar));else onYear(current,null,calendar);};
+  calendarInput.onchange=()=>{calendar=calendarInput.value;stop();if(selectedDay!==null)onDay(selectedDay);else onYear(current,null,calendar);};
+  dateInput.onchange=()=>{
+    const day=parseDate(dateInput.value,calendar);
+    const valid=day!==null&&day>=yearBounds(MIN_YEAR)[0]&&day<yearBounds(MAX_YEAR)[1];
+    dateInput.setCustomValidity(valid?'':'Enter YYYY-MM-DD BCE/CE within the atlas range, using the selected calendar. No civil year zero.');
+    if(valid){stop();onDay(day);}else dateInput.reportValidity();
+  };
+  dateInput.oninput=()=>dateInput.setCustomValidity('');
+  dateInput.onkeydown=e=>{if(e.key==='Enter'){dateInput.dispatchEvent(new Event('change'));dateInput.blur();}};
   slider.max = sliderValue(MAX_YEAR);
   const ticks = document.querySelector('.ticks'); ticks.replaceChildren();
   for (const year of [MIN_YEAR,-3400,1,2026]) {
@@ -56,8 +72,8 @@ export function bindTimeline(onYear) {
     last = now;
     if (accumulated >= 1) {
       const delta = Math.floor(accumulated); accumulated -= delta;
-      onYear(current<-3400 ? stepTimeline(current,delta) : stepYear(current, delta));
-      if (current >= MAX_YEAR) stop();
+      if(selectedDay!==null)onDay(selectedDay+delta);else onYear(current<-3400 ? stepTimeline(current,delta) : stepYear(current, delta));
+      if (selectedDay!==null?selectedDay>=yearBounds(MAX_YEAR)[1]-1:current>=MAX_YEAR) stop();
     }
     if (running) requestAnimationFrame(frame);
   }
@@ -70,23 +86,29 @@ export function bindTimeline(onYear) {
   });
   input.addEventListener('input', () => input.setCustomValidity(''));
   input.addEventListener('keydown', event => {if (event.key === 'Enter') {input.dispatchEvent(new Event('change')); input.blur();}});
-  document.querySelector('#previous').onclick = () => {stop(); onYear(stepTimeline(current, -1));};
-  document.querySelector('#next').onclick = () => {stop(); onYear(stepTimeline(current, 1));};
+  document.querySelector('#previous').onclick = () => {stop(); if(selectedDay!==null)onDay(selectedDay-1);else onYear(stepTimeline(current, -1));};
+  document.querySelector('#next').onclick = () => {stop(); if(selectedDay!==null)onDay(selectedDay+1);else onYear(stepTimeline(current, 1));};
   document.querySelectorAll('[data-year]').forEach(button => button.onclick = () => {stop(); onYear(Number(button.dataset.year));});
   play.onclick = () => {
     if (running) {stop(); return;}
-    if (current === MAX_YEAR) onYear(MIN_YEAR);
+    if(selectedDay!==null&&selectedDay>=yearBounds(MAX_YEAR)[1]-1)onDay(yearBounds(MIN_YEAR)[0]);
+    else if (selectedDay===null&&current === MAX_YEAR) onYear(MIN_YEAR);
     running = true; last = performance.now(); accumulated = 0;
     play.textContent = 'Ⅱ'; play.setAttribute('aria-label', 'Pause timeline'); requestAnimationFrame(frame);
   };
   document.addEventListener('visibilitychange', () => {if (document.hidden) stop();});
   return {
     stop,
-    update(year) {
-      for(const option of speed.options)option.textContent=`${option.value} ${year<-3400?'steps':'years'} / sec`;
+    update(year,day=null,selectedCalendar='gregorian') {
+      selectedDay=day;calendar=selectedCalendar;precision.value=day===null?'year':'day';calendarInput.value=calendar;
+      document.querySelector('#date-controls').hidden=day===null;
+      document.querySelector('#previous').setAttribute('aria-label',day===null?'Previous year':'Previous day');
+      document.querySelector('#next').setAttribute('aria-label',day===null?'Next year':'Next day');
+      if(day!==null)dateInput.value=formatDate(day,calendar);
+      for(const option of speed.options)option.textContent=`${option.value} ${day!==null?'days':year<-3400?'steps':'years'} / sec`;
       current = year; slider.value = sliderValue(year); input.value = formatYear(year);
       slider.setAttribute('aria-valuetext', formatYear(year));
-      document.querySelector('#year-output').textContent = formatYear(year);
+      document.querySelector('#year-output').textContent = day===null?formatYear(year):formatDate(day,calendar);
     },
   };
 }
