@@ -8,7 +8,7 @@ export function dayNumber(year,month=1,day=1,calendar='gregorian') {
   const a=Math.floor((14-month)/12),yy=y+4800-a,mm=month+12*a-3;
   return day+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)+(calendar==='gregorian'?-Math.floor(yy/100)+Math.floor(yy/400)-32045:-32083)-1721426;
 }
-export function yearBounds(year){return [dayNumber(year),dayNumber(year===-1?1:year+1)];}
+export function yearBounds(year,calendar='gregorian'){return [dayNumber(year,1,1,calendar),dayNumber(year===-1?1:year+1,1,1,calendar)];}
 export function dateParts(tick,calendar='gregorian') {
   if(!Number.isSafeInteger(tick))throw Error('Invalid day');
   let lo=-1000000,hi=1000000;

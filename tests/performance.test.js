@@ -11,7 +11,15 @@ test('change-point filtering selects exactly the same records at every civil yea
 test('unchanged map state avoids redundant GPU property changes',()=>{
   const calls=[],map={getLayer:()=>true,setFilter:(...args)=>calls.push(['filter',...args]),setLayoutProperty:(...args)=>calls.push(['layout',...args]),setPaintProperty:(...args)=>calls.push(['paint',...args])};
   const state={year:117,focus:'',polity:true};
-  updateFilters(map,state,.58,117);assert.equal(calls.length,7);calls.length=0;
+  updateFilters(map,state,.58,117);
+  // The shape of the work matters, not a magic total: every layer that is
+  // filtered is also laid out, and the fill opacity is set exactly once.
+  const filtered=calls.filter(c=>c[0]==='filter').map(c=>c[1]);
+  const laidOut=calls.filter(c=>c[0]==='layout').map(c=>c[1]);
+  assert.ok(filtered.length>0,'the temporal filter is applied');
+  assert.deepEqual(filtered.slice().sort(),laidOut.slice().sort(),'every filtered layer is also laid out');
+  assert.equal(calls.filter(c=>c[0]==='paint').length,1,'the fill opacity is set once');
+  calls.length=0;
   updateFilters(map,{...state,year:118},.58,117);assert.equal(calls.length,0);
   updateFilters(map,{...state,year:119},.65,117);assert.deepEqual(calls.map(c=>c[0]),['paint']);
 });

@@ -1,4 +1,4 @@
-import {element,link} from './panel.js';
+import {element,link,openPanel} from './panel.js';
 import {formatYear} from './timeline.js';
 import {queryDay,dayNumber} from './temporal.js';
 
@@ -51,9 +51,8 @@ export class TradeRoutes {
   select(route,jump=false){this.onSelect(route,jump);this.selected=route;this.showDetails(route);}
   clear(){this.selected=null;}
   showDetails(route){
-    const panel=document.querySelector('#details');panel.replaceChildren();panel.hidden=false;
-    const close=element('button','×','close');close.setAttribute('aria-label','Close trade route details');close.onclick=()=>{this.clear();panel.hidden=true;};
-    panel.append(close,element('div','HISTORICAL TRADE NETWORK','eyebrow'),element('h2',route.name),element('p',route.date_label),element('span',`${routeStatus(route,this.state)} · ${route.kind} · schematic geography`,'badge'),element('p',route.summary));
+    const panel=openPanel({eyebrow:'HISTORICAL TRADE NETWORK',title:route.name,onClose:()=>this.clear(),closeLabel:'Close trade route details'});
+    panel.append(element('p',route.date_label),element('span',`${routeStatus(route,this.state)} · ${route.kind} · schematic geography`,'badge'),element('p',route.summary));
     panel.append(element('h3','Period and changes'),element('p',route.period_note));
     for(const c of route.closures||[])panel.append(element('p',c.note));
     panel.append(element('h3','Goods and exchanges'),element('p',route.goods.join(' · ')),element('h3','Selected connections'));

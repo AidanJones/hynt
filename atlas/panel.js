@@ -14,13 +14,34 @@ export function link(text, url) {
   } catch {return element('span', text);}
   return a;
 }
-export function showDetails(feature, sources, onFocus, candidates = [], onClose = () => {}, reviewNotes = [], entities = []) {
+/**
+ * Open the detail panel with its header, and hand the panel back.
+ *
+ * Every layer used to empty the panel, build its own close button and give
+ * that button its own accessible name. The header now lives here, so a layer
+ * supplies only the eyebrow, the title and its own body.
+ *
+ * @param {object} options
+ * @param {string} options.eyebrow  the small heading above the title
+ * @param {string} options.title    the heading of the panel
+ * @param {Function} [options.onClose]  called when the panel is closed
+ * @param {string} [options.closeLabel]  the accessible name of the close button
+ * @returns {HTMLElement} the panel, so the caller can append its body
+ */
+export function openPanel({eyebrow, title, onClose, closeLabel = 'Close details'} = {}) {
   const panel = document.querySelector('#details');
   panel.replaceChildren(); panel.hidden = false;
+  const close = element('button', '×', 'close'); close.setAttribute('aria-label', closeLabel);
+  close.onclick = () => {panel.hidden = true; if (onClose) onClose();};
+  panel.append(close);
+  if (eyebrow) panel.append(element('div', eyebrow, 'eyebrow'));
+  if (title) panel.append(element('h2', title));
+  return panel;
+}
+
+export function showDetails(feature, sources, onFocus, candidates = [], onClose = () => {}, reviewNotes = [], entities = []) {
   const p = feature.properties;
-  const close = element('button', '×', 'close'); close.setAttribute('aria-label', 'Close polity details');
-  close.onclick = () => {panel.hidden = true; onClose();}; panel.append(close);
-  panel.append(element('div', 'THE HISTORICAL RECORD', 'eyebrow'), element('h2', p.name));
+  const panel = openPanel({eyebrow: 'THE HISTORICAL RECORD', title: p.name, onClose, closeLabel: 'Close polity details'});
   panel.append(element('p', `${formatYear(p.from)} – ${formatYear(p.display_to ?? p.source_to)} · ${p.kind}`));
   if(p.date_note)panel.append(element('p',p.date_note));
   if(p.identity_note)panel.append(element('h3','Reviewed identity correction'),element('p',p.identity_note),link('Identity reference',p.identity_source));

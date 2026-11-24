@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {coverageRows} from '../atlas/technology-regions.js';
+import {coverageRows,bandSignature,rowsEqual,sameCellIds} from '../atlas/technology-regions.js';
 import {readState,serializeState} from '../atlas/state.js';
 import {spreadFixture} from './spread-fixture.js';
 import {dayNumber} from '../atlas/temporal.js';
@@ -78,4 +78,48 @@ test('all coverage modes and old links round-trip safely',()=>{
   assert.equal(readState('#y=117&tc=bad').technologyCoverage,'model');
   assert.equal(readState('').technologyPackage,'writing');
   assert.equal(readState('').technologyCoverage,'model');
+});
+
+test('the regional change key depends only on its inputs, not on the cells',()=>{
+  const inputs={package:'writing',coverage:'model',tick:42,revision:7};
+  const key=bandSignature(inputs);
+  assert.equal(key,bandSignature({...inputs}),'the same inputs must give the same key');
+  assert.notEqual(key,bandSignature({...inputs,tick:43}),'a different day is a different key');
+  assert.notEqual(key,bandSignature({...inputs,package:'iron'}),'a different package is a different key');
+  assert.notEqual(key,bandSignature({...inputs,coverage:'evidence'}),'a different coverage is a different key');
+  assert.notEqual(key,bandSignature({...inputs,revision:8}),'newly loaded data is a different key');
+  // The key must not grow with the number of cells, or it is no cheaper than
+  // stringifying them.
+  assert.ok(key.length<32,`the key should stay short, got ${key.length} characters`);
+});
+
+const row=(over={})=>({cell:{geometry:{type:'Point',coordinates:[0,0]},properties:{}},status:'direct',first:{id:'writing-uruk'},model:{attestation:'writing-uruk'},evidence:[{id:'a'}],assumptions:[],regions:[{id:'r1'}],...over});
+
+test('row comparison notices every field that changes the map',()=>{
+  const base=row();
+  assert.equal(rowsEqual([base],[row()]),true);
+  assert.equal(rowsEqual([base],[row({status:'window'})]),false);
+  assert.equal(rowsEqual([base],[row({first:{id:'writing-harappa'}})]),false);
+  assert.equal(rowsEqual([base],[row({model:{attestation:'writing-harappa'}})]),false);
+  assert.equal(rowsEqual([base],[row({evidence:[{id:'a'},{id:'b'}]})]),false);
+  assert.equal(rowsEqual([base],[row({assumptions:[{id:'x'}]})]),false);
+  assert.equal(rowsEqual([base],[row({regions:[{id:'r1'},{id:'r2'}]})]),false);
+  assert.equal(rowsEqual([base],[row({regions:[{id:'r9'}]})]),false);
+  assert.equal(rowsEqual([base],[row({cell:{geometry:null,properties:{}}})]),false);
+  assert.equal(rowsEqual([base],[row({first:null})]),false);
+  assert.equal(rowsEqual([base,row({status:'window'})],[row(),row({status:'window'})]),true);
+  assert.equal(rowsEqual([base],[row(),row()]),false,'different row counts differ');
+  assert.equal(rowsEqual(null,[row()]),false);
+  assert.equal(rowsEqual([row()],null),false);
+});
+
+test('cell lists are compared by identity, not by being rebuilt',()=>{
+  const a=[{id:'s2:6:89e3'},{id:'s2:6:89c3'}];
+  assert.equal(sameCellIds(a,[{id:'s2:6:89e3'},{id:'s2:6:89c3'}]),true);
+  assert.equal(sameCellIds(a,[{id:'s2:6:89e3'},{id:'s2:6:89c7'}]),false);
+  assert.equal(sameCellIds(a,[{id:'s2:6:89e3'}]),false);
+  assert.equal(sameCellIds(a,[]),false);
+  assert.equal(sameCellIds(null,a),false);
+  assert.equal(sameCellIds(a,null),false);
+  assert.equal(sameCellIds([],[]),true);
 });

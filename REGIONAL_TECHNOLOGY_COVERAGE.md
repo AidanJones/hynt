@@ -1,5 +1,8 @@
 # Regional technology coverage — first increment
 
+<!-- FIGURES: current as of data revision 5f433377139a6eeaeacbdc894b70f8805b72c8b5; regenerate with `python -m pipeline.report_figures --write` -->
+> **Figures current as of `5f43337`** — Sparse spread claims: 114 · Shared cell sets: 74 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14342019 · Technology packages: 7 · Technology attestations: 35 · Polity entities: 1444 · Polity shapes: 13412
+
 Implemented locally on 23 November 2026; not published.
 
 ## American coverage correction
@@ -41,7 +44,7 @@ The first two records are explicitly **regional availability assumptions**, disp
 
 `pipeline/curated/technology-coverage.json` contains independent regional records with technology, components, meaning, sources, date limits and either a world-land scope or original Polygon/MultiPolygon geometry. `pipeline.technologies` validates and publishes them alongside the selected observations. `pipeline.spread` intersects regional geometry with existing S2 cells and shares the resulting cell memberships. It emits finite half-open validity intervals and distinct coverage IDs, without creating artificial point attestations or recursive seeds. Global coverage shares one target set across both packages.
 
-The atlas now contains 90 sparse claims and 53 shared cell sets: the previous 88 claims plus two modern regional assumptions. Geometry remains shared. There are no daily world snapshots. Package revision hashes include curated coverage and its source metadata. No new schema version is required: the v2 sparse ledger now has regional claim bases and coverage references alongside direct, polity and reach claims. Consumers must classify by basis/reference rather than requiring every claim to have point evidence.
+The atlas now contains 114 sparse claims and 74 shared cell sets: the earlier 88 claims plus the modern regional assumptions and the American additions. Geometry remains shared. There are no daily world snapshots. Package revision hashes include curated coverage and its source metadata. No new schema version is required: the v2 sparse ledger now has regional claim bases and coverage references alongside direct, polity and reach claims. Consumers must classify by basis/reference rather than requiring every claim to have point evidence.
 
 Rebuild with `python -m pipeline.technologies` followed by `python -m pipeline.spread`, or use the normal full pipeline. A geometry/cell-grid change still requires rebuilding map cells first.
 

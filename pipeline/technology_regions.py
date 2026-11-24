@@ -11,6 +11,7 @@ from shapely.ops import unary_union
 
 from pipeline.package import read_collection
 from pipeline.technologies import load_curated, validate
+from pipeline.validate import require
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'atlas/data'
@@ -45,7 +46,7 @@ def polygons_only(geometry):
 
 
 def make_cells(land, step=STEP):
-    assert step == STEP, 'Cell IDs and labels require the fixed five-degree grid'
+    require(step == STEP, 'Cell IDs and labels require the fixed five-degree grid')
     cells = []
     for south in range(-60, 90, step):
         for west in range(-180, 180, step):
@@ -73,7 +74,7 @@ def build_ledger(cells, attestations, polities):
     facts = []; inferred = []
     for a in sorted(attestations, key=lambda a:(a['date_to'],a['id'])):
         origin = cell_id(*a['coordinates'])
-        assert origin in geometries, f"No land chunk for {a['id']}"
+        require(origin in geometries, f"No land chunk for {a['id']}")
         facts.append({'cell':origin, 'attestation':a['id']})
         point = Point(a['coordinates'])
         year = a['date_to']

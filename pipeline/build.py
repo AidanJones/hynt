@@ -12,6 +12,9 @@ from pathlib import Path
 from shapely import make_valid
 from shapely.geometry import mapping, shape
 from pipeline.identity import apply_identity,entity_index
+from pipeline.chronology import next_civil_year
+from pipeline.validate import require
+from pipeline.figures import GENERATED_MARKER, banner as figures_banner
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / 'pipeline' / 'raw'
@@ -23,7 +26,7 @@ TOLERANCE = 0.035  # degrees; world overview, not survey geometry
 
 
 def next_year(year):
-    return 1 if year == -1 else year + 1
+    return next_civil_year(year)
 
 
 def fetch(url, path):
@@ -87,45 +90,42 @@ def normalize(feature, index):
 
 def validate_feature(feature, sources):
     p = feature['properties']
-    assert p['from'] != 0 and p['to'] != 0 and p['from'] < p['to']
-    assert p['entity'] and p['sources'] and all(s in sources for s in p['sources'])
-    assert p['confidence'] in ('unknown', 'high', 'medium', 'low', 'speculative')
+    require(p['from'] != 0 and p['to'] != 0 and p['from'] < p['to'], f"{p.get('id')}: invalid civil-year interval")
+    require(p['entity'] and p['sources'] and all(s in sources for s in p['sources']),
+            f"{p.get('id')}: missing entity or unknown source citation")
+    require(p['confidence'] in ('unknown', 'high', 'medium', 'low', 'speculative'),
+            f"{p.get('id')}: unknown confidence value")
     g = shape(feature['geometry'])
-    assert not g.is_empty and g.is_valid and g.geom_type in ('Polygon', 'MultiPolygon')
-    assert all(math.isfinite(v) for v in g.bounds)
-    assert -180.001 <= g.bounds[0] <= g.bounds[2] <= 180.001
-    assert -90.001 <= g.bounds[1] <= g.bounds[3] <= 90.001
+    require(not g.is_empty and g.is_valid and g.geom_type in ('Polygon', 'MultiPolygon'),
+            f"{p.get('id')}: geometry must be a valid, non-empty polygon")
+    require(all(math.isfinite(v) for v in g.bounds), f"{p.get('id')}: geometry bounds are not finite")
+    require(-180.001 <= g.bounds[0] <= g.bounds[2] <= 180.001, f"{p.get('id')}: geometry crosses the antimeridian")
+    require(-90.001 <= g.bounds[1] <= g.bounds[3] <= 90.001, f"{p.get('id')}: geometry leaves the valid latitude range")
 
 
-def main():
-    from pipeline.technologies import main as build_technologies
-    from pipeline.britain import main as build_britain
-    from pipeline.migrations import main as build_migrations
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--offline', action='store_true', help='Require cached input, do not fetch')
-    args = parser.parse_args()
-    build_technologies()
-    build_britain()
-    build_migrations()
-    archive = RAW / 'cliopatria.geojson.zip'
-    if not args.offline:
-        fetch(BASE + archive.name, archive)
-        fetch(BASE + 'LICENSE.md', RAW / 'LICENSE.md')
-    if hashlib.sha256(archive.read_bytes()).hexdigest() != ARCHIVE_SHA:
+def cached_archive(path):
+    """Read the pinned archive once, and say what to do when it is missing.
+
+    A fresh clone has no cached archive, and `--offline` must not fail with a
+    bare `FileNotFoundError`. The bytes are returned so the archive is read
+    and hashed once per build rather than twice.
+    """
+    if not path.exists():
+        raise FileNotFoundError(
+            f'Cached archive {path.name} is missing. Run the build once without --offline to download it.')
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != ARCHIVE_SHA:
         raise ValueError('Cached Cliopatria archive does not match the pinned SHA-256')
-    with zipfile.ZipFile(archive) as z:
-        names = [n for n in z.namelist() if n.endswith('.geojson')]
-        assert len(names) == 1, 'Expected one GeoJSON archive member'
-        original = json.loads(z.read(names[0]))
-    sources = {'cliopatria': {
-        'title': 'Cliopatria · Seshat Global History Databank',
-        'author': 'Cliopatria contributors / Seshat Global History Databank',
-        'url': f'https://github.com/Seshat-Global-History-Databank/cliopatria/tree/{REVISION}',
-        'licence': 'CC BY 4.0', 'licence_url': 'https://creativecommons.org/licenses/by/4.0/',
-        'revision': REVISION, 'download_url': BASE + archive.name,
-        'sha256': hashlib.sha256(archive.read_bytes()).hexdigest(),
-        'type': 'dataset', 'citation': 'Cliopatria, Seshat Global History Databank, pinned Git revision ' + REVISION,
-        'changes': 'Inclusive dates converted to half-open civil-year intervals; geometries repaired, simplified at 0.035 degrees and rounded to 4 decimals. Original area retained. Confidence not supplied.'}}
+    return data
+
+
+def collect_features(original, quarantine_path):
+    """Normalise the source records and write the quarantine as soon as it is known.
+
+    The quarantine has to be written before the features are validated, or a
+    validation failure leaves the previous run's quarantine in place and the
+    next reader is told about records that are no longer a problem.
+    """
     features, excluded, quarantined, date_decisions = [], Counter(), [], []
     for index, feature in enumerate(original['features']):
         if feature['properties']['Type'] != 'POLITY':
@@ -142,6 +142,39 @@ def main():
                 'reason':'For every valid civil year y != 0, from <= y <= 0 is equivalent to from <= y < 1. This preserves source query membership without inferring a date or changing the raw endpoint.'})
         if index % 1000 == 0:
             print(f'Normalized {index} source records', flush=True)
+    write(quarantine_path, quarantined)
+    return features, excluded, quarantined, date_decisions
+
+
+def main():
+    from pipeline.technologies import main as build_technologies
+    from pipeline.britain import main as build_britain
+    from pipeline.migrations import main as build_migrations
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--offline', action='store_true', help='Require cached input, do not fetch')
+    args = parser.parse_args()
+    build_technologies()
+    build_britain()
+    build_migrations()
+    archive = RAW / 'cliopatria.geojson.zip'
+    if not args.offline:
+        fetch(BASE + archive.name, archive)
+        fetch(BASE + 'LICENSE.md', RAW / 'LICENSE.md')
+    archive_bytes = cached_archive(archive)
+    with zipfile.ZipFile(archive) as z:
+        names = [n for n in z.namelist() if n.endswith('.geojson')]
+        require(len(names) == 1, 'Expected one GeoJSON archive member')
+        original = json.loads(z.read(names[0]))
+    sources = {'cliopatria': {
+        'title': 'Cliopatria · Seshat Global History Databank',
+        'author': 'Cliopatria contributors / Seshat Global History Databank',
+        'url': f'https://github.com/Seshat-Global-History-Databank/cliopatria/tree/{REVISION}',
+        'licence': 'CC BY 4.0', 'licence_url': 'https://creativecommons.org/licenses/by/4.0/',
+        'revision': REVISION, 'download_url': BASE + archive.name,
+        'sha256': hashlib.sha256(archive_bytes).hexdigest(),
+        'type': 'dataset', 'citation': 'Cliopatria, Seshat Global History Databank, pinned Git revision ' + REVISION,
+        'changes': 'Inclusive dates converted to half-open civil-year intervals; geometries repaired, simplified at 0.035 degrees and rounded to 4 decimals. Original area retained. Confidence not supplied.'}}
+    features, excluded, quarantined, date_decisions = collect_features(original, ROOT / 'pipeline' / 'quarantine.json')
     for feature in features:
         validate_feature(feature, sources)
     entities = {}
@@ -158,7 +191,6 @@ def main():
         write(OUT / relative, {'type': 'FeatureCollection', 'features': selected})
         chunks.append({'from': start, 'to': end, 'url': relative, 'features': len(selected), 'bytes': (OUT / relative).stat().st_size})
     write(OUT / 'sources.json', sources)
-    write(ROOT / 'pipeline' / 'quarantine.json', quarantined)
     write(ROOT / 'pipeline' / 'date-decisions.json', date_decisions)
     write(OUT / 'entities.json', entity_index(features))
     write(OUT / 'manifest.json', {'schema_version': 1, 'minimum_year': -3400, 'maximum_year': 2026,
@@ -172,7 +204,9 @@ def main():
     for year, fragment in [(117, 'Roman Empire'), (1280, 'Mongol'), (1920, 'British')]:
         matched = [f for f in features if f['properties']['from'] <= year < f['properties']['to'] and fragment.lower() in f['properties']['name'].lower()]
         checks.append(f'- {year}: {len(matched)} active records matching {fragment}. Source-presence check; expert visual review is still needed.')
-    report = f'''# Build report — milestone 1
+    report = f'''{GENERATED_MARKER}
+{figures_banner()}
+# Build report — milestone 1
 
 Generated by `python -m pipeline.build`. Source revision `{REVISION}`.
 

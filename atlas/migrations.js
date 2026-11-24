@@ -1,4 +1,4 @@
-import {element,link} from './panel.js';
+import {element,link,openPanel} from './panel.js';
 import {ordinal} from './chronology.js';
 
 export function migrationProgress(record,year) {
@@ -52,9 +52,8 @@ export class MigrationLayer {
     }
   }
   showDetails(r) {
-    const panel=document.querySelector('#details');panel.replaceChildren();panel.hidden=false;
-    const close=element('button','×','close');close.setAttribute('aria-label','Close migration details');close.onclick=()=>{panel.hidden=true;this.onClose();};
-    panel.append(close,element('div','MIGRATIONS & DATED PRESENCE','eyebrow'),element('h2',r.name),element('span',r.date_label,'badge'));
+    const panel=openPanel({eyebrow:'MIGRATIONS & DATED PRESENCE',title:r.name,onClose:()=>this.onClose(),closeLabel:'Close migration details'});
+    panel.append(element('span',r.date_label,'badge'));
     panel.append(element('p',r.summary),element('h3','Interpretation & uncertainty'),element('p',r.caveat));
     panel.append(element('p','Present-day coastlines provide orientation only. Ice-age land, sea levels and shorelines differed. A route arrow is a schematic model; a circle is evidence at a site. Neither marks a uniform people or fixed territory.'));
     panel.append(element('h3','Sources & evidence'));

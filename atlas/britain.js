@@ -1,4 +1,4 @@
-import {element, link} from './panel.js';
+import {element, link, openPanel} from './panel.js';
 
 export function visibleBritishRecords(data, year, kind = 'all', mode = 'cumulative') {
   return data.records.filter(r => (kind === 'all' || r.kind === kind)
@@ -35,10 +35,7 @@ export class BritainLayer {
     }
   }
   showDetails(record, year) {
-    const panel = document.querySelector('#details'); panel.replaceChildren(); panel.hidden = false;
-    const close = element('button','×','close'); close.setAttribute('aria-label','Close British evidence details');
-    close.onclick = () => {panel.hidden = true; this.onClose();};
-    panel.append(close,element('div','BRITAIN & WALES · EVIDENCE','eyebrow'),element('h2',record.name));
+    const panel = openPanel({eyebrow: 'BRITAIN & WALES · EVIDENCE', title: record.name, onClose: () => this.onClose(), closeLabel: 'Close British evidence details'});
     panel.append(element('p',`${record.kind} · ${record.place}`),element('span',record.date_label,'badge'));
     if (!(record.date_from <= year && year <= record.date_to)) panel.append(element('p','This is an earlier evidence record; its dating does not overlap the selected year.'));
     panel.append(element('p',record.summary),element('h3','What the dates mean'),element('p',record.date_basis));

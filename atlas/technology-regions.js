@@ -1,7 +1,97 @@
-import {element, link} from './panel.js';
+import {element, link, openPanel} from './panel.js';
 import {formatYear} from './timeline.js';
 import {SpreadStore} from './spread-store.js';
 import {queryDay,possible,uncertain,temporal} from './temporal.js';
+import {mapPadding} from './layout.js';
+
+/**
+ * Should the regional-evidence panel be shown?
+ *
+ * The regional map only means anything once a single technology package has
+ * been chosen.
+ */
+export function regionalControlsVisible(state) {
+  return !!state.technology && state.technologyCoverage !== 'off' && state.technologyPackage !== 'all';
+}
+
+/**
+ * Should the "choose one package" hint be shown?
+ *
+ * The hint is the opposite case: the technology layer is on, but no single
+ * package has been chosen yet.
+ */
+export function regionalHintVisible(state) {
+  return !!state.technology && state.technologyCoverage !== 'off' && state.technologyPackage === 'all';
+}
+
+/**
+ * The one owner of the regional-evidence controls.
+ *
+ * `app.js` used to write the same four elements the layer wrote, so whichever
+ * module ran last won and the panel could flicker between "Loading regional
+ * evidence…" and the real count. This object owns them: the app decides
+ * whether to construct it and never touches the elements itself.
+ */
+export class RegionalStatus {
+  constructor(doc = document, onRetry = () => {}) {
+    this.controls = doc.querySelector('#technology-regional-controls');
+    this.hint = doc.querySelector('#technology-regional-hint');
+    this.retry = doc.querySelector('#technology-regional-retry');
+    this.count = doc.querySelector('#technology-region-count');
+    this.retry.onclick = onRetry;
+  }
+  /** Show the regional panel and the hint according to the current state. */
+  sync(state) {
+    this.controls.hidden = !regionalControlsVisible(state);
+    this.hint.hidden = !regionalHintVisible(state);
+  }
+  loading(message) { this.count.textContent = message; this.retry.hidden = true; }
+  ready(message) { if (message !== undefined) this.count.textContent = message; this.retry.hidden = true; }
+  failed(message) { this.count.textContent = message; this.retry.hidden = false; }
+  setCount(message) { this.count.textContent = message; }
+}
+
+/**
+ * A constant-time key for "has anything that feeds the regional rows changed?".
+ *
+ * The rows and the reach set are rebuilt from the package, the coverage mode,
+ * the day on screen and the loaded cell data. Those four inputs decide the
+ * result, so the key can name them directly. The previous key stringified
+ * every cell on every year change, which cost more than the rebuild it was
+ * meant to avoid.
+ */
+export function bandSignature({package: packageID, coverage, tick, revision}) {
+  return `${packageID}|${coverage}|${tick}|${revision}`;
+}
+
+/** Do two lists of cells name the same cells, in the same order? */
+export function sameCellIds(a, b) {
+  if (!a || !b || a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (a[i].id !== b[i].id) return false;
+  return true;
+}
+
+/**
+ * Do two sets of coverage rows put the same thing on the map?
+ *
+ * This compares the fields that decide the rendered cells, without building a
+ * string out of thousands of rows to find out whether anything moved.
+ */
+export function rowsEqual(a, b) {
+  if (!a || !b || a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) {
+    const x = a[i], y = b[i];
+    if (!!x.cell.geometry !== !!y.cell.geometry) return false;
+    if (x.status !== y.status) return false;
+    if ((x.first?.id ?? null) !== (y.first?.id ?? null)) return false;
+    if ((x.model?.attestation ?? null) !== (y.model?.attestation ?? null)) return false;
+    if (x.evidence.length !== y.evidence.length) return false;
+    if (x.assumptions.length !== y.assumptions.length) return false;
+    if (x.regions.length !== y.regions.length) return false;
+    for (let j = 0; j < x.regions.length; j++) if (x.regions[j].id !== y.regions[j].id) return false;
+  }
+  return true;
+}
 
 // Chunk membership is an index of evidence/model provenance, never a literacy rate.
 export function coverageRows(data, technologies, year, packageID, mode='evidence',day=null) {
@@ -42,11 +132,13 @@ export function coverageRows(data, technologies, year, packageID, mode='evidence
 }
 
 export class TechnologyRegions {
-  constructor(map,data,technologies,onEvidence,onSelect,onRoute=()=>{}) {
+  constructor(map,data,technologies,onEvidence,onSelect,onRoute=()=>{},status=null) {
     this.map=map;this.data=data;this.technologies=technologies;this.onEvidence=onEvidence;this.onSelect=onSelect;
     this.onRoute=onRoute;
+    this.status=status??new RegionalStatus();
     this.limit=24;this.selected=null;
     this.selectedReach=null;
+    this.pushedRows=null;this.pushedReach=null;this.revision=1;
     if(data.schema_version===2){this.store=new SpreadStore(data);map.on('moveend',()=>{if(this.state)this.update(this.state);});}
     map.addSource('technology-regions',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
     map.addSource('technology-reach',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
@@ -80,22 +172,21 @@ export class TechnologyRegions {
   async update(state) {
     this.state=state;
     const request=this.request=(this.request||0)+1;
-    const enabled=state.technology&&state.technologyCoverage!=='off'&&state.technologyPackage!=='all';
-    document.querySelector('#technology-regional-controls').hidden=!enabled;
-    document.querySelector('#technology-regional-hint').hidden=!state.technology||state.technologyCoverage==='off'||state.technologyPackage!=='all';
+    const enabled=regionalControlsVisible(state);
+    this.status.sync(state);
     if(!enabled) {
       if(this.selectedReach)document.querySelector('#details').hidden=true;
-      this.map.getSource('technology-reach').setData({type:'FeatureCollection',features:[]});this.reachKey=null;this.selectedReach=null;
-      if(this.key!==null){this.map.getSource('technology-regions').setData({type:'FeatureCollection',features:[]});this.key=null;}
+      this.map.getSource('technology-reach').setData({type:'FeatureCollection',features:[]});this.pushedReach=null;this.selectedReach=null;
+      if(this.pushedRows!==null){this.map.getSource('technology-regions').setData({type:'FeatureCollection',features:[]});this.pushedRows=null;}
       if(this.selected||this.selectedReach)document.querySelector('#details').hidden=true;
       this.selected=null;this.rowsData=null;return;
     }
     const scope=JSON.stringify([state.technologyPackage,state.technologyCoverage]);
     if(this.scope!==scope){
-      this.scope=scope;this.key=null;this.rowsData=null;
+      this.scope=scope;this.pushedRows=null;this.rowsData=null;
       this.map.getSource('technology-regions').setData({type:'FeatureCollection',features:[]});
-      this.map.getSource('technology-reach').setData({type:'FeatureCollection',features:[]});this.reachKey=null;
-      document.querySelector('#technology-region-count').textContent='Loading map-cell evidence…';
+      this.map.getSource('technology-reach').setData({type:'FeatureCollection',features:[]});this.pushedReach=null;
+      this.status.loading('Loading map-cell evidence…');
       if(this.selected||this.selectedReach)document.querySelector('#details').hidden=true;
     }
     if(this.store) {
@@ -103,36 +194,32 @@ export class TechnologyRegions {
         const b=this.map.getBounds();
         const data=await this.store.frame(state.technologyPackage,[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()]);
         if(request!==this.request)return;
-        this.data=data;document.querySelector('#technology-regional-retry').hidden=true;
-      } catch(error) {
-        if(request!==this.request)return;
-        this.map.getSource('technology-regions').setData({type:'FeatureCollection',features:[]});this.key=null;
+        // The store hands back the same frame until the window moves; only new
+        // data is a new revision.
+        if(this.data!==data){this.data=data;this.revision=(this.revision||0)+1;}
+        this.status.ready();
+      } catch(error) {        if(request!==this.request)return;
+        this.map.getSource('technology-regions').setData({type:'FeatureCollection',features:[]});this.pushedRows=null;
         this.rowsData=null;
-        this.map.getSource('technology-reach').setData({type:'FeatureCollection',features:[]});this.reachKey=null;
-        document.querySelector('#technology-region-count').textContent='Map cells could not load. Retry regional evidence.';
-        document.querySelector('#technology-regional-retry').hidden=false;return;
+        this.map.getSource('technology-reach').setData({type:'FeatureCollection',features:[]});this.pushedReach=null;
+        this.status.failed('Map cells could not load. Retry regional evidence.');
+        return;
       }
     }
     // Most day ticks do not cross an evidence boundary. Reuse the 8k-cell result.
     const tick=queryDay(state);
     this.activeReach=state.technologyCoverage==='model'?(this.data.reach||[]).filter(c=>c.effective_from<=tick&&(c.valid_to===null||tick<c.valid_to)):[];
-    const reachKey=JSON.stringify(this.activeReach.map(c=>c.id));
-    if(reachKey!==this.reachKey){
-      this.reachKey=reachKey;
+    if(!sameCellIds(this.pushedReach,this.activeReach)){
+      this.pushedReach=this.activeReach;
       this.map.getSource('technology-reach').setData({type:'FeatureCollection',features:this.activeReach.map(c=>({type:'Feature',id:c.id,properties:{id:c.id,basis:c.basis},geometry:c.display_geometry}))});
     }
     if(this.selectedReach&&!this.activeReach.some(c=>c.id===this.selectedReach)){this.selectedReach=null;document.querySelector('#details').hidden=true;}
-    const band=JSON.stringify([state.technologyPackage,state.technologyCoverage,reachKey,
-      this.technologies.attestations.filter(a=>a.package===state.technologyPackage).map(a=>[possible(a,tick),uncertain(a,tick)]),
-      this.data.direct.map(c=>c.claim?.valid_to===null||c.claim?.valid_to===undefined||tick<c.claim.valid_to),
-      this.data.inferred.map(c=>[(c.effective_from??0)<=tick,c.valid_to===null||c.valid_to===undefined||tick<c.valid_to]),
-      (this.data.regional||[]).map(c=>[c.effective_from<=tick,tick<c.valid_to])]);
+    const band=bandSignature({package:state.technologyPackage,coverage:state.technologyCoverage,tick,revision:this.revision||0});
     if(this.rowsData===this.data&&this.band===band){if(this.selectedReach)this.showReachDetails(this.selectedReach);else if(this.selected)this.showDetails(this.selected);return;}
     this.rowsData=this.data;this.band=band;
     this.rows=coverageRows(this.data,this.technologies,state.year,state.technologyPackage,state.technologyCoverage,state.day);
-    const key=JSON.stringify([state.technologyPackage,state.technologyCoverage,this.rows.map(r=>[!!r.cell.geometry,r.status,r.first?.id,r.model?.attestation,r.evidence.length,r.assumptions.length,r.regions.map(c=>c.id)])]);
-    if(key!==this.key) {
-      this.key=key;
+    if(!rowsEqual(this.pushedRows,this.rows)) {
+      this.pushedRows=this.rows;
       this.map.getSource('technology-regions').setData({type:'FeatureCollection',features:this.rows.filter(r=>r.cell.geometry).map(r=>({...r.cell,properties:{...r.cell.properties,status:r.status}}))});
       this.renderList();
     }
@@ -149,7 +236,7 @@ export class TechnologyRegions {
         ||a.cell.properties.name.localeCompare(b.cell.properties.name));
     const list=document.querySelector('#technology-region-list');list.replaceChildren();
     const counts={direct:0,window:0,regional:0,inferred:0,unknown:0};this.rows.forEach(r=>counts[r.status]++);
-    document.querySelector('#technology-region-count').textContent=`${counts.direct+counts.window} evidence map cells · ${counts.regional} regional coverage · ${counts.inferred} inferred only · ${counts.unknown} without coverage in this selection${this.activeReach?.length?` · ${this.activeReach.length} possible-reach footprints`:''}`;
+    this.status.setCount(`${counts.direct+counts.window} evidence map cells · ${counts.regional} regional coverage · ${counts.inferred} inferred only · ${counts.unknown} without coverage in this selection${this.activeReach?.length?` · ${this.activeReach.length} possible-reach footprints`:''}`);
     const reaches=document.querySelector('#technology-reach-list');reaches.replaceChildren();
     for(const c of this.activeReach||[]){const a=this.technologies.attestations.find(a=>a.id===c.evidence),button=element('button',`${c.trade_route?'Trade network':c.basis==='local reach scenario'?'Nearby reach':'Possible corridor'} · ${a.name}`,'technology-region-stop');button.dataset.reach=c.id;button.onclick=()=>{this.onSelect();this.showReachDetails(c.id);};reaches.append(button);}
     for(const row of rows.slice(0,this.limit)) {
@@ -159,7 +246,7 @@ export class TechnologyRegions {
       button.onclick=()=>{
         this.onSelect();this.showDetails(row.cell.id);
         const [w,s,e,n]=row.cell.properties.bounds;
-        this.map.fitBounds([[w,s],[e,n]],{padding:innerWidth>650?{left:330,right:350,top:120,bottom:250}:45,maxZoom:5,duration:0});
+        this.map.fitBounds([[w,s],[e,n]],{padding:mapPadding('cell'),maxZoom:5,duration:0});
       };
       list.append(button);
     }
@@ -172,11 +259,9 @@ export class TechnologyRegions {
     const row=this.rows.find(r=>r.cell.id===id);if(!row)return;
     this.selected=id;
     this.selectedReach=null;
-    const panel=document.querySelector('#details');panel.replaceChildren();panel.hidden=false;
-    const close=element('button','×','close');close.setAttribute('aria-label','Close regional technology details');
-    close.onclick=()=>{this.selected=null;panel.hidden=true;};
     const p=this.technologies.packages.find(p=>p.id===this.state.technologyPackage);
-    panel.append(close,element('div','REGIONAL TECHNOLOGY COVERAGE','eyebrow'),element('h2',row.cell.properties.name),element('p',p.name));
+    const panel=openPanel({eyebrow:'REGIONAL TECHNOLOGY COVERAGE',title:row.cell.properties.name,onClose:()=>{this.selected=null;},closeLabel:'Close regional technology details'});
+    panel.append(element('p',p.name));
     if(!row.regions.length)panel.append(element('p',`Hierarchical S2 map cell, clipped to present-day land for display (${this.data.grid?.version||'legacy grid'}). A cell containing evidence is not a claim of uniform use. Earliest means earliest in this researched selection. Source points and polity geometry are preserved; map outlines are approximate.`));
     for(const c of row.regions) {
       const r=c.record;
@@ -209,10 +294,9 @@ export class TechnologyRegions {
   showReachDetails(id) {
     const claim=this.activeReach?.find(c=>c.id===id);if(!claim)return;
     this.selectedReach=id;this.selected=null;
-    const a=this.technologies.attestations.find(a=>a.id===claim.evidence),panel=document.querySelector('#details');
-    panel.replaceChildren();panel.hidden=false;
-    const close=element('button','×','close');close.setAttribute('aria-label','Close spread hypothesis');close.onclick=()=>{this.clear();panel.hidden=true;};
-    panel.append(close,element('div','MODELLED TECHNOLOGY REACH','eyebrow'),element('h2',claim.trade_route?'Possible reach through a trade network':claim.basis==='local reach scenario'?'Possible nearby reach':'Possible transmission corridor'),element('span','Exploratory hypothesis · not a new find','badge'),element('p',claim.trade_route?'A cited trade network provides a possible channel. Intermediate technology presence and arrival dates remain hypotheses.':claim.basis==='local reach scenario'?'Illustrative 100 km reach around a source. This is not a terrain-aware boundary.':'A hypothetical corridor between relocation endpoints. Possible exposure does not establish local adoption.'));
+    const a=this.technologies.attestations.find(a=>a.id===claim.evidence);
+    const panel=openPanel({eyebrow:'MODELLED TECHNOLOGY REACH',title:claim.trade_route?'Possible reach through a trade network':claim.basis==='local reach scenario'?'Possible nearby reach':'Possible transmission corridor',onClose:()=>this.clear(),closeLabel:'Close spread hypothesis'});
+    panel.append(element('span','Exploratory hypothesis · not a new find','badge'),element('p',claim.trade_route?'A cited trade network provides a possible channel. Intermediate technology presence and arrival dates remain hypotheses.':claim.basis==='local reach scenario'?'Illustrative 100 km reach around a source. This is not a terrain-aware boundary.':'A hypothetical corridor between relocation endpoints. Possible exposure does not establish local adoption.'));
     panel.append(element('h3','Evidence behind this area'));
     for(const evidenceID of [claim.origin_evidence,claim.evidence].filter(Boolean)) {
       const record=this.technologies.attestations.find(r=>r.id===evidenceID);

@@ -1,5 +1,8 @@
 # Map cells and sparse dated claims
 
+<!-- FIGURES: current as of data revision 5f433377139a6eeaeacbdc894b70f8805b72c8b5; regenerate with `python -m pipeline.report_figures --write` -->
+> **Figures current as of `5f43337`** — Sparse spread claims: 114 · Shared cell sets: 74 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14342019 · Technology packages: 7 · Technology attestations: 35 · Polity entities: 1444 · Polity shapes: 13412
+
 Implemented locally on 22 November 2026. This replaces the technology layer's fixed five-degree coverage ledger. Source polity and culture polygons remain preserved historical evidence; they are not replaced by a grid.
 
 ## Use the viewer
@@ -26,8 +29,8 @@ Cell identity and hierarchy come from S2. Rendering/intersection geometry sample
 - `atlas/data/map-cells.json`: reusable grid manifest.
 - `atlas/data/map-cells/index.json.gz`: shared cell metadata and labels, **281,965 bytes**.
 - `atlas/data/map-cells/*.json.gz`: **70** coarse spatial partitions, **288,305 bytes combined**. Only intersecting viewport partitions load; a wrapped world view may conservatively load all.
-- `atlas/data/spread/*.json.gz`: seven lazy technology files, approximately **31 KB combined**, with **88 claims**.
-- `atlas/data/spread/cell-sets.json.gz`: **52 shared cell sets**, **4,451 bytes**, reused across technology files.
+- `atlas/data/spread/*.json.gz`: seven lazy technology files, approximately **62 KB combined**, with **114 claims**.
+- `atlas/data/spread/cell-sets.json.gz`: **74 shared cell sets**, **29,289 bytes**, reused across technology files.
 
 Every compressed shard has a byte count and SHA-256 in its manifest. Failed requests and bad checksums are retryable. Request generations prevent delayed results from painting over a newer package, time or camera view. Downloaded shards are reused, and the cell result is reused between evidence/validity boundaries instead of rebuilding thousands of rows every day. Complete IDs and source references survive compaction; cells with no evidence remain unknown.
 

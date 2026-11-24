@@ -1,5 +1,8 @@
 # Hynt — Human History Atlas
 
+<!-- FIGURES: current as of data revision 5f433377139a6eeaeacbdc894b70f8805b72c8b5; regenerate with `python -m pipeline.report_figures --write` -->
+> **Figures current as of `5f43337`** — Sparse spread claims: 114 · Shared cell sets: 74 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14342019 · Technology packages: 7 · Technology attestations: 35 · Polity entities: 1444 · Polity shapes: 13412
+
 Updated 23 November 2026: the atlas now uses hierarchical S2 map cells, sparse dated technology claims and global day navigation, with trade-route history and regional maths coverage before 1771. See [the implementation guide](MAP_CELLS_AND_TIME.md). Publishing runs through the GitHub Pages verification workflow; dated reports describe the local validation performed before release.
 
 [Open the live atlas](https://aidanjones.github.io/hynt/).
@@ -46,9 +49,11 @@ Python 3.12+:
 
 ```powershell
 python -m venv .venv
-./.venv/Scripts/python.exe -m pip install -r pipeline/requirements.txt
+./.venv/Scripts/python.exe -m pip install -r pipeline/requirements-dev.txt
 ./.venv/Scripts/python.exe -m pipeline.build
 ```
+
+The requirements are split: `pipeline/requirements.txt` holds the runtime dependencies and `pipeline/requirements-dev.txt` adds pytest and Playwright for the checks.
 
 The first build fetches a pinned archive to ignored `pipeline/raw/`. Use `--offline` for subsequent rebuilds from cache. Its SHA-256 is checked before use. Run from the repository root. With Make, `make -f pipeline/Makefile data` is equivalent. Viewer files and era data are included, so rebuilding is optional for browsing. `python -m pipeline.fetch_assets` refreshes the pinned MapLibre and Natural Earth assets separately.
 
@@ -56,7 +61,7 @@ Outputs include packed era files, a manifest, citations, an entity index, [build
 
 Technology data is edited in `pipeline/curated/technologies.json`, `technology-expansion.json`, `technology-regional.json` and `technology-americas.json`; regional areas are in `technology-coverage.json`. Rebuild with `python -m pipeline.technologies`; validation requires dates, citations, coordinates, BP epoch consistency and chronological connections. There are seven packages and 35 attestations, including writing, paper and mathematics. Then run `python -m pipeline.technology_regions` to refresh 8,412 S2 land cells and seven lazy sparse-claim files, with optional dated-polity coverage assumptions. The full pipeline includes both steps. See [technology-regions-report.md](technology-regions-report.md) for the inference rules and research limits.
 
-British evidence is edited in `pipeline/curated/britain.json`; rebuild with `python -m pipeline.britain`. The full pipeline includes both curated layers. `python -m pipeline.package` converts a legacy manifest/GeoJSON export to the packed format; it is also part of the full build. To inspect a packed chunk in Python, use `pipeline.package.read_collection(path)`.
+British evidence is edited in `pipeline/curated/britain.json`; rebuild with `python -m pipeline.britain`. The full pipeline includes both curated layers. `python -m pipeline.package` converts a legacy manifest/GeoJSON export to the packed format; on the current packed tree it reports that the manifest is already current, so it is only part of the full build for a legacy input. To inspect a packed chunk in Python, use `pipeline.package.read_collection(path)`.
 
 ## Checks
 
@@ -75,38 +80,22 @@ node --test tests/*.test.js
 ./.venv/Scripts/python.exe -m pytest tests -q
 ./.venv/Scripts/python.exe -m playwright install chromium
 # Start the HTTP server above in another terminal, then:
-./.venv/Scripts/python.exe tests/browser_smoke.py http://127.0.0.1:8000
-./.venv/Scripts/python.exe tests/deep_time_smoke.py http://127.0.0.1:8000
-./.venv/Scripts/python.exe tests/audit_smoke.py http://127.0.0.1:8000
-./.venv/Scripts/python.exe tests/cross_era_smoke.py http://127.0.0.1:8000
-./.venv/Scripts/python.exe tests/technology_regions_smoke.py http://127.0.0.1:8000
-./.venv/Scripts/python.exe tests/technology_journey_e2e.py http://127.0.0.1:8000
-./.venv/Scripts/python.exe tests/subyear_spread_e2e.py http://127.0.0.1:8000
-./.venv/Scripts/python.exe tests/inferred_reach_e2e.py http://127.0.0.1:8000
-./.venv/Scripts/python.exe tests/trade_routes_e2e.py http://127.0.0.1:8000
-./.venv/Scripts/python.exe tests/events_smoke.py http://127.0.0.1:8000
-./.venv/Scripts/python.exe tests/religion_smoke.py http://127.0.0.1:8000
-./.venv/Scripts/python.exe tests/focus_ranking_smoke.py http://127.0.0.1:8000
-./.venv/Scripts/python.exe tests/review_polish_smoke.py http://127.0.0.1:8000
-./.venv/Scripts/python.exe tests/cultures_review_smoke.py http://127.0.0.1:8000
-./.venv/Scripts/python.exe tests/device_check_smoke.py http://127.0.0.1:8000
-# Run separately from other browser tests:
-./.venv/Scripts/python.exe tests/browser_performance.py http://127.0.0.1:8000
-# Windows Direct3D test; inspect the reported renderer, not just this flag:
-./.venv/Scripts/python.exe tests/browser_performance.py http://127.0.0.1:8000 desktop --hardware
+./.venv/Scripts/python.exe tests/run_browser_suite.py http://127.0.0.1:8000
 ```
 
-The browser script exercises five dates, rendered polygons, citations, actual map clicks, BCE/CE stepping, layer/hash persistence, playback, mobile layout and a failed-download retry. Screenshots and measurements go to ignored `test-results/`. [verification.md](verification.md) records the latest run and its limits.
+The suite runner executes every browser script in turn and prints one line per script. It is the same command the GitHub Pages workflow runs, so the README and CI cannot drift apart. The scripts share one harness module for the browser, the viewport and the error capture, and each one fails on an uncaught page error or a `console.error`. Screenshots and measurements go to ignored `test-results/`. [verification.md](verification.md) records the latest run and its limits.
+
+Two further benchmarks are run by hand and are not part of the CI check: `browser_performance.py` measures byte payloads and scrub frame times, and `network_performance.py` records throttled-desktop first-render observations. Neither certifies a physical phone.
 
 ## Task tracking
 
 ```powershell
 bd ready
 bd list
-bd show hynt-deep
+bd show hynt-yyx
 ```
 
-Beads tracks the initial milestones and follow-up work, including technologies and pre-Roman Britain/Wales. `.beads/issues.jsonl` is an interchange snapshot; the local Dolt database holds live state. Refresh it with `bd export -o .beads/issues.jsonl`. In a fresh clone, initialize Beads and import the snapshot; JSONL is not a full database history backup.
+Beads tracks the initial milestones and follow-up work, including technologies and pre-Roman Britain/Wales. The live tasks are `hynt-yyx` (dated regional and modern technology coverage, in progress), `hynt-dnb` (technology components and regional coverage on the journey timeline), `hynt-oey` (technology spread by mechanism and dated connections), `hynt-v3g` (terrain-aware valley and river connectivity), `hynt-border-review` (flagged border and entity interpretations, in progress) and `hynt-device-performance` (physical-phone and broader network measurement, blocked). `.beads/issues.jsonl` is an interchange snapshot; the local Dolt database holds live state. Refresh it with `bd export -o .beads/issues.jsonl`. In a fresh clone, initialize Beads and import the snapshot; JSONL is not a full database history backup.
 
 ## Storage design research
 

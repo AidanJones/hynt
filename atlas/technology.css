@@ -9,7 +9,7 @@
 #comparison-map{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}#compare-labels{position:absolute;top:82px;left:320px;right:30px;display:flex;justify-content:space-between;pointer-events:none;font-size:10px}#compare-labels span{background:#f9f7f0ed;border:1px solid #b9c5ba;padding:7px;border-radius:4px}#religion-tour,#religion-majority-tour{font-size:10px;text-align:left;padding:8px 0}#religion-count{font-size:10px;line-height:1.7}#religion-explorer>label{font-size:10px}@media(max-width:650px){#compare-labels{left:12px;right:12px;top:195px;font-size:8px}#compare-labels span{max-width:48%}}
 .ranking-stop{display:block;position:relative;width:100%;text-align:left;margin-top:6px;font-size:10px;overflow:hidden;padding-bottom:12px}.ranking-stop strong{display:block;font-size:10px;margin-top:4px}.ranking-bar{position:absolute;left:0;bottom:0;height:3px;background:#668477}.rank-focused{border-color:#4d6c5c}#entity-lifespan{border:1px solid #cbd4c7;border-radius:4px;padding:9px;margin-top:10px}#entity-lifespan h3{font-size:11px;margin:2px 0}#entity-lifespan p,#entity-lifespan button{font-size:9px}#entity-lifespan svg{width:100%;height:80px}
 .box-fields{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.box-fields label{font-size:9px}.box-fields input{width:100%;min-width:0;padding:6px;border:1px solid #cdd3c6;border-radius:3px;background:#f9f7f0}#focus-filters button{font-size:10px;padding:7px}#focus-filters select{font-size:10px}#focus-filters>label{font-size:10px}
-#controls-toggle{display:none;position:absolute;left:12px;top:77px;z-index:4;font-size:12px;background:#f9f7f0}.details a{display:inline-block;margin:5px 0}.evidence-explorer p{font-size:12px}.evidence-explorer label,.evidence-explorer>summary{font-size:12px}.evidence-explorer button{min-height:32px}.details p,.details a{font-size:13px}#compare-labels:before{content:"";position:fixed;left:50%;top:110px;bottom:245px;border-left:2px dashed #4a6555;pointer-events:none}.technology-region-stop small{font-size:10px}@media(max-width:650px){#controls-toggle{display:block}.controls{top:118px;max-height:calc(100dvh - 395px)}.evidence-explorer p,#technology-explorer p{font-size:12px}.technology-toggle,.layer-row{font-size:12px}.evidence-explorer button,.controls select{min-height:38px}.maplibregl-ctrl button{min-width:36px;min-height:36px}}
+#controls-toggle{position:absolute}.details a{display:inline-block;margin:5px 0}.evidence-explorer p{font-size:12px}.evidence-explorer label,.evidence-explorer>summary{font-size:12px}.evidence-explorer button{min-height:32px}.details p,.details a{font-size:13px}#compare-labels:before{content:"";position:fixed;left:50%;top:110px;bottom:245px;border-left:2px dashed #4a6555;pointer-events:none}.technology-region-stop small{font-size:10px}@media(max-width:650px){#controls-toggle{display:block}.controls{top:118px;max-height:calc(100dvh - 395px)}.evidence-explorer p,#technology-explorer p{font-size:12px}.technology-toggle,.layer-row{font-size:12px}.evidence-explorer button,.controls select{min-height:38px}.maplibregl-ctrl button{min-width:36px;min-height:36px}}
 #culture-tour{font-size:11px;text-align:left;padding:8px 0}#culture-count{font-size:11px;line-height:1.6}
 .technology-entry{width:100%;min-height:44px;background:#315e4f;color:#fff;margin:0 0 14px;text-align:left}#technology-start{min-height:44px;margin:8px 0}#technology-navigation{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}#technology-navigation[hidden]{display:none}#technology-progress{font-size:12px;line-height:1.5;margin-bottom:6px}.technology-date-buttons{display:flex;gap:6px}.technology-date-buttons button{min-height:44px;font-size:12px;flex:1}button:disabled{opacity:.5;cursor:default}@media(max-width:650px){.technology-date-buttons button{font-size:11px;padding:5px}#technology-progress{font-size:11px}.timeline:has(#technology-navigation:not([hidden])) .track{margin-top:8px}}
 .technology-entry:hover{background:#263b36}body:has(#technology-navigation:not([hidden])) .map-caption{bottom:340px}body:has(#technology-navigation:not([hidden])) .controls{max-height:calc(100dvh - 450px)}body:has(#technology-navigation:not([hidden])) .details{max-height:calc(100dvh - 450px)}@media(max-width:650px){body:has(#technology-navigation:not([hidden])) .details{bottom:340px;max-height:calc(100dvh - 470px)}body:has(#technology-navigation:not([hidden])) .controls{max-height:calc(100dvh - 460px)}}
@@ -18,6 +18,55 @@
 @media(max-width:650px){#date-controls{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}#date-controls label[for=date-input]{grid-column:1;grid-row:1}#date-controls label[for=date-calendar]{grid-column:2;grid-row:1}#date-input{grid-column:1;grid-row:2;min-width:0!important;width:100%!important}#date-calendar{grid-column:2;grid-row:2;min-width:0;width:100%}.time-caveat{font-size:10px}}
 body[data-technology-view=model] .technology-marker:not(:hover):not(:focus-visible){width:14px;height:14px;padding:2px;border-width:1px;box-shadow:none}body[data-technology-view=model] .technology-marker:not(:hover):not(:focus-visible) svg{width:9px;height:9px}
 .details button:not(.close){min-height:44px;text-align:left;margin:5px 0}
-@media(max-width:650px){body:has(#map-controls:not([hidden])) .map-caption{left:194px;right:12px;max-width:none}}
+@media(max-width:650px){body:has(#map-controls:not([hidden])) .map-caption{left:208px;right:12px;max-width:none}}
 /* Regional navigation stays tappable when the extra milestone control is shown. */
 .technology-date-buttons{flex-wrap:wrap}.technology-date-buttons button{min-width:90px}
+
+/* Short and small viewports: the controls column must stay tall enough to
+   show the layer switcher, so the timeline gives back the space it can.
+   The layer switcher's own spacing lives in style.css; only the rules that
+   undo a phone-wide hide belong here. */
+@media(max-width:650px){
+  .section-title{display:block;font-size:8px}
+  .layer-switcher .opacity{font-size:10px}
+}
+@media(max-height:760px){
+  #technology-progress{font-size:10px;line-height:1.35;max-height:2.7em;overflow:hidden}
+  .technology-date-buttons button{min-height:44px;font-size:11px;padding:4px}
+  #year-output{font-size:24px}
+  .timeline-top{gap:10px}
+  .timeline-bottom{gap:6px}
+}
+
+/* The timeline must not take the space the controls column needs. */
+@media(max-width:650px){
+  #technology-progress{max-height:1.5em}
+  .technology-date-buttons button{min-height:36px}
+  .timeline-top{gap:8px}
+  #year-output{font-size:24px}
+  .timeline-bottom{gap:6px}
+  .timeline-bottom #feature-count{order:3}
+}
+@media(max-height:760px){
+  .timeline-top{gap:8px}
+  #year-output{font-size:24px}
+  .timeline-bottom{gap:6px}
+}
+
+/* The timeline card and the controls column share one height budget, measured
+   from the same variables, so the technology journey controls cannot quietly
+   push the layer switcher out of reach. */
+body .controls,body:has(#technology-navigation:not([hidden])) .controls{max-height:calc(100dvh - var(--timeline-height,250px) - var(--timeline-bottom,24px) - var(--controls-top) - var(--controls-gap))}
+body .details,body:has(#technology-navigation:not([hidden])) .details{max-height:calc(100dvh - var(--timeline-height,250px) - var(--timeline-bottom,24px) - var(--controls-top) - var(--controls-gap))}
+
+/* The journey controls share one line with the progress text, so they add a
+   single row to the timeline instead of three. The date buttons keep the
+   44px touch target documented in BEHAVIOURS.md. */
+#technology-navigation{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#technology-progress{flex:1 1 120px;font-size:11px;line-height:1.4;margin:0}
+.technology-date-buttons{display:flex;gap:6px;flex-wrap:wrap}
+.technology-date-buttons button{min-height:44px;font-size:11px;padding:4px 8px;flex:0 0 auto}
+@media(max-width:650px){
+  .technology-date-buttons button{min-height:44px;font-size:10px;padding:4px 5px}
+  #technology-progress{flex:1 1 100%;font-size:10px}
+}

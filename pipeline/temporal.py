@@ -1,4 +1,7 @@
 """Integer-day chronology with explicit Gregorian/Julian calendars and civil BCE."""
+from pipeline.chronology import next_civil_year
+
+
 def astronomical(year):
     if type(year) is not int or year == 0:
         raise ValueError('Civil year must be an integer other than zero')
@@ -24,7 +27,7 @@ def day_number(year, month=1, day=1, calendar='gregorian'):
 
 
 def year_bounds(year):
-    return day_number(year), day_number(1 if year == -1 else year+1)
+    return day_number(year), day_number(next_civil_year(year))
 
 
 def civil_year(tick):

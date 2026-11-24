@@ -6,7 +6,8 @@ import hashlib,json,time,urllib.parse,urllib.request
 from collections import Counter
 from pathlib import Path
 from shapely.geometry import shape
-from pipeline.package import read_collection
+from pipeline.io import load_features
+from pipeline.chronology import civil_ordinal
 ROOT=Path(__file__).resolve().parents[1];DATA=ROOT/'atlas/data'
 USER_AGENT='HyntAtlas-source-review/0.1 (https://github.com/AidanJones/hynt)'
 
@@ -58,19 +59,17 @@ def fetch_articles(titles):
 def temporal_review(pairs,features):
     geometries={id:shape(f['geometry']) for id,f in features.items()}
     rows=[]
-    ordinal=lambda year:year if year<0 else year-1
     for p in pairs:
         a,b=geometries[p['a']],geometries[p['b']]
         kind='identical footprint' if a.equals(b) else 'separate footprints' if a.intersection(b).area==0 else 'overlapping footprints'
-        rows.append({**p,'geometry_relation':kind,'civil_years':ordinal(p['to'])-ordinal(p['from']),
+        rows.append({**p,'geometry_relation':kind,'civil_years':civil_ordinal(p['to'])-civil_ordinal(p['from']),
             'historical_status':'unadjudicated'})
     return rows
 
 def main():
     audit=json.loads((DATA/'audit.json').read_text(encoding='utf-8'))
-    manifest=json.loads((DATA/'manifest.json').read_text(encoding='utf-8'));features={}
-    for chunk in manifest['chunks']:
-        for f in read_collection(DATA/chunk['url'])['features']:features[f['properties']['id']]=f
+    manifest=json.loads((DATA/'manifest.json').read_text(encoding='utf-8'))
+    features=load_features(DATA,manifest)
     flagged={a['entity'] for a in audit['aliases']}
     selectors=sorted({(p['entity'],p['name'],p.get('wikipedia','')) for f in features.values() if (p:=f['properties'])['entity'] in flagged})
     titles=sorted({article for _,_,article in selectors if article})

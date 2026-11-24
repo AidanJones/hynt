@@ -28,12 +28,21 @@ export function geometryIntersectsBounds(geometry,bounds) {
   }
   return false;
 }
+function windowMatch(collection,bounds) {
+  const key=bounds.join(','),previous=matches.get(collection);
+  if(previous?.key===key)return previous;
+  const ids=collection.features.filter(f=>geometryIntersectsBounds(f.geometry,bounds)).map(f=>f.properties.id);
+  const entry={key,ids,set:new Set(ids)};
+  matches.set(collection,entry);return entry;
+}
 export function spatialIDs(collection,bounds) {
   if(!bounds||!collection)return null;
-  const key=bounds.join(','),previous=matches.get(collection);
-  if(previous?.key===key)return previous.ids;
-  const ids=collection.features.filter(f=>geometryIntersectsBounds(f.geometry,bounds)).map(f=>f.properties.id);
-  matches.set(collection,{key,ids});return ids;
+  return windowMatch(collection,bounds).ids;
+}
+/** The same ids as a Set, built once per window instead of once per tick. */
+export function spatialIDSet(collection,bounds) {
+  if(!bounds||!collection)return null;
+  return windowMatch(collection,bounds).set;
 }
 export class BoxFilter {
   constructor(map,onChange) {

@@ -1,7 +1,9 @@
 import {parseYear,MIN_YEAR,MAX_YEAR} from './timeline.js';
 import {parseDate,dateParts,formatDate,yearBounds} from './temporal.js';
 import {validBounds} from './spatial.js';
+import {createUrlWriter} from './url-writer.js';
 const DEFAULT_CAMERA = [22, 24, 1.8];
+const writer = createUrlWriter(state => history.replaceState(null, '', serializeState(state)));
 export function readState(hash = location.hash) {
   const params = new URLSearchParams(hash.replace(/^#/, ''));
   const camera = (params.get('c') || '').split(',').map(Number);
@@ -66,5 +68,13 @@ export function serializeState(state) {
   return '#' + params.toString();
 }
 export function writeState(state) {
-  history.replaceState(null, '', serializeState(state));
+  writer.write(state);
+}
+/** Write the address bar at most once a second, for continuous interaction. */
+export function writeStateSoon(state) {
+  writer.schedule(state);
+}
+/** Write any waiting address bar update now. */
+export function flushState() {
+  return writer.flush();
 }

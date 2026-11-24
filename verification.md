@@ -1,5 +1,8 @@
 # First-increment verification
 
+<!-- FIGURES: current as of data revision 5f433377139a6eeaeacbdc894b70f8805b72c8b5; regenerate with `python -m pipeline.report_figures --write` -->
+> **Figures current as of `5f43337`** — Sparse spread claims: 114 · Shared cell sets: 74 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14342019 · Technology packages: 7 · Technology attestations: 35 · Polity entities: 1444 · Polity shapes: 13412
+
 ## American mathematics before 1771 — 23 November 2026
 
 Added Harvard teaching, Washington's copy books and a provenance-linked Inka accounting object, plus three regional hypotheses for New England (1650 display milestone), selected Atlantic colonial connections (1750), and Andean accounting (1500). Independent Maya coverage is retained. Sources support mathematical practices; footprint boundaries and persistence remain explicit assumptions. The dataset now has 35 observations, 114 sparse claims and 74 shared cell sets.
@@ -20,7 +23,7 @@ Added independent regional coverage records, sparse shared S2 memberships and fi
 
 Fresh views now select inferred writing coverage and show trade networks for the selected date. Hypothesis areas open their supporting observations and model parameters; evidence-only links remain explicit and persistent. The catalogue contains 14 sourced network phases, with type/search/history filters, actual line clicks, dated canal opening/closure behaviour and independent map state. It is a selected catalogue, not exhaustive global route coverage. [TRADE_ROUTES_AND_REACH.md](TRADE_ROUTES_AND_REACH.md) records scope and sources.
 
-The current 88 model/evidence claims include 32 local-distance scenarios, one hypothetical relocation corridor and one source-specific Silk Roads paper scenario. Geometry uses an illustrative 100 km width; it is neither a calibrated likelihood surface nor a valley-aware reconstruction. Intellectual endpoints do not generate a relocation corridor. Data, grid, route curation and model-code revisions are included in model provenance. The complete static atlas remains about 14.3 MB, below 15 MB.
+The current 99 model/evidence claims include 35 local-distance scenarios, one hypothetical relocation corridor and one source-specific Silk Roads paper scenario. Geometry uses an illustrative 100 km width; it is neither a calibrated likelihood surface nor a valley-aware reconstruction. Intellectual endpoints do not generate a relocation corridor. Data, grid, route curation and model-code revisions are included in model provenance. The complete static atlas measured about 14.3 MB at that run, below 15 MB.
 
 **90 Python and 39 Node tests passed (129 total).** New desktop/mobile Playwright tests passed default areas, map-to-source drill-down, source links, scenario timing, history/search/type filters, actual route clicks, precise Panama opening, the coarse Suez closure mask and the paper-to-route link. Existing technology, daily chronology, main-map, campaign/event, religion, ranking/filter, source-review, culture and device-harness regressions passed. Screenshots/traces are in ignored `test-results/`. These are local checks; physical-phone certification, terrain-aware valleys and historical border adjudication remain open. Changes are not published.
 
@@ -28,7 +31,7 @@ The current 88 model/evidence claims include 32 local-distance scenarios, one hy
 
 **86 Python and 37 Node tests passed (123 total).** The documentation-link check and `git diff --check` also passed. Browser results below are local runs; a new remote CI/deployment run is not claimed.
 
-The local viewer and pipeline now use 8,412 S2 land cells and 54 sparse claims, with geometry, metadata and cell sets stored once and loaded independently. The seven technology claim files are 8,286 bytes combined, plus 4,451 bytes for shared memberships. Grid display geometry is 288,305 bytes and metadata 281,965 bytes. The complete atlas remains about 14.2 MB, within the 15 MB budget. [MAP_CELLS_AND_TIME.md](MAP_CELLS_AND_TIME.md) records schemas, source precision, resolution tradeoffs and rebuild commands; [the Wales pilot](benchmarks/s2-cell-pilot.json) quantifies approximation and overcoverage.
+The local viewer and pipeline now use 8,412 S2 land cells and 54 sparse claims, with geometry, metadata and cell sets stored once and loaded independently. The seven technology claim files are 8,286 bytes combined, plus 4,451 bytes for shared memberships. Grid display geometry is 288,305 bytes and metadata 281,965 bytes. The complete atlas measured about 14.2 MB at that run, within the 15 MB budget. [MAP_CELLS_AND_TIME.md](MAP_CELLS_AND_TIME.md) records schemas, source precision, resolution tradeoffs and rebuild commands; [the Wales pilot](benchmarks/s2-cell-pilot.json) quantifies approximation and overcoverage.
 
 The suite includes calendar/day arithmetic, month/BCE envelopes, source precision, old annual links, S2 seams/poles, non-recursive inference, every shard's checksum/count/geometry, package reproducibility and all prior unit checks. Playwright daily and technology journeys passed on desktop/mobile: Gregorian/Julian conversion, Hastings before/after, BCE/CE stepping, actual S2 polygons, source details, sharing, retry, package switching and coverage off/on. The new corruption scenario preserves file length while breaking its checksum, then verifies recovery. Browser traces and screenshots are in ignored `test-results/`.
 
@@ -50,7 +53,7 @@ The standard-library storage study reproduces current ledger counts and byte siz
 
 The identity refresh preserves all 13,412 polity geometries and source/viewer intervals byte-for-byte after canonical serialization against commit `5440b55`; the checked digest is in `pipeline/reviews/geometry-preservation.json`. Thirty-four further exact identity corrections affect 315 source records. Reference checks and temporal geometry classes are reproducible diagnostics, not exhaustive scholarly border adjudication. See [the review report](review-pass-2026-11-16.md) and [culture provenance](culture-report.md). Physical-phone evidence remains pending.
 
-Existing polity/Britain/technology, deep-time, audit, cross-era race/corrupt-download recovery, regional technology, campaign/event, religion-comparison and ranking/filter browser suites also passed sequentially after the changes. The static viewer is 14.01 MB, within its 15 MB budget; optional culture data remains lazy-loaded.
+Existing polity/Britain/technology, deep-time, audit, cross-era race/corrupt-download recovery, regional technology, campaign/event, religion-comparison and ranking/filter browser suites also passed sequentially after the changes. The static viewer measured 14.01 MB at that run, within its 15 MB budget; optional culture data remains lazy-loaded.
 
 ## Expanded atlas milestones and source review — 15 November 2026
 
@@ -84,7 +87,7 @@ A full offline rebuild from the pinned cached archive also completed: 13,406 val
 
 The extended Playwright suite passed on its own with no uncaught page errors: Caratacus is searchable and opens the Coflein citation and disputed-location explanation; Wales in 700 BCE has archaeological evidence without a future Caratacus marker; type/date filters survive reload; the episode-only ruler marker disappears in 52 CE; Llyn Fawr details work at mobile size. Desktop/mobile screenshots were inspected. All earlier polity and technology checks, plus failed-download retry, still pass with the packed files. Local first view was observed at 2.67 seconds including network-idle waiting.
 
-The whole static atlas is about 12.24 MB; packed era files are 10.91 MB. Details and limits are in [performance-report.md](performance-report.md). The isolated Windows Chromium software-renderer benchmark measured about 9.65 FPS, so the 60 FPS target remains outstanding in `hynt-frame-rate`. An initial simultaneous benchmark/smoke run timed out under contention and was replaced by separate successful verification runs.
+The whole static atlas measured about 12.24 MB at that run, with packed era files of 10.91 MB. Details and limits are in [performance-report.md](performance-report.md). The isolated Windows Chromium software-renderer benchmark measured about 9.65 FPS, so the 60 FPS target remains outstanding in `hynt-frame-rate`. An initial simultaneous benchmark/smoke run timed out under contention and was replaced by separate successful verification runs.
 
 Historical source and interpretation details are in [PRE_ROMAN_BRITAIN.md](PRE_ROMAN_BRITAIN.md). These records add point evidence, not reconstructed state borders. The older measurements below are retained as a record of earlier increments and are superseded by this section where they differ.
 

@@ -3,6 +3,7 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+from pipeline.validate import require
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'atlas/data'
@@ -56,7 +57,7 @@ def pack_collection(collection):
 
 
 def unpack_collection(packed):
-    assert packed['format'] == FORMAT and packed['scale'] == SCALE
+    require(packed['format'] == FORMAT and packed['scale'] == SCALE, 'Unsupported polity package format or scale')
     geometries = []
     for item in packed['geometries']:
         polygons = [[unpack_ring(r) for r in polygon] for polygon in item['coordinates']]
@@ -84,7 +85,7 @@ def main():
         original_path = DATA / chunk['url']
         original = read_collection(original_path)
         packed = pack_collection(original)
-        assert unpack_collection(packed) == original, f"Lossless round-trip failed: {chunk['url']}"
+        require(unpack_collection(packed) == original, f"Lossless round-trip failed: {chunk['url']}")
         encoded = json.dumps(packed, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode('utf-8')
         compressed = deterministic_gzip(encoded)
         relative = chunk['url'].replace('.geojson', '.json.gz')

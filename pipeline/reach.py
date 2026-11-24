@@ -5,6 +5,7 @@ from shapely.geometry import Point,LineString,Polygon,box,mapping
 from shapely.affinity import translate
 from shapely.ops import unary_union
 from pipeline.temporal import occurrence
+from pipeline.validate import require
 
 RADIUS_KM=100
 
@@ -67,7 +68,7 @@ def build_trade_reach(technology,land,trades):
     records={a['id']:a for a in technology['attestations']};claims=[]
     for route in trades['routes']:
         for link in route.get('technology_models',[]):
-            a=records[link['seed']];assert a['package']==link['technology']
+            a=records[link['seed']];require(a['package']==link['technology'],f"Trade route {route.get('id')} links a seed from another package")
             pieces=[footprint(s['coordinates'],land) for s in route['segments']]
             from shapely.geometry import shape
             area=unary_union([shape(g) for g in pieces if g])

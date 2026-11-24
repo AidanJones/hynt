@@ -1,4 +1,4 @@
-import {element,link} from './panel.js';
+import {element,link,openPanel} from './panel.js';
 import {formatYear} from './timeline.js';
 export function activeCultures(data,year,entity='all') {
   return data.features.filter(f=>f.properties.from<=year&&year<f.properties.to&&(entity==='all'||f.properties.entity===entity));
@@ -34,9 +34,8 @@ export class CultureLayer {
     if(this.selected&&(!state.cultures||!active.some(f=>f.id===this.selected.id))){this.clear();document.querySelector('#details').hidden=true;}
   }
   showDetails(feature) {
-    const p=feature.properties,panel=document.querySelector('#details');panel.replaceChildren();panel.hidden=false;
-    const close=element('button','×','close');close.setAttribute('aria-label','Close culture details');close.onclick=()=>{this.clear();panel.hidden=true;};
-    panel.append(close,element('div','ARCHAEOLOGICAL CULTURE · RECONSTRUCTION','eyebrow'),element('h2',p.name),element('span','Boundary confidence not assessed','badge'));
+    const p=feature.properties,panel=openPanel({eyebrow:'ARCHAEOLOGICAL CULTURE · RECONSTRUCTION',title:p.name,onClose:()=>this.clear(),closeLabel:'Close culture details'});
+    panel.append(element('span','Boundary confidence not assessed','badge'));
     panel.append(element('p',`Source snapshot: ${formatYear(p.snapshot_year)}. Carried forward to before ${formatYear(p.to)} as a display assumption, not an observed unchanged border.`),element('p',p.summary));
     panel.append(element('p','These are selected material-culture interpretations. They do not define a uniform people, language, ancestry or state. Present-day coastlines provide orientation. Import coverage ending at 3400 BCE does not mean a culture ended then.'));
     panel.append(element('h3','Independent archaeological context'));

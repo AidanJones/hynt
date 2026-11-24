@@ -8,6 +8,7 @@ import hashlib
 import json
 import struct
 from pathlib import Path
+from pipeline.validate import require
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -52,7 +53,7 @@ def restore_ledger(index, geometry):
 
 def study(data, technologies, original_bytes):
     compact = compact_ledger(data)
-    assert restore_ledger(compact, data['cells']) == data
+    require(restore_ledger(compact, data['cells']) == data,'Compact ledger did not round-trip to the original data')
     by_id = {a['id']: a for a in technologies['attestations']}
     cell_numbers = {f['id']: i for i, f in enumerate(data['cells']['features'])}
     # Only compare timestamp encodings here: provenance stays in the claim table.

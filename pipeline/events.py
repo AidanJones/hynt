@@ -2,40 +2,53 @@
 import json
 from datetime import date
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1]
 from pipeline.temporal import occurrence
+from pipeline.validate import require
+
+ROOT=Path(__file__).resolve().parents[1]
 
 
 def validate(data):
     data['schema_version']=2
     ids=set()
     def common(r):
-        assert r['id'] not in ids;ids.add(r['id'])
-        assert type(r['year']) is int and r['year']!=0 and -3400<=r['year']<=2026
-        assert r['summary'] and r['sources'] and all(s in data['sources'] for s in r['sources'])
+        require(r['id'] not in ids,f"Duplicate record ID {r['id']}")
+        ids.add(r['id'])
+        require(type(r['year']) is int and r['year']!=0 and -3400<=r['year']<=2026,
+                f"{r['id']}: event year must be a non-zero integer within -3400..2026")
+        require(r['summary'] and r['sources'] and all(s in data['sources'] for s in r['sources']),
+                f"{r['id']}: missing summary or unknown source citation")
     def coordinates(p):
-        assert len(p)==2 and all(isinstance(v,(int,float)) for v in p)
-        assert -180<=p[0]<=180 and -90<=p[1]<=90
+        require(len(p)==2 and all(isinstance(v,(int,float)) for v in p), 'Coordinate must be a pair of numbers')
+        require(-180<=p[0]<=180 and -90<=p[1]<=90, 'Coordinate outside the valid range')
     for e in data['events']:
         common(e);coordinates(e['coordinates'])
-        assert e['category'] in ['battle','landing','political','founding','religious','technology','catastrophe']
-        assert 1<=e['importance']<=3
-        if 'date' in e:assert date.fromisoformat(e['date']).year==e['year']
+        require(e['category'] in ['battle','landing','political','founding','religious','technology','catastrophe'],
+                f"{e['id']}: unknown event category")
+        require(1<=e['importance']<=3,f"{e['id']}: importance must be 1..3")
+        if 'date' in e:
+            require(date.fromisoformat(e['date']).year==e['year'],f"{e['id']}: date year does not match the event year")
         e['temporal']=occurrence(e)
     for c in data['campaigns']:
-        common(c);assert c['attacker'] and c['defender'] and c['outcome']
-        assert len(c['waypoints'])>=2
+        common(c)
+        require(c['attacker'] and c['defender'] and c['outcome'],f"{c['id']}: campaign needs attacker, defender and outcome")
+        require(len(c['waypoints'])>=2,f"{c['id']}: campaign needs at least two dated waypoints")
         dates=[]
         for w in c['waypoints']:
-            coordinates(w['coordinates']);d=date.fromisoformat(w['date']);assert d.year==c['year'];dates.append(d)
+            coordinates(w['coordinates']);d=date.fromisoformat(w['date'])
+            require(d.year==c['year'],f"{c['id']}: waypoint {w['date']} is not in the campaign year")
+            dates.append(d)
             w['temporal']=occurrence({'year':c['year'],'date':w['date'],'calendar':c.get('calendar','gregorian')})
-        assert all(a<b for a,b in zip(dates,dates[1:]))
+        require(all(a<b for a,b in zip(dates,dates[1:])),f"{c['id']}: campaign waypoints must strictly increase in date")
     for r in data['relations']:
-        common(r);assert r['origin'] and r['destination'] and r['kind']
+        common(r)
+        require(r['origin'] and r['destination'] and r['kind'],f"{r['id']}: relation needs origin, destination and kind")
         r['temporal']=occurrence(r)
-        assert len(r['coordinates'])==2
+        require(len(r['coordinates'])==2,f"{r['id']}: relation needs two coordinate pairs")
         for p in r['coordinates']:coordinates(p)
-    for s in data['sources'].values():assert s['url'].startswith('https://') and s['author'] and s['locator']
+    for sid,s in data['sources'].items():
+        require(s['url'].startswith('https://') and s['author'] and s['locator'],
+                f'{sid}: source needs an https URL, author and locator')
     return data
 
 

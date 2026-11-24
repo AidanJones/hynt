@@ -2,18 +2,31 @@
 import json,hashlib,re
 from pathlib import Path
 from pipeline.identity import apply_identity,entity_index
-from pipeline.package import read_collection,pack_collection,unpack_collection,deterministic_gzip
+from pipeline.package import pack_collection,unpack_collection,deterministic_gzip
+from pipeline.io import iter_chunks
+from pipeline.validate import require
 ROOT=Path(__file__).resolve().parents[1];DATA=ROOT/'atlas/data'
+def patch_entity_count(text,count):
+    """Replace the entity count in the build report.
+
+    The count is matched with a regular expression. If the report no longer
+    carries that line the count would silently stay stale, so a miss is an
+    error rather than a quiet no-op.
+    """
+    updated,replaced=re.subn(r'(input records; \d+ polity shapes; )\d+( entity keys\.)',lambda m:m[1]+str(count)+m[2],text)
+    require(replaced==1,'Build report does not carry the expected entity-count line')
+    return updated
 def main():
     manifest_path=DATA/'manifest.json';manifest=json.loads(manifest_path.read_text(encoding='utf-8'));features={}
-    for chunk in manifest['chunks']:
-        path=DATA/chunk['url'];collection=read_collection(path)
-        for f in collection['features']:
+    for chunk,chunk_features in iter_chunks(DATA,manifest):
+        path=DATA/chunk['url']
+        collection={'type':'FeatureCollection','features':chunk_features}
+        for f in chunk_features:
             original_geometry=f['geometry']
             f['properties']=apply_identity(f['properties'])
-            assert f['geometry'] is original_geometry
+            require(f['geometry'] is original_geometry,'Reconciled identity changed the geometry object')
             features[f['properties']['id']]=f
-        packed=pack_collection(collection);assert unpack_collection(packed)==collection
+        packed=pack_collection(collection);require(unpack_collection(packed)==collection,'Reconciled chunk failed its lossless round-trip')
         encoded=json.dumps(packed,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode('utf-8')
         compressed=deterministic_gzip(encoded);path.write_bytes(compressed)
         chunk.update(bytes=len(compressed),sha256=hashlib.sha256(compressed).hexdigest(),expanded_bytes=len(json.dumps(collection,ensure_ascii=False,separators=(',',':')).encode('utf-8')))
@@ -35,7 +48,7 @@ def main():
     build_report=ROOT/'build-report.md'
     if build_report.exists():
         text=build_report.read_text(encoding='utf-8')
-        text=re.sub(r'(input records; \d+ polity shapes; )\d+( entity keys\.)',lambda m:m[1]+str(len(entities))+m[2],text)
+        text=patch_entity_count(text,len(entities))
         marker='\nIdentity refresh: '
         text=text.split(marker)[0].rstrip()
         corrected=sum('source_wikidata' in f['properties'] for f in features.values())

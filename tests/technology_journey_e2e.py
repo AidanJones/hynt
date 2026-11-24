@@ -5,19 +5,15 @@ Screenshots, Playwright traces and scenario results are saved to test-results/.
 """
 import json
 import re
-import sys
-from pathlib import Path
-from playwright.sync_api import sync_playwright, expect
 
-URL = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8001'
-OUT = Path(__file__).resolve().parents[1] / 'test-results'
-OUT.mkdir(exist_ok=True)
+from harness import (OUT, URL, click_list_entry, expect, finish, launch, open_context_page,
+                     shot, sync_playwright, wait_ready)
+
 results = []
 
-
-def ready(page, path=''):
-    page.goto(URL + '/' + path, wait_until='networkidle')
-    page.wait_for_function('window.atlas?.map.loaded()', timeout=60000)
+# The writing package has eight dated records. The journey must stop at the
+# last one; the cap turns a stuck button into a failure instead of a hang.
+MAX_EVIDENCE_STEPS = 20
 
 
 def year(page, label):
@@ -30,16 +26,15 @@ def show_controls(page):
 
 
 with sync_playwright() as p:
-    browser = p.chromium.launch(args=['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] if sys.platform == 'win32' else ['--enable-unsafe-swiftshader'])
-    for name, viewport in [('desktop', {'width':1440, 'height':1000}), ('mobile', {'width':390, 'height':844})]:
-        context = browser.new_context(viewport=viewport, reduced_motion='reduce', permissions=['clipboard-read', 'clipboard-write'])
+    browser = launch(p)
+    for name, viewport in [('desktop', {'width': 1440, 'height': 1000}), ('mobile', {'width': 390, 'height': 844})]:
+        context, page = open_context_page(browser, viewport, reduced_motion='reduce',
+                                          permissions=['clipboard-read', 'clipboard-write'])
         context.tracing.start(screenshots=True, snapshots=True, sources=True)
-        page = context.new_page()
-        errors = []
-        page.on('pageerror', lambda error: errors.append(str(error)))
         try:
             # A new reader can find the journey without knowing a URL parameter.
-            ready(page)
+            page.goto(URL + '/', wait_until='networkidle')
+            wait_ready(page)
             page.get_by_role('button', name='Explore technology spread').click()
             year(page, '3,200 BCE')
             expect(page.locator('#technology-first')).to_be_disabled()
@@ -60,8 +55,14 @@ with sync_playwright() as p:
             assert page.locator('#details a[href^="https://"]').count() > 0
             page.get_by_role('button', name='Close technology details').click()
             # The complete writing journey accumulates evidence without inventing a China transfer.
-            while page.locator('#technology-next').is_enabled():
+            for _ in range(MAX_EVIDENCE_STEPS):
+                if not page.locator('#technology-next').is_enabled():
+                    break
+                before = page.evaluate('window.atlas.state.year')
                 page.locator('#technology-next').click()
+                page.wait_for_function('y => window.atlas.state.year !== y', arg=before)
+            else:
+                raise AssertionError('the evidence-date journey never reached its last record')
             year(page, '43 CE')
             expect(page.locator('[data-attestation]')).to_have_count(8)
             expect(page.locator('#technology-progress')).to_contain_text('latest selected date reached')
@@ -75,7 +76,7 @@ with sync_playwright() as p:
             expect(page.locator('#technology-package')).to_have_value('writing')
             expect(page.locator('#technology-coverage')).to_have_value('model')
             # Independent packages start at their own sources, with usable touch/keyboard navigation.
-            for package, first, marker in [('iron','930 BCE','iron-hammeh'), ('mathematics','1,850 BCE','math-moscow-papyrus'), ('algebra','628 CE','algebra-bhinmal')]:
+            for package, first, marker in [('iron', '930 BCE', 'iron-hammeh'), ('mathematics', '1,850 BCE', 'math-moscow-papyrus'), ('algebra', '628 CE', 'algebra-bhinmal')]:
                 show_controls(page)
                 if not page.get_by_label('Follow a technology package').is_visible():
                     page.locator('#technology-explorer>summary').click()
@@ -98,36 +99,36 @@ with sync_playwright() as p:
             for id in ['technology-first', 'technology-previous', 'technology-next']:
                 bounds = page.locator('#' + id).bounding_box()
                 assert bounds['height'] >= 44 and bounds['y'] >= 0 and bounds['y'] + bounds['height'] <= viewport['height'], bounds
-            page.screenshot(path=str(OUT / f'technology-journey-{name}.png'))
-            assert not errors, errors
-            results.append({'scenario':f'{name}: discover, writing chronology, source, share, iron/maths/algebra, keyboard', 'passed':True})
+            shot(page, f'technology-journey-{name}.png')
+            finish(page)
+            results.append({'scenario': f'{name}: discover, writing chronology, source, share, iron/maths/algebra, keyboard', 'passed': True})
         except Exception:
-            page.screenshot(path=str(OUT / f'technology-journey-{name}-failure.png'))
+            shot(page, f'technology-journey-{name}-failure.png')
             raise
         finally:
             context.tracing.stop(path=str(OUT / f'technology-journey-{name}.zip'))
             context.close()
 
     # A partial network failure must not strand a reader or remove the evidence markers.
-    context = browser.new_context(viewport={'width':1440, 'height':1000})
-    page = context.new_page()
+    context, page = open_context_page(browser, {'width': 1440, 'height': 1000})
     page.route('**/data/technology-regions.json', lambda route: route.abort(), times=1)
-    ready(page, '#y=117&t=writing&l=technology&tc=evidence')
+    page.goto(URL + '/#y=117&t=writing&l=technology&tc=evidence', wait_until='networkidle')
+    wait_ready(page)
     page.get_by_role('button', name='Retry regional evidence').wait_for(state='visible')
     expect(page.locator('[data-attestation="writing-uruk"]')).to_have_count(1)
     page.get_by_role('button', name='Retry regional evidence').click()
     expect(page.locator('#technology-region-count')).to_contain_text('0 inferred only')
     page.get_by_label('Regional coverage').select_option('polity')
     expect(page.locator('#technology-region-count')).not_to_contain_text(re.compile(r'\b0 inferred only\b'))
-    page.get_by_text('Map-cell evidence & research gaps',exact=True).click()
+    page.get_by_text('Map-cell evidence & research gaps', exact=True).click()
     page.get_by_label('Show map cells').select_option('inferred')
-    page.locator('#technology-region-list button').first.click()
+    click_list_entry(page, '#technology-region-list button')
     expect(page.locator('#details')).to_contain_text('Optional polity assumption')
     expect(page.locator('#details')).to_contain_text('Seed:')
     page.get_by_label('Regional coverage').select_option('evidence')
     expect(page.locator('#technology-region-count')).to_contain_text('0 inferred only')
     expect(page.locator('#details')).to_contain_text('No direct evidence entered by this year')
-    results.append({'scenario':'regional download retry and explicit reversible polity assumptions', 'passed':True})
+    results.append({'scenario': 'regional download retry and explicit reversible polity assumptions', 'passed': True})
     context.close()
     browser.close()
 

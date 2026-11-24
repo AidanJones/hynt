@@ -2,16 +2,28 @@
 import json
 from collections import Counter
 from pathlib import Path
-from pipeline.package import read_collection
+from pipeline.io import load_features
 from pipeline.review_entities import temporal_review
+from pipeline.validate import require
 ROOT=Path(__file__).resolve().parents[1];DATA=ROOT/'atlas/data'
+def check_revision(baseline,manifest):
+    """The ledger must describe the same packed revision it is published against.
+
+    The reviewed ledger records the revision it was written against. Publishing
+    it against different packed data would present identity checks as current
+    when they are not, so a mismatch is refused rather than ignored.
+    """
+    expected=baseline.get('polity_revision');actual=manifest.get('revision')
+    require(bool(expected),'The review ledger does not record the packed revision it was written against')
+    require(expected==actual,f'The review ledger is for revision {expected}, the packed data is {actual}')
+    return True
 def main():
     baseline=json.loads((ROOT/'pipeline/reviews/entity-evidence.json').read_text(encoding='utf-8'))
     decisions=json.loads((ROOT/'pipeline/curated/identity-review.json').read_text(encoding='utf-8'))
     by_selector={(r['source_entity'],r['source_name'],r['source_article']):r for r in decisions['decisions']}
-    manifest=json.loads((DATA/'manifest.json').read_text(encoding='utf-8'));features={}
-    for c in manifest['chunks']:
-        for f in read_collection(DATA/c['url'])['features']:features[f['properties']['id']]=f
+    manifest=json.loads((DATA/'manifest.json').read_text(encoding='utf-8'))
+    check_revision(baseline,manifest)
+    features=load_features(DATA,manifest)
     identities=[]
     for r in baseline['identities']:
         decision=by_selector.get((r['entity'],r['name'],r['article']))

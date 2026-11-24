@@ -1,6 +1,7 @@
 """Apply only explicit, cited exact-match identity decisions; never fuzzy merges."""
 import json
 from pathlib import Path
+from pipeline.validate import require
 CROSSWALK=json.loads((Path(__file__).resolve().parent/'curated/entity-crosswalk.json').read_text(encoding='utf-8'))
 def apply_identity(properties):
     p=dict(properties)
@@ -11,7 +12,7 @@ def apply_identity(properties):
         for key in ['source_wikidata','identity_note','identity_source']:p.pop(key,None)
     if 'source_wikipedia' in p:p['wikipedia']=p.pop('source_wikipedia')
     matches=[r for r in CROSSWALK if r['source_entity']==original and r['source_name']==p['name'] and r['source_wikipedia']==original_article]
-    assert len(matches)<=1,'Ambiguous curated identity selector'
+    require(len(matches)<=1,'Ambiguous curated identity selector')
     if matches:
         r=matches[0]
         p.update(entity=r['entity'],wikidata=r['entity'],source_wikidata=original,identity_note=r['reason'],identity_source=r['source'])

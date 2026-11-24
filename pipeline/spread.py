@@ -4,10 +4,13 @@ import hashlib
 import json
 from pathlib import Path
 from shapely.geometry import Point, shape
+from shapely.prepared import prep
 from shapely.strtree import STRtree
 from pipeline.map_cells import cell_key, GRID_VERSION
-from pipeline.package import read_collection, deterministic_gzip
+from pipeline.package import deterministic_gzip
+from pipeline.io import iter_chunks
 from pipeline.temporal import occurrence,civil_year,year_bounds
+from pipeline.validate import require
 
 ROOT=Path(__file__).resolve().parents[1];DATA=ROOT/'atlas/data'
 
@@ -15,9 +18,25 @@ ROOT=Path(__file__).resolve().parents[1];DATA=ROOT/'atlas/data'
 def build_claims(cells,technology,polities):
     ids=[f['id'] for f in cells];geometries=[shape(f['geometry']) for f in cells]
     tree=STRtree(geometries);cellsets={};claims=[]
+    # Parse each polity at most once, and only if some attestation year finds
+    # it alive. The year filter already skipped the polities that were not
+    # alive, so this removes the repeated parses rather than 469,520 of them.
+    parsed={};prepared={}
+    def polity_geometry(f):
+        pid=f['properties']['id']
+        if pid not in parsed:parsed[pid]=shape(f['geometry'])
+        return parsed[pid]
+    def prepared_geometry(pid,geometry):
+        if pid not in prepared:prepared[pid]=prep(geometry)
+        return prepared[pid]
+    live={}
+    def live_polities(year):
+        if year not in live:
+            live[year]=[f for f in polities if f['properties']['from']<=year<f['properties']['to']]
+        return live[year]
     def target_set(members):
         members=sorted(set(members));key=hashlib.sha256(json.dumps(members,separators=(',',':')).encode()).hexdigest()[:20]
-        assert key not in cellsets or cellsets[key]==members
+        require(key not in cellsets or cellsets[key]==members,'Shared cell set key collision with different membership')
         cellsets[key]=members;return key
     for a in technology['attestations']:
         time=occurrence(a);key=cell_key(*a['coordinates'])
@@ -28,11 +47,10 @@ def build_claims(cells,technology,polities):
                        'effective_from':time['earliest'],'valid_to':None,'sources':a['sources'],
                        'method':'evidence-history-v1','coordinates':a['coordinates']})
         year=civil_year(time['latest_exclusive']-1);point=Point(a['coordinates'])
-        for f in polities:
+        for f in live_polities(year):
             p=f['properties']
-            if not p['from']<=year<p['to']:continue
-            geometry=shape(f['geometry'])
-            if not geometry.covers(point):continue
+            geometry=polity_geometry(f)
+            if not prepared_geometry(p['id'],geometry).covers(point):continue
             members=[ids[int(i)] for i in tree.query(geometry,predicate='intersects') if geometry.intersection(geometries[int(i)]).area>1e-9]
             claims.append({'id':f'polity:{a["id"]}:{p["id"]}','technology':a['package'],
                            'basis':'polity assumption','evidence':a['id'],'target':target_set(members),
@@ -56,6 +74,17 @@ def build_claims(cells,technology,polities):
     return claims,cellsets
 
 
+def package_entry(package,rows,content):
+    """The manifest entry for one technology package.
+
+    A package with no claims is still published: the viewer shows it as
+    having no evidence, rather than the build failing on an empty minimum.
+    """
+    return {'id':package['id'],'url':f'data/spread/{package["id"]}.json.gz','bytes':len(content),
+            'sha256':hashlib.sha256(content).hexdigest(),'claims':len(rows),
+            'from_day':min((c['effective_from'] for c in rows),default=None),'to_day':None}
+
+
 def main(cells=None,grid_manifest=None):
     from pipeline.technologies import validate,load_curated
     from pipeline.trade_routes import main as build_trade_routes
@@ -66,14 +95,13 @@ def main(cells=None,grid_manifest=None):
         from pipeline.map_cells import grid
         from shapely.ops import unary_union
         raw=(DATA/'land.geojson').read_bytes()
-        assert hashlib.sha256(raw).hexdigest()==grid_manifest['land_sha256']
+        require(hashlib.sha256(raw).hexdigest()==grid_manifest['land_sha256'],'Land geometry does not match the pinned grid SHA-256')
         cells=grid(unary_union([shape(f['geometry']) for f in json.loads(raw)['features']]))
     technology=validate(load_curated())
     manifest=json.loads((DATA/'manifest.json').read_text(encoding='utf-8'));polities={}
     years={a['date_to'] for a in technology['attestations']}
-    for c in manifest['chunks']:
-        if any(c['from']<=y<c['to'] for y in years):
-            for f in read_collection(DATA/c['url'])['features']:polities[f['properties']['id']]=f
+    for c,chunk_features in iter_chunks(DATA,manifest,only=lambda c:any(c['from']<=y<c['to'] for y in years)):
+        for f in chunk_features:polities[f['properties']['id']]=f
     claims,cellsets=build_claims(cells,technology,list(polities.values()))
     from pipeline.reach import build_reach,build_trade_reach
     from shapely.ops import unary_union
@@ -95,9 +123,7 @@ def main(cells=None,grid_manifest=None):
                 'source_revision':manifest['revision'],'method':'Evidence history and explicit polity hypotheses; no recursive spread, no later-conquest propagation; null valid_to means retained history, not continuous adoption.'}
         raw=json.dumps(result,ensure_ascii=False,separators=(',',':')).encode();content=deterministic_gzip(raw)
         filename=package['id']+'.json.gz';(folder/filename).write_bytes(content)
-        packages.append({'id':package['id'],'url':f'data/spread/{filename}','bytes':len(content),
-                         'sha256':hashlib.sha256(content).hexdigest(),'claims':len(rows),
-                         'from_day':min(c['effective_from'] for c in rows),'to_day':None})
+        packages.append(package_entry(package,rows,content))
     index={'schema_version':2,'grid':grid_manifest,'packages':packages,'cell_sets':target_manifest,'polity_revision':manifest['revision'],
            'chronology':{'epoch':'0001-01-01 CE Gregorian','unit':'day','bounds':'half-open','year_view':'last Gregorian day of selected civil year'},
            'legacy':{'grid':'latlon5-v1','links':'Existing year/package links remain valid; legacy cell IDs are searchable geographic aids.'}}

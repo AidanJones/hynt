@@ -35,7 +35,7 @@ export function parseYear(text) {
   return year;
 }
 
-export function bindTimeline(onYear) {
+export function bindTimeline(onYear, onIdle) {
   const slider = document.querySelector('#year-slider');
   const input = document.querySelector('#year-input');
   const play = document.querySelector('#play');
@@ -44,10 +44,10 @@ export function bindTimeline(onYear) {
   const precision=document.querySelector('#time-precision'),dateInput=document.querySelector('#date-input'),calendarInput=document.querySelector('#date-calendar');
   function onDay(day) {
     const clipped=Math.max(yearBounds(MIN_YEAR)[0],Math.min(yearBounds(MAX_YEAR)[1]-1,day));
-    onYear(dateParts(clipped).year,clipped,calendar);
+    onYear(dateParts(clipped).year,clipped,calendar,'discrete');
   }
-  precision.onchange=()=>{stop();if(precision.value==='day')onDay(dayNumber(current,1,1,calendar));else onYear(current,null,calendar);};
-  calendarInput.onchange=()=>{calendar=calendarInput.value;stop();if(selectedDay!==null)onDay(selectedDay);else onYear(current,null,calendar);};
+  precision.onchange=()=>{stop();if(precision.value==='day')onDay(dayNumber(current,1,1,calendar));else onYear(current,null,calendar,'discrete');};
+  calendarInput.onchange=()=>{calendar=calendarInput.value;stop();if(selectedDay!==null)onDay(selectedDay);else onYear(current,null,calendar,'discrete');};
   dateInput.onchange=()=>{
     const day=parseDate(dateInput.value,calendar);
     const valid=day!==null&&day>=yearBounds(MIN_YEAR)[0]&&day<yearBounds(MAX_YEAR)[1];
@@ -65,6 +65,7 @@ export function bindTimeline(onYear) {
   }
   function stop() {
     running = false; play.textContent = '▶'; play.setAttribute('aria-label', 'Play timeline');
+    if(onIdle)onIdle();
   }
   function frame(now) {
     if (!running) return;
@@ -72,23 +73,23 @@ export function bindTimeline(onYear) {
     last = now;
     if (accumulated >= 1) {
       const delta = Math.floor(accumulated); accumulated -= delta;
-      if(selectedDay!==null)onDay(selectedDay+delta);else onYear(current<-3400 ? stepTimeline(current,delta) : stepYear(current, delta));
+      if(selectedDay!==null)onDay(selectedDay+delta);else onYear(current<-3400 ? stepTimeline(current,delta) : stepYear(current, delta),null,calendar,'play');
       if (selectedDay!==null?selectedDay>=yearBounds(MAX_YEAR)[1]-1:current>=MAX_YEAR) stop();
     }
     if (running) requestAnimationFrame(frame);
   }
-  slider.addEventListener('input', () => {stop(); onYear(sliderYear(slider.value));});
+  slider.addEventListener('input', () => {stop(); onYear(sliderYear(slider.value),null,calendar,'scrub');});
   input.addEventListener('change', () => {
     const year = parseYear(input.value);
     input.setCustomValidity(year === null ? 'Enter BCE/CE, BP (before 1950 CE), or ya (before 2026 CE), within 300,000 BP–2026 CE. No year zero.' : '');
     if (year === null) input.reportValidity();
-    else {stop(); onYear(year);}
+    else {stop(); onYear(year,null,calendar,'discrete');}
   });
   input.addEventListener('input', () => input.setCustomValidity(''));
   input.addEventListener('keydown', event => {if (event.key === 'Enter') {input.dispatchEvent(new Event('change')); input.blur();}});
-  document.querySelector('#previous').onclick = () => {stop(); if(selectedDay!==null)onDay(selectedDay-1);else onYear(stepTimeline(current, -1));};
-  document.querySelector('#next').onclick = () => {stop(); if(selectedDay!==null)onDay(selectedDay+1);else onYear(stepTimeline(current, 1));};
-  document.querySelectorAll('[data-year]').forEach(button => button.onclick = () => {stop(); onYear(Number(button.dataset.year));});
+  document.querySelector('#previous').onclick = () => {stop(); if(selectedDay!==null)onDay(selectedDay-1);else onYear(stepTimeline(current, -1),null,calendar,'discrete');};
+  document.querySelector('#next').onclick = () => {stop(); if(selectedDay!==null)onDay(selectedDay+1);else onYear(stepTimeline(current, 1),null,calendar,'discrete');};
+  document.querySelectorAll('[data-year]').forEach(button => button.onclick = () => {stop(); onYear(Number(button.dataset.year),null,calendar,'discrete');});
   play.onclick = () => {
     if (running) {stop(); return;}
     if(selectedDay!==null&&selectedDay>=yearBounds(MAX_YEAR)[1]-1)onDay(yearBounds(MIN_YEAR)[0]);

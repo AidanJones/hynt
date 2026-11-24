@@ -1,10 +1,13 @@
 # Technology and knowledge layer
 
+<!-- FIGURES: current as of data revision 5f433377139a6eeaeacbdc894b70f8805b72c8b5; regenerate with `python -m pipeline.report_figures --write` -->
+> **Figures current as of `5f43337`** — Sparse spread claims: 114 · Shared cell sets: 74 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14342019 · Technology packages: 7 · Technology attestations: 35 · Polity entities: 1444 · Polity shapes: 13412
+
 ## Current implementation
 
 The default is now inferred reach, with evidence available through map clicks and a separate evidence-only mode. [TRADE_ROUTES_AND_REACH.md](TRADE_ROUTES_AND_REACH.md) records local/route assumptions and the independent historical route catalogue.
 
-Updated 22 November 2026: **seven packages, 32 attestations, 28 source references and two cited connections**. Packages are farming/herding, ironworking, mathematics, algebra, printing, writing and paper. [Regional coverage](MAP_CELLS_AND_TIME.md) now uses 8,412 S2 land cells, sparse claims and optional polity assumptions. Local navigation includes **Explore technology spread**, first/previous/next evidence-date buttons, a package-start action, day navigation and download retry. See [usability QA](technology-usability-report.md) and [behaviour scenarios](tests/BEHAVIOURS.md). These changes remain unpublished.
+Updated 23 November 2026: **seven packages, 35 attestations, 38 source references and two cited connections**. Packages are farming/herding, ironworking, mathematics, algebra, printing, writing and paper. [Regional coverage](MAP_CELLS_AND_TIME.md) now uses 8,412 S2 land cells, sparse claims and optional polity assumptions. Local navigation includes **Explore technology spread**, first/previous/next evidence-date buttons, a package-start action, day navigation and download retry. See [usability QA](technology-usability-report.md) and [behaviour scenarios](tests/BEHAVIOURS.md). These changes remain unpublished.
 
 The source inputs are `pipeline/curated/technologies.json`, `technology-expansion.json` and `technology-regional.json`. `python -m pipeline.technologies` merges and validates them. The global timeline now supports optional day navigation with Gregorian/Julian calendar conversion, retaining source precision. The [original proposal](SPREAD_STORAGE_DESIGN.md) and [implementation guide](MAP_CELLS_AND_TIME.md) distinguish the design history from the migrated schema. The sections below describe earlier increments, with their original counts.
 

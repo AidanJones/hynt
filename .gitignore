@@ -5,3 +5,4 @@ pipeline/raw/
 test-results/
 *.log
 .beads.gate.lock
+.tools/

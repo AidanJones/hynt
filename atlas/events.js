@@ -1,15 +1,31 @@
-import {element,link} from './panel.js';
-import {queryDay,temporal} from './temporal.js';
-export function dayOfYear(iso) {
-  const year=Number(iso.slice(0,4));
-  return (Date.parse(iso+'T00:00:00Z')-Date.parse(`${year}-01-01T00:00:00Z`))/86400000+1;
+import {element,link,openPanel} from './panel.js';
+import {queryDay,temporal,dayNumber,dateParts,parseDate,yearBounds} from './temporal.js';
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+/**
+ * The day of the year for a dated record.
+ *
+ * The calendar matters: a Julian record in a century year falls on a different
+ * day of the year than the same month and day in the Gregorian calendar. The
+ * answer comes from the atlas's own arithmetic, not from the browser's clock.
+ */
+export function dayOfYear(iso,calendar='gregorian') {
+  const tick=parseDate(iso,calendar);
+  if(tick===null)return null;
+  const {year}=dateParts(tick,calendar);
+  return tick-yearBounds(year,calendar)[0]+1;
 }
+/** The label for a day of a campaign's year, in BCE as in CE. */
+export function campaignDateLabel(year,campaignDay,calendar='gregorian') {
+  const {year:shown,month,day}=dateParts(dayNumber(year,1,1,calendar)+campaignDay-1,calendar);
+  return `${day} ${MONTHS[month-1]} ${shown<0?`${Math.abs(shown)} BCE`:shown}`;
+}
+const recordCalendar=record=>record.temporal?.calendar||record.calendar||'gregorian';
 export function campaignPrefix(campaign,day) {
   const points=campaign.waypoints;
-  if(day<dayOfYear(points[0].date))return [];
+  if(day<dayOfYear(points[0].date,recordCalendar(points[0])))return [];
   const result=[points[0].coordinates];
   for(let i=1;i<points.length;i++) {
-    const a=points[i-1],b=points[i],start=dayOfYear(a.date),end=dayOfYear(b.date);
+    const a=points[i-1],b=points[i],start=dayOfYear(a.date,recordCalendar(a)),end=dayOfYear(b.date,recordCalendar(b));
     if(day>=end){result.push(b.coordinates);continue;}
     const t=(day-start)/(end-start);
     if(t>0)result.push(a.coordinates.map((v,j)=>v+(b.coordinates[j]-v)*t));
@@ -19,7 +35,7 @@ export function campaignPrefix(campaign,day) {
 }
 export function activeEvents(data,state) {
   return state.events?data.events.filter(e=>e.year===state.year&&(state.eventCategory==='all'||e.category===state.eventCategory)
-    &&(Number.isSafeInteger(state.day)?temporal(e).earliest<=queryDay(state):!e.date||dayOfYear(e.date)<=state.campaignDay)):[];
+    &&(Number.isSafeInteger(state.day)?temporal(e).earliest<=queryDay(state):!e.date||dayOfYear(e.date,recordCalendar(e))<=state.campaignDay)):[];
 }
 export class EventsLayer {
   constructor(map,data,onSelect) {
@@ -61,8 +77,7 @@ export class EventsLayer {
       features.push({type:'Feature',properties:{id:r.id,colour:'#526d65'},geometry:{type:'LineString',coordinates:r.coordinates}});
     }
     map.getSource('campaigns').setData({type:'FeatureCollection',features});
-    const date=new Date(Date.UTC(state.year,0,state.campaignDay));
-    document.querySelector('#campaign-date').textContent=`${date.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})} ${state.year}`;
+    document.querySelector('#campaign-date').textContent=campaignDateLabel(state.year,state.campaignDay);
     document.querySelector('#campaign-day').value=state.campaignDay;
     const list=document.querySelector('#event-list');list.replaceChildren();
     document.querySelector('#event-count').textContent=`${events.length} events in this year and category · selected coverage`;
@@ -75,9 +90,8 @@ export class EventsLayer {
     else if(this.selected)this.showDetails(this.selected);
   }
   showDetails(r) {
-    const panel=document.querySelector('#details');panel.replaceChildren();panel.hidden=false;
-    const close=element('button','×','close');close.setAttribute('aria-label','Close event details');close.onclick=()=>{this.clear();panel.hidden=true;};
-    panel.append(close,element('div',r.waypoints?'DATED CAMPAIGN':r.origin?'CITED RELATION':'HISTORICAL EVENT','eyebrow'),element('h2',r.name||`${r.origin} → ${r.destination}`),element('p',r.date||`${r.year} CE`),element('p',r.summary));
+    const panel=openPanel({eyebrow:r.waypoints?'DATED CAMPAIGN':r.origin?'CITED RELATION':'HISTORICAL EVENT',title:r.name||`${r.origin} → ${r.destination}`,onClose:()=>this.clear(),closeLabel:'Close event details'});
+    panel.append(element('p',r.date||`${r.year} CE`),element('p',r.summary));
     if(r.waypoints) {
       panel.append(element('p',`${r.attacker} · against ${r.defender}`),element('p',r.outcome),element('h3','Dated anchors'));
       for(const w of r.waypoints)panel.append(element('p',`${w.date} · ${w.name}`));

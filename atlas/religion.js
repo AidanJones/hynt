@@ -1,4 +1,4 @@
-import {element,link} from './panel.js';
+import {element,link,openPanel} from './panel.js';
 export function religionFeatures(collection,data,year,kind) {
   const records=data.records.filter(r=>r.kind===kind&&r.from<=year&&year<r.to);
   return {type:'FeatureCollection',features:(collection?.features||[]).filter(f=>f.properties.from<=year&&year<f.properties.to)
@@ -66,9 +66,8 @@ export class ReligionLayer {
     if(this.selected&&(!state.religion||this.selected.kind!==state.religionKind||state.year<this.selected.from||state.year>=this.selected.to)){this.clear();document.querySelector('#details').hidden=true;}
   }
   showDetails(r) {
-    const panel=document.querySelector('#details');panel.replaceChildren();panel.hidden=false;
-    const close=element('button','×','close');close.setAttribute('aria-label','Close religion evidence');close.onclick=()=>{this.clear();panel.hidden=true;};
-    panel.append(close,element('div',r.kind==='official'?'OFFICIAL RELIGION PROXY':'POPULATION MAJORITY OBSERVATION','eyebrow'),element('h2',r.name),element('p',r.summary),element('span','Confidence not assessed · source scope stated','badge'));
+    const panel=openPanel({eyebrow:r.kind==='official'?'OFFICIAL RELIGION PROXY':'POPULATION MAJORITY OBSERVATION',title:r.name,onClose:()=>this.clear(),closeLabel:'Close religion evidence'});
+    panel.append(element('p',r.summary),element('span','Confidence not assessed · source scope stated','badge'));
     if(r.share_percent)panel.append(element('p',`${r.share_percent}% in the cited observation`));
     for(const id of r.sources){const s=this.data.sources[id];panel.append(link(s.title,s.url),element('p',s.author),element('p',s.locator));}
     panel.append(element('p','Geometry: approximate dated Cliopatria polity boundaries, CC BY 4.0. A coloured area is a proxy attached to an entity, not a map of individual belief. No automatic 1945 change of meaning is used.'));

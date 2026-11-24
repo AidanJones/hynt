@@ -6,7 +6,9 @@ from pyproj import Transformer
 from shapely.geometry import shape,box
 from shapely import transform
 from shapely.strtree import STRtree
-from pipeline.package import read_collection
+from pipeline.io import load_features
+from pipeline.validate import require
+from pipeline.figures import GENERATED_MARKER, banner as figures_banner
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'atlas/data'
@@ -66,20 +68,17 @@ def audit(features,years=YEARS,windows=WINDOWS):
 
 def main():
     manifest=json.loads((DATA/'manifest.json').read_text())
-    unique={}
-    for chunk in manifest['chunks']:
-        for f in read_collection(DATA/chunk['url'])['features']:
-            key=f['properties']['id']
-            assert key not in unique or unique[key]==f,'Inconsistent boundary-spanning copy'
-            unique[key]=f
+    unique=load_features(DATA,manifest)
     results=audit(list(unique.values()))
     notes=json.loads((ROOT/'pipeline/curated/review-notes.json').read_text(encoding='utf-8'))
-    assert all(any(f['properties']['entity']==n['entity'] for f in unique.values()) for n in notes)
+    require(all(any(f['properties']['entity']==n['entity'] for f in unique.values()) for n in notes),'Review note references an entity with no recorded shape')
     (DATA/'review-notes.json').write_text(json.dumps(notes,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     (DATA/'audit.json').write_text(json.dumps(results,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     rows='\n'.join('| '+str(s['year'])+' | '+str(s['entities'])+' | '+' | '.join(str(s['regional_entity_counts'][w]) for w in WINDOWS)+' | '+str(s['overlap_pairs_over_1_km2'])+' |' for s in results['samples'])
     decisions=json.loads((ROOT/'pipeline/date-decisions.json').read_text())
-    report=f'''# Polity data audit
+    report=f'''{GENERATED_MARKER}
+{figures_banner()}
+# Polity data audit
 
 Generated with `python -m pipeline.audit`. {results['features']} distinct features, {results['entities']} entity keys. Every duplicated era-boundary record was checked for exact equality.
 

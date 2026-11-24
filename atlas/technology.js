@@ -1,4 +1,4 @@
-import {element, link} from './panel.js';
+import {element, link, openPanel} from './panel.js';
 import {formatYear} from './timeline.js';
 import {queryDay,possible,uncertain,temporal,formatDate} from './temporal.js';
 
@@ -111,11 +111,8 @@ export class TechnologyLayer {
     }
   }
   showDetails(a, year,day=null) {
-    const panel = document.querySelector('#details'), p = this.packages.get(a.package);
-    panel.replaceChildren(); panel.hidden = false;
-    const close = element('button','×','close'); close.setAttribute('aria-label','Close technology details');
-    close.onclick = () => {panel.hidden = true; this.onHide();};
-    panel.append(close, element('div','TECHNOLOGY & KNOWLEDGE','eyebrow'), element('h2',a.name));
+    const p = this.packages.get(a.package);
+    const panel = openPanel({eyebrow: 'TECHNOLOGY & KNOWLEDGE', title: a.name, onClose: () => this.onHide(), closeLabel: 'Close technology details'});
     const badge = element('div',p.name,'technology-heading'); badge.prepend(icon(a.package)); panel.append(badge);
     panel.append(element('p',`${a.place} · ${a.date_label}`));
     panel.append(element('p',`Source date precision: ${temporal(a).precision}. Calendar/indexing: ${temporal(a).calendar||'Gregorian year envelope'}. Selecting a day does not sharpen this evidence.`));

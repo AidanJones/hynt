@@ -18,7 +18,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     permissions:
       contents: read
       pages: read
@@ -34,28 +34,20 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
-      - run: pip install -r pipeline/requirements.txt
+      - run: pip install -r pipeline/requirements-dev.txt
       - run: python -m pytest tests -q
       - run: node --test tests/*.test.js
       - run: python -m playwright install --with-deps chromium
+      - name: Rebuild the published data
+        run: |
+          python -m pipeline.build
+          python -m pipeline.build --offline
+          git diff --exit-code atlas/data
       - name: Browser regression
         shell: bash
         run: |
           python -m http.server 8000 --bind 127.0.0.1 --directory atlas > /tmp/hynt-preview.log 2>&1 &
-          python tests/local_startup_e2e.py http://127.0.0.1:8000
-          python tests/modern_coverage_e2e.py http://127.0.0.1:8000
-          python tests/browser_smoke.py http://127.0.0.1:8000
-          python tests/technology_regions_smoke.py http://127.0.0.1:8000
-          python tests/technology_journey_e2e.py http://127.0.0.1:8000
-          python tests/subyear_spread_e2e.py http://127.0.0.1:8000
-          python tests/inferred_reach_e2e.py http://127.0.0.1:8000
-          python tests/trade_routes_e2e.py http://127.0.0.1:8000
-          python tests/events_smoke.py http://127.0.0.1:8000
-          python tests/religion_smoke.py http://127.0.0.1:8000
-          python tests/focus_ranking_smoke.py http://127.0.0.1:8000
-          python tests/review_polish_smoke.py http://127.0.0.1:8000
-          python tests/cultures_review_smoke.py http://127.0.0.1:8000
-          python tests/device_check_smoke.py http://127.0.0.1:8000
+          python tests/run_browser_suite.py http://127.0.0.1:8000
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
         if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
