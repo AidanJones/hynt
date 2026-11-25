@@ -287,7 +287,7 @@ async function update({url='discrete'}={}) {
   }
   if (chunk.url === currentChunk && collection) {
     countActive();
-    if (chunk.to - state.year < 20) store.prefetch(state.year);
+    store.prefetch(state.year);
     return;
   }
   // Never leave a previous era's polygons visible while another era loads.
@@ -301,7 +301,7 @@ async function update({url='discrete'}={}) {
     collection = result; currentChunk = chunk.url;
     map.getSource('polities').setData(collection);
     applyPolityFilters(); countActive();
-    if (chunk.to - state.year < 20) store.prefetch(state.year);
+    store.prefetch(state.year);
   } catch (error) {
     if (request !== sequence) return;
     status('Historical data could not load. Check the connection and retry.'); $('#retry').hidden = false;

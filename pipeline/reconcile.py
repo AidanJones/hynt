@@ -54,5 +54,9 @@ def main():
         corrected=sum('source_wikidata' in f['properties'] for f in features.values())
         text+=f'\n\nIdentity refresh: {corrected} records have cited exact-match identity decisions; {len(entities)} entity keys. Geometry and source date ranges are unchanged. See source-review-report.md.\n'
         build_report.write_text(text,encoding='utf-8')
+    # The figures quote the size of the published data, and the steps above
+    # have only now finished writing it, so the reports are restamped here.
+    from pipeline.figures import GENERATED_REPORTS,stamp_generated
+    for name in GENERATED_REPORTS:stamp_generated(ROOT/name)
     print(f'Reconciled {len(features)} shapes into {len(entities)} identities; geometry untouched.')
 if __name__=='__main__':main()

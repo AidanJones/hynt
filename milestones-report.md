@@ -1,7 +1,7 @@
 # Events, religion, territorial extent and focus — 15 November 2026
 
 <!-- FIGURES: current as of data revision 5f433377139a6eeaeacbdc894b70f8805b72c8b5; regenerate with `python -m pipeline.report_figures --write` -->
-> **Figures current as of `5f43337`** — Sparse spread claims: 114 · Shared cell sets: 74 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14342019 · Technology packages: 7 · Technology attestations: 35 · Polity entities: 1444 · Polity shapes: 13412
+> **Figures current as of `5f43337`** — Sparse spread claims: 114 · Shared cell sets: 74 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14342158 · Technology packages: 7 · Technology attestations: 35 · Polity entities: 1444 · Polity shapes: 13412
 
 **Current status, 22 November:** the 16 November identity refresh yields 1,444 entities, 112 alias groups and 1,525 temporal pairs while preserving all polity geometries and dates. The counts describing the four-correction pass below are historical. See [the subsequent review](review-pass-2026-11-16.md), [current verification](verification.md) and [the spatial/subyear proposal](SPREAD_STORAGE_DESIGN.md).
 

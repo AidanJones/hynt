@@ -43,6 +43,20 @@ export function updateFilters(map, state, opacity, year=state.year, ids=null) {
   }
   filterState.set(map,{year,focus:state.focus,polity:state.polity,opacity,boundsKey,confidence,ids});
 }
+/**
+ * The chunk that is worth downloading ahead of the year on screen, if any.
+ *
+ * The old rule started the next download in the last twenty years of the
+ * current chunk. For a hundred-year chunk that left a 2.4 MB transfer to the
+ * moment the user crossed the boundary, so the next chunk is now fetched once
+ * the year is within one chunk of it.
+ */
+export function nextChunkToPrefetch(chunks, year) {
+  const index = chunks.findIndex(c => c.from <= year && year < c.to);
+  if (index < 0 || index === chunks.length - 1) return null;
+  const next = chunks[index + 1];
+  return (next.from - year) <= (next.to - next.from) ? next : null;
+}
 export class EraStore {
   constructor(manifest,{loader=new PolityLoader()}={}) {this.manifest = manifest; this.cache = new Map();this.loader=loader;}
   chunk(year) {return this.manifest.chunks.find(c => c.from <= year && year < c.to);}
@@ -61,8 +75,7 @@ export class EraStore {
     return this.cache.get(chunk.url);
   }
   prefetch(year) {
-    const index = this.manifest.chunks.indexOf(this.chunk(year));
-    const next = this.manifest.chunks[index + 1];
+    const next = nextChunkToPrefetch(this.manifest.chunks, year);
     if (next) this.load(next).catch(() => {});
   }
 }

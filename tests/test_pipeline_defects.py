@@ -10,7 +10,7 @@ import hashlib
 
 import pytest
 
-from pipeline import build, reconcile, review_pack, spread
+from pipeline import build, ranking, reconcile, review_pack, spread
 
 
 def test_a_missing_archive_says_how_to_get_one(tmp_path):
@@ -87,3 +87,66 @@ def test_a_package_with_claims_records_its_first_date():
                                   [{'effective_from': 100}, {'effective_from': 40}], b'{}')
     assert entry['claims'] == 2
     assert entry['from_day'] == 40
+
+
+def feature(feature_id, entity, name, year_from, year_to, ring):
+    return {
+        'type': 'Feature',
+        'id': feature_id,
+        'properties': {
+            'id': feature_id, 'entity': entity, 'name': name,
+            'from': year_from, 'to': year_to,
+        },
+        'geometry': {'type': 'Polygon', 'coordinates': [ring]},
+    }
+
+
+def test_an_entity_whose_footprint_rounds_to_zero_is_still_ranked():
+    tiny = feature('p:1', 'Q1', 'Tiny', 100, 200,
+                   [[0.0, 0.0], [0.001, 0.0], [0.001, 0.001], [0.0, 0.001], [0.0, 0.0]])
+    result = ranking.derive([tiny])
+    assert '0' in result['history'], 'a zero-area entity must keep its history rows'
+    assert result['history']['0'][0][2] == 0
+    assert result['snapshots'][0][2] == [[0, 0]], 'a zero-area entity must still be ranked'
+
+
+def test_an_entity_leaves_the_ranking_once_its_last_shape_is_gone():
+    tiny = feature('p:1', 'Q1', 'Tiny', 100, 200,
+                   [[0.0, 0.0], [0.001, 0.0], [0.001, 0.001], [0.0, 0.001], [0.0, 0.0]])
+    result = ranking.derive([tiny])
+    assert result['history']['0'][0][1] == 200, 'the entity must not outlive its shape'
+
+
+def test_an_invalid_source_date_is_reported_as_an_invalid_source_date():
+    record = {
+        'type': 'Feature',
+        'properties': {'Type': 'POLITY', 'Name': 'Bad', 'FromYear': 0, 'ToYear': 10,
+                       'Area': 1.0, 'Wikidata': '', 'Wikipedia': ''},
+        'geometry': {'type': 'Polygon', 'coordinates': [[[0, 0], [1, 0], [1, 1], [0, 0]]]},
+    }
+    with pytest.raises(build.InvalidSourceDate):
+        build.normalize(record, 0)
+
+
+def test_a_reversed_source_range_is_reported_as_an_invalid_source_date():
+    record = {
+        'type': 'Feature',
+        'properties': {'Type': 'POLITY', 'Name': 'Bad', 'FromYear': 500, 'ToYear': 100,
+                       'Area': 1.0, 'Wikidata': '', 'Wikipedia': ''},
+        'geometry': {'type': 'Polygon', 'coordinates': [[[0, 0], [1, 0], [1, 1], [0, 0]]]},
+    }
+    with pytest.raises(build.InvalidSourceDate):
+        build.normalize(record, 0)
+
+
+def test_an_invalid_source_date_is_quarantined_rather_than_raised(tmp_path):
+    original = {'features': [
+        {'properties': {'Type': 'POLITY', 'Name': 'Bad', 'FromYear': 0, 'ToYear': 10}},
+        {'properties': {'Type': 'POLITY', 'Name': 'Reversed', 'FromYear': 500, 'ToYear': 100}},
+    ]}
+    quarantine = tmp_path / 'quarantine.json'
+    features, excluded, quarantined, decisions = build.collect_features(original, quarantine)
+    assert len(quarantined) == 2, 'both invalid ranges must be quarantined'
+    assert not features
+    assert all(r['reason'] == 'Invalid or ambiguous civil-year range' for r in quarantined)
+

@@ -144,3 +144,29 @@ def parse_banner(text: str) -> dict[str, int]:
             figures[label.strip()] = int(value.strip())
         return figures
     return {}
+
+
+def stamp_generated(path: Path, figures: dict[str, int] | None = None) -> None:
+    """Mark a report as generated and give it a current figures banner.
+
+    The pipeline drafts its reports while it is still writing the published
+    data, and the figures include the size of that data, so a banner written
+    at draft time is already stale. The reports are restamped once the run
+    has finished.
+    """
+    figures = figures if figures is not None else atlas_figures()
+    with open(path, 'r', encoding='utf-8', newline='') as handle:
+        text = handle.read()
+    newline = '\r\n' if '\r\n' in text else '\n'
+    lines = text.replace('\r\n', '\n').split('\n')
+    index = 0
+    while index < len(lines) and (
+            not lines[index].strip()
+            or lines[index].startswith(GENERATED_MARKER)
+            or lines[index].startswith(BANNER_MARKER)
+            or lines[index].startswith('> **Figures current as of')):
+        index += 1
+    block = [GENERATED_MARKER] + banner(figures).split('\n') + ['']
+    with open(path, 'w', encoding='utf-8', newline='') as handle:
+        handle.write(newline.join(block + lines[index:]))
+

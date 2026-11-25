@@ -1,8 +1,7 @@
 """Validate sourced events, typed relations and independently dated waypoints."""
 import json
-from datetime import date
 from pathlib import Path
-from pipeline.temporal import occurrence
+from pipeline.temporal import occurrence,parse_iso_date
 from pipeline.validate import require
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -27,7 +26,7 @@ def validate(data):
                 f"{e['id']}: unknown event category")
         require(1<=e['importance']<=3,f"{e['id']}: importance must be 1..3")
         if 'date' in e:
-            require(date.fromisoformat(e['date']).year==e['year'],f"{e['id']}: date year does not match the event year")
+            require(parse_iso_date(e['date'])[0]==e['year'],f"{e['id']}: date year does not match the event year")
         e['temporal']=occurrence(e)
     for c in data['campaigns']:
         common(c)
@@ -35,10 +34,11 @@ def validate(data):
         require(len(c['waypoints'])>=2,f"{c['id']}: campaign needs at least two dated waypoints")
         dates=[]
         for w in c['waypoints']:
-            coordinates(w['coordinates']);d=date.fromisoformat(w['date'])
-            require(d.year==c['year'],f"{c['id']}: waypoint {w['date']} is not in the campaign year")
-            dates.append(d)
+            coordinates(w['coordinates'])
+            require(parse_iso_date(w['date'])[0]==c['year'],
+                    f"{c['id']}: waypoint {w['date']} is not in the campaign year")
             w['temporal']=occurrence({'year':c['year'],'date':w['date'],'calendar':c.get('calendar','gregorian')})
+            dates.append(w['temporal']['earliest'])
         require(all(a<b for a,b in zip(dates,dates[1:])),f"{c['id']}: campaign waypoints must strictly increase in date")
     for r in data['relations']:
         common(r)

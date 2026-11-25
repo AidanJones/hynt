@@ -58,11 +58,20 @@ def polygonal(geometry):
     return unary_union(pieces)
 
 
+class InvalidSourceDate(ValueError):
+    """A source record's civil-year range cannot be used as given.
+
+    The build quarantines this condition rather than guessing a date, so the
+    error is distinct from every other validation failure: the caller decides
+    whether to quarantine it or stop.
+    """
+
+
 def normalize(feature, index):
     p = feature['properties']
     start, end = int(p['FromYear']), int(p['ToYear'])
     if start == 0 or start > end:
-        raise ValueError(f'Invalid source years in record {index}')
+        raise InvalidSourceDate(f'Invalid source years in record {index}')
     qid = str(p.get('Wikidata', '')).strip()
     qid = qid if re.fullmatch(r'Q\d+', qid) else ''
     entity = qid or 'cliopatria:' + hashlib.sha256(p['Name'].encode()).hexdigest()[:16]
@@ -125,6 +134,10 @@ def collect_features(original, quarantine_path):
     The quarantine has to be written before the features are validated, or a
     validation failure leaves the previous run's quarantine in place and the
     next reader is told about records that are no longer a problem.
+
+    An unusable civil-year range is the one condition the build quarantines
+    instead of failing on, and `normalize` raises it for exactly that
+    condition, so the two entry points cannot drift apart.
     """
     features, excluded, quarantined, date_decisions = [], Counter(), [], []
     for index, feature in enumerate(original['features']):
@@ -132,10 +145,11 @@ def collect_features(original, quarantine_path):
             excluded[feature['properties']['Type']] += 1
             continue
         p = feature['properties']
-        if p['FromYear'] == 0 or p['FromYear'] > p['ToYear']:
+        try:
+            features.append(normalize(feature, index))
+        except InvalidSourceDate:
             quarantined.append({'source_record': index, 'reason': 'Invalid or ambiguous civil-year range', 'properties': p})
             continue
-        features.append(normalize(feature, index))
         if p['ToYear'] == 0:
             date_decisions.append({'source_record':index,'original_properties':p,
                 'normalised_exclusive_end':1,'display_end':-1,
@@ -255,6 +269,11 @@ Separate curated evidence is documented in [technology-report.md](technology-rep
     build_cultures()
     from pipeline.review_pack import main as review_pack
     review_pack()
+    # The figures quote the size of the published data, and the steps above
+    # have only now finished writing it, so the reports are restamped here.
+    from pipeline.figures import GENERATED_REPORTS, stamp_generated
+    for name in GENERATED_REPORTS:
+        stamp_generated(ROOT / name)
     print(f'Built {len(features)} features in {len(chunks)} era chunks.', flush=True)
 
 

@@ -6,6 +6,7 @@ from pyproj import Transformer
 from shapely.geometry import shape,box
 from shapely import transform
 from shapely.strtree import STRtree
+from pipeline.curated_schema import validate_review_notes
 from pipeline.io import load_features
 from pipeline.validate import require
 from pipeline.figures import GENERATED_MARKER, banner as figures_banner
@@ -71,6 +72,7 @@ def main():
     unique=load_features(DATA,manifest)
     results=audit(list(unique.values()))
     notes=json.loads((ROOT/'pipeline/curated/review-notes.json').read_text(encoding='utf-8'))
+    validate_review_notes(notes)
     require(all(any(f['properties']['entity']==n['entity'] for f in unique.values()) for n in notes),'Review note references an entity with no recorded shape')
     (DATA/'review-notes.json').write_text(json.dumps(notes,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     (DATA/'audit.json').write_text(json.dumps(results,ensure_ascii=False,separators=(',',':')),encoding='utf-8')

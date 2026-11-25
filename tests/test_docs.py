@@ -17,7 +17,7 @@ import re
 from pathlib import Path
 
 from pipeline.figures import (BANNER_MARKER, GENERATED_MARKER, GENERATED_REPORTS, REPORTS,
-                              ROOT, atlas_figures, parse_banner)
+                              ROOT, atlas_figures, parse_banner, stamp_generated)
 
 README = ROOT / 'README.md'
 WORKFLOW = ROOT / '.github' / 'workflows' / 'pages.yml'
@@ -82,6 +82,50 @@ def test_the_pipeline_writes_the_generated_marker():
         source = read(ROOT / 'pipeline' / module)
         assert 'GENERATED_MARKER' in source, f'pipeline/{module} does not write the marker'
         assert 'figures_banner' in source, f'pipeline/{module} does not write the figures banner'
+
+
+def test_the_pipeline_restamps_the_generated_reports_when_it_finishes():
+    """The figures include the size of the data, which is still growing.
+
+    The build drafts its report before the later steps have written their
+    files, so the banner has to be restamped once the run is over.
+    """
+    for module in ('build.py', 'reconcile.py'):
+        source = read(ROOT / 'pipeline' / module)
+        assert 'stamp_generated' in source, f'pipeline/{module} does not restamp the generated reports'
+
+
+def test_stamping_a_generated_report_replaces_the_old_banner(tmp_path):
+    path = tmp_path / 'report.md'
+    path.write_text(
+        f'{GENERATED_MARKER}\n{BANNER_MARKER} stale\n'
+        '> **Figures current as of `0000000`** — Old: 1\n\n# Title\n\nBody.\n',
+        encoding='utf-8')
+    stamp_generated(path)
+    text = path.read_text(encoding='utf-8')
+    assert text.startswith(GENERATED_MARKER)
+    assert 'Old: 1' not in text, 'the stale banner must be replaced'
+    assert parse_banner(text) == atlas_figures()
+    assert '# Title' in text, 'the body of the report must survive'
+    assert 'Body.' in text
+
+
+def test_stamping_a_generated_report_twice_changes_nothing(tmp_path):
+    path = tmp_path / 'report.md'
+    path.write_text('# Title\n\nBody.\n', encoding='utf-8')
+    stamp_generated(path)
+    once = path.read_text(encoding='utf-8')
+    stamp_generated(path)
+    assert path.read_text(encoding='utf-8') == once
+
+
+def test_stamping_keeps_windows_line_endings(tmp_path):
+    path = tmp_path / 'report.md'
+    path.write_bytes(b'# Title\r\n\r\nBody.\r\n')
+    stamp_generated(path)
+    raw = path.read_bytes()
+    assert b'\r\n' in raw
+    assert raw.count(b'\n') == raw.count(b'\r\n'), 'every newline must stay a CRLF'
 
 
 def test_no_report_presents_a_stale_figure_as_current():

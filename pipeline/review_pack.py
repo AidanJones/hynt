@@ -2,6 +2,7 @@
 import json
 from collections import Counter
 from pathlib import Path
+from pipeline.curated_schema import validate_identity_review
 from pipeline.io import load_features
 from pipeline.review_entities import temporal_review
 from pipeline.validate import require
@@ -20,6 +21,7 @@ def check_revision(baseline,manifest):
 def main():
     baseline=json.loads((ROOT/'pipeline/reviews/entity-evidence.json').read_text(encoding='utf-8'))
     decisions=json.loads((ROOT/'pipeline/curated/identity-review.json').read_text(encoding='utf-8'))
+    validate_identity_review(decisions)
     by_selector={(r['source_entity'],r['source_name'],r['source_article']):r for r in decisions['decisions']}
     manifest=json.loads((DATA/'manifest.json').read_text(encoding='utf-8'))
     check_revision(baseline,manifest)

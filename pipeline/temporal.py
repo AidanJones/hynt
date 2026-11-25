@@ -1,5 +1,24 @@
 """Integer-day chronology with explicit Gregorian/Julian calendars and civil BCE."""
+import re
+
 from pipeline.chronology import next_civil_year
+
+ISO_DATE = re.compile(r'^(?P<year>[+-]?\d{1,6})-(?P<month>\d{2})-(?P<day>\d{2})$')
+
+
+def parse_iso_date(text):
+    """Parse an ISO date, including a BCE year written with a leading minus.
+
+    A BCE year is a civil year, so ``-500`` is 500 BCE. Year zero is not a
+    civil year and is refused here rather than silently shifted.
+    """
+    match = ISO_DATE.match(text.strip()) if isinstance(text, str) else None
+    if match is None:
+        raise ValueError(f'Expected an ISO date, got {text!r}')
+    year, month, day = int(match['year']), int(match['month']), int(match['day'])
+    if year == 0:
+        raise ValueError('Civil year must be an integer other than zero')
+    return year, month, day
 
 
 def astronomical(year):
@@ -56,9 +75,7 @@ def occurrence(record):
             end=day_number((1 if y==-1 else y+1) if m==12 else y,1 if m==12 else m+1,1,calendar);precision='month'
         return {'earliest':start,'latest_exclusive':end,'precision':precision,'calendar':calendar,'original':parts}
     if record.get('date'):
-        parts = record['date'].split('-')
-        if len(parts) != 3: raise ValueError('Expected source ISO date')
-        y,m,d = map(int, parts)
+        y,m,d = parse_iso_date(record['date'])
         if not lo <= y <= hi: raise ValueError('Date outside source years')
         start=day_number(y,m,d,calendar)
         return {'earliest':start,'latest_exclusive':start+1,'precision':'day','calendar':calendar,'original':record['date']}

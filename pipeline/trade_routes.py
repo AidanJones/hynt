@@ -1,7 +1,7 @@
 """Validate an original, cited catalogue of historical network phases."""
 import json,math
 from pathlib import Path
-from pipeline.temporal import day_number,year_bounds
+from pipeline.temporal import day_number,parse_iso_date,year_bounds
 from pipeline.validate import require
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -25,7 +25,7 @@ def validate(data):
                         f"{r['id']}: coordinate outside the valid range")
         start=day_number(r['from'])
         if r.get('start_date'):
-            y,m,d=map(int,r['start_date'].split('-'))
+            y,m,d=parse_iso_date(r['start_date'])
             require(y==r['from'],f"{r['id']}: start_date year does not match the route start year")
             start=day_number(y,m,d)
         r['time']={'from_day':start,'to_day':day_number(r['to']),

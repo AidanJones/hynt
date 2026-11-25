@@ -2,7 +2,9 @@
 import json
 import math
 from pathlib import Path
+from pipeline.age_systems import BP_EPOCH, KNOWN_SYSTEMS, is_calibrated
 from pipeline.chronology import bp_to_civil
+from pipeline.curated_schema import validate_sources
 from pipeline.validate import require
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -25,14 +27,42 @@ def validate(data):
                 f"{r['id']}: missing or unknown source citation")
         if 'source_age' in r:
             age=r['source_age']
-            require(age['epoch']==1950 and age['oldest']>=age['youngest'],
+            require(bool(age.get('system')),f"{r['id']}: source age must declare its age system")
+            require(age['system'] in KNOWN_SYSTEMS,f"{r['id']}: unknown age system {age['system']!r}")
+            require(age['epoch']==BP_EPOCH,
+                    f"{r['id']}: source age must use the {BP_EPOCH} epoch as its plotting reference")
+            require(age['oldest']>=age['youngest'],
                     f"{r['id']}: source age must use the 1950 BP epoch with oldest >= youngest")
             require(r['date_from']==bp_to_civil(age['oldest']) and r['date_to']==bp_to_civil(age['youngest']),
                     f"{r['id']}: civil years do not match the cited source age")
+            if is_calibrated(age['system']):
+                require(not age.get('approximate'),
+                        f"{r['id']}: a calibrated {age['system']} age must not be marked approximate")
+            else:
+                require(age.get('approximate') is True,
+                        f"{r['id']}: the {age['system']} age system is not calibrated, so the record must mark it approximate")
+    validate_sources(data['sources'])
     return data
 
+def enrich(data):
+    """Return a copy that says whether each cited age is calibrated.
+
+    The validator only knows that a claim is sound; the published record has to
+    carry the distinction so nothing downstream reads an uncalibrated estimate
+    as a date.
+    """
+    enriched=dict(data)
+    records=[]
+    for r in data['records']:
+        record=dict(r)
+        age=record.get('source_age')
+        if age is not None:record['age_calibrated']=is_calibrated(age['system'])
+        records.append(record)
+    enriched['records']=records
+    return enriched
+
 def main():
-    data=validate(json.loads((ROOT/'pipeline/curated/migrations.json').read_text(encoding='utf-8')))
+    data=enrich(validate(json.loads((ROOT/'pipeline/curated/migrations.json').read_text(encoding='utf-8'))))
     (ROOT/'atlas/data/migrations.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     print(f"Packaged {len(data['records'])} migration/site stories")
 

@@ -4,7 +4,7 @@ def test_curated_identity_refresh_is_idempotent_and_can_be_reversed(monkeypatch)
     corrected=identity.apply_identity(source)
     assert corrected['entity']=='Q884'
     assert identity.apply_identity(corrected)==corrected
-    monkeypatch.setattr(identity,'CROSSWALK',[])
+    monkeypatch.setattr(identity,'crosswalk',lambda: ())
     assert identity.apply_identity(corrected)==source
     assert source['entity']=='Q423'
 
@@ -14,5 +14,5 @@ def test_corrected_reading_link_preserves_original_and_is_reversible(monkeypatch
     assert corrected['entity']=='Q1330290' and corrected['source_wikipedia']=='Liang dynasty'
     assert corrected['wikipedia']=='Southern Liang (Sixteen Kingdoms)'
     assert identity.apply_identity(corrected)==corrected
-    monkeypatch.setattr(identity,'CROSSWALK',[])
+    monkeypatch.setattr(identity,'crosswalk',lambda: ())
     assert identity.apply_identity(corrected)==source

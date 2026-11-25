@@ -32,9 +32,10 @@ def derive(features,top=10):
             # dataset showed 11,203 of 12,349 unions were of a single member,
             # each paying for the union machinery it did not need.
             union=members[0] if len(members)==1 else unary_union(members)
-            area=round(union.area/1_000_000)
-            if area>0:areas[entity]=area
-            else:areas.pop(entity,None)
+            # An entity whose footprint rounds to zero square kilometres is
+            # still an entity: dropping it here silently removed it from the
+            # leaderboard and from its own history.
+            areas[entity]=round(union.area/1_000_000)
         ranking=[[index[e],a] for e,a in sorted(areas.items(),key=lambda item:(-item[1],item[0]))[:top]]
         if snapshots and snapshots[-1][1]==year and snapshots[-1][2]==ranking:snapshots[-1][1]=end
         else:snapshots.append([year,end,ranking])
