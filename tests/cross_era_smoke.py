@@ -1,5 +1,4 @@
 """Check worker decode errors, retries and out-of-order era responses."""
-import sys
 import time
 
 from harness import URL, finish, ignore_expected_errors, launch, open_page, sync_playwright, wait_ready

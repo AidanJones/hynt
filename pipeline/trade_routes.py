@@ -1,7 +1,7 @@
 """Validate an original, cited catalogue of historical network phases."""
 import json,math
 from pathlib import Path
-from pipeline.temporal import day_number,parse_iso_date,year_bounds
+from pipeline.temporal import day_number,parse_iso_date
 from pipeline.validate import require
 ROOT=Path(__file__).resolve().parents[1]
 

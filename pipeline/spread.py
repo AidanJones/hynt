@@ -1,5 +1,4 @@
 """Sparse, source-linked cell claims; no per-day world snapshots."""
-import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -100,7 +99,7 @@ def main(cells=None,grid_manifest=None):
     technology=validate(load_curated())
     manifest=json.loads((DATA/'manifest.json').read_text(encoding='utf-8'));polities={}
     years={a['date_to'] for a in technology['attestations']}
-    for c,chunk_features in iter_chunks(DATA,manifest,only=lambda c:any(c['from']<=y<c['to'] for y in years)):
+    for _chunk,chunk_features in iter_chunks(DATA,manifest,only=lambda c:any(c['from']<=y<c['to'] for y in years)):
         for f in chunk_features:polities[f['properties']['id']]=f
     claims,cellsets=build_claims(cells,technology,list(polities.values()))
     from pipeline.reach import build_reach,build_trade_reach

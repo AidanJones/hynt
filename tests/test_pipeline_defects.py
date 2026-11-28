@@ -7,6 +7,7 @@ that could match nothing; and the review ledger was published without ever
 comparing its revision to the packed data. These tests pin each one down.
 """
 import hashlib
+import json
 
 import pytest
 
@@ -149,4 +150,35 @@ def test_an_invalid_source_date_is_quarantined_rather_than_raised(tmp_path):
     assert len(quarantined) == 2, 'both invalid ranges must be quarantined'
     assert not features
     assert all(r['reason'] == 'Invalid or ambiguous civil-year range' for r in quarantined)
+
+
+def pinned_archive(tmp_path, monkeypatch):
+    """Write a one-member GeoJSON archive and point the build at it."""
+    import io
+    import zipfile
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, 'w') as archive:
+        archive.writestr('cliopatria.geojson', json.dumps({'features': []}))
+    data = buffer.getvalue()
+    path = tmp_path / 'cliopatria.geojson.zip'
+    path.write_bytes(data)
+    monkeypatch.setattr(build, 'ARCHIVE_SHA', hashlib.sha256(data).hexdigest())
+    return path
+
+
+def test_the_pinned_archive_can_be_read_from_the_cache(tmp_path, monkeypatch):
+    path = pinned_archive(tmp_path, monkeypatch)
+    assert build.read_source(build.cached_archive(path)) == {'features': []}
+
+
+def test_the_archive_is_fetched_only_when_the_build_may_reach_the_network(tmp_path, monkeypatch):
+    pinned_archive(tmp_path, monkeypatch)
+    monkeypatch.setattr(build, 'RAW', tmp_path)
+    fetched = []
+    monkeypatch.setattr(build, 'fetch', lambda url, target: fetched.append(url))
+    build.fetch_archive(offline=True)
+    assert fetched == [], 'an offline build must not fetch anything'
+    build.fetch_archive(offline=False)
+    assert fetched, 'an online build must fetch the pinned archive'
+
 

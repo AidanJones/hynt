@@ -10,8 +10,8 @@ rather than typed by hand.
 """
 import sys
 
-from pipeline.figures import (BANNER_MARKER, REPORTS, ROOT, atlas_figures, banner,
-                              figure_line)
+from pipeline.figures import (BANNER_MARKER, GENERATED_REPORTS, REPORTS, ROOT, atlas_figures,
+                              banner, figure_line, stamp_generated)
 
 
 def apply_banner(text: str, block: str) -> str:
@@ -53,6 +53,20 @@ def main() -> int:
             if updated != text:
                 with open(path, 'w', encoding='utf-8', newline='') as handle:
                     handle.write(updated)
+                print(f'updated {name}')
+            else:
+                print(f'unchanged {name}')
+        # The generated reports carry the same banner. They are written by the
+        # pipeline, but the figures they quote change whenever the published
+        # atlas does, so they are stamped here too.
+        for name in GENERATED_REPORTS:
+            path = ROOT / name
+            if not path.exists():
+                print(f'skipped {name}: not found')
+                continue
+            before = path.read_text(encoding='utf-8')
+            stamp_generated(path, figures)
+            if path.read_text(encoding='utf-8') != before:
                 print(f'updated {name}')
             else:
                 print(f'unchanged {name}')

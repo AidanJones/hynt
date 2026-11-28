@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {gunzipSync,gzipSync} from 'node:zlib';
+import {gunzipSync} from 'node:zlib';
 import {unpackRing,unpackCollection,readPolityResponse} from '../atlas/codec.js';
 test('integer deltas and exact exceptions retain coordinate precision',()=>{
   assert.deepEqual(unpackRing({d:[0,0,1235,1235,-1235,-1235],e:[[1,0.123456789012345,0.123456789012345]]},10000),[[0,0],[0.123456789012345,0.123456789012345],[0,0]]);

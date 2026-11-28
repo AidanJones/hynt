@@ -51,7 +51,6 @@ def test_overlapping_members_are_still_unioned(monkeypatch):
 def test_the_area_of_a_lone_polygon_is_its_own_area(monkeypatch):
     lone = polygon('a', 'A', 0, 3, 1, 4)
     measured = ranking.derive([lone])
-    width = box(0, 0, 3, 1)
     # Equal-area projection: the shape's own area, not a double count.
     assert measured['snapshots'][0][2][0][1] > 0
     assert measured['history']['0'][0][2] == measured['snapshots'][0][2][0][1]

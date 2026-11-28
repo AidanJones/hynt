@@ -1,7 +1,7 @@
 # First-increment verification
 
 <!-- FIGURES: current as of data revision 5f433377139a6eeaeacbdc894b70f8805b72c8b5; regenerate with `python -m pipeline.report_figures --write` -->
-> **Figures current as of `5f43337`** — Sparse spread claims: 114 · Shared cell sets: 74 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14342158 · Technology packages: 7 · Technology attestations: 35 · Polity entities: 1444 · Polity shapes: 13412
+> **Figures current as of `5f43337`** — Sparse spread claims: 114 · Shared cell sets: 74 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14348465 · Technology packages: 7 · Technology attestations: 35 · Polity entities: 1444 · Polity shapes: 13412
 
 ## American mathematics before 1771 — 23 November 2026
 
@@ -113,6 +113,6 @@ Verified locally on 15 November 2026, using Python 3.12.10, Node 24.22.1, Shapel
 
 ## Known limits and next work
 
-The 17 era files total **68.30 MB uncompressed** (about 19.56 MB if gzip-compressed). This exceeds the spec's 15 MB total target. At the default 117 view, required local assets total **4,696,624 bytes** before HTTP compression; adjacent eras prefetch only near a boundary. Other eras can exceed the initial download budget. Shared geometry packaging, smaller chunks and compression need measurement before final release. The 60-fps scrub target, global shared-border topology, region-by-era coverage, detailed spatial-overlap reports, expert historical accuracy and cross-browser/device accessibility have not been certified.
+The 17 era files total **68.49 MB uncompressed** and **10.93 MB packed**, which is under the spec's 15 MB target for the shipped atlas; the largest single chunk is **2.4 MB** (1800–1900). The next era chunk is now prefetched once the year is within one chunk of the boundary, so crossing a boundary no longer waits on a multi-megabyte download. The assets required by the default 117 view were measured at **4,696,624 bytes** before HTTP compression at an earlier run and have not been re-measured since; other eras can exceed the initial download budget. Shared geometry packaging, smaller chunks and compression need measurement before final release. The 60-fps scrub target, global shared-border topology, region-by-era coverage, detailed spatial-overlap reports, expert historical accuracy and cross-browser/device accessibility have not been certified.
 
-This increment is served locally and has not been published. Deep time, migrations, events/campaigns, religion, rankings and advanced filters remain open in Beads. Exact source presence is not proof that every historical boundary is correct. The spec's milestone-1 expert “look right” acceptance is therefore still pending.
+The atlas is published through the GitHub Pages workflow, and the checks recorded here were run locally. Deep time, migrations, events/campaigns, religion, rankings and advanced filters remain open in Beads. Exact source presence is not proof that every historical boundary is correct. The spec's milestone-1 expert “look right” acceptance is therefore still pending.

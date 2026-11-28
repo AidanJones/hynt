@@ -1,5 +1,4 @@
 import {element,link,openPanel} from './panel.js';
-import {formatYear} from './timeline.js';
 import {queryDay,dayNumber} from './temporal.js';
 
 export function routeStatus(route,state) {

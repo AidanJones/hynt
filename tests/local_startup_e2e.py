@@ -1,5 +1,4 @@
 """Direct file opens explain the problem; the launcher URL loads the real atlas."""
-from pathlib import Path
 
 from harness import (ROOT, URL, expect, finish, ignore_expected_errors, launch, open_page,
                      shot, sync_playwright, wait_ready)

@@ -74,7 +74,7 @@ def test_manifest_has_continuous_half_open_coverage():
     manifest = json.loads((ROOT / 'atlas/data/manifest.json').read_text())
     chunks = manifest['chunks']
     assert chunks[0]['from'] == -3400 and chunks[-1]['to'] == 2027
-    assert all(a['to'] == b['from'] for a, b in zip(chunks, chunks[1:]))
+    assert all(a['to'] == b['from'] for a, b in zip(chunks, chunks[1:], strict=False))
     for year in [-3400, -1, 1, 117, 1280, 1920, 2024, 2026]:
         assert sum(c['from'] <= year < c['to'] for c in chunks) == 1
 

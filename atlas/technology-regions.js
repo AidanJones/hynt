@@ -198,7 +198,7 @@ export class TechnologyRegions {
         // data is a new revision.
         if(this.data!==data){this.data=data;this.revision=(this.revision||0)+1;}
         this.status.ready();
-      } catch(error) {        if(request!==this.request)return;
+      } catch {        if(request!==this.request)return;
         this.map.getSource('technology-regions').setData({type:'FeatureCollection',features:[]});this.pushedRows=null;
         this.rowsData=null;
         this.map.getSource('technology-reach').setData({type:'FeatureCollection',features:[]});this.pushedReach=null;
@@ -294,7 +294,6 @@ export class TechnologyRegions {
   showReachDetails(id) {
     const claim=this.activeReach?.find(c=>c.id===id);if(!claim)return;
     this.selectedReach=id;this.selected=null;
-    const a=this.technologies.attestations.find(a=>a.id===claim.evidence);
     const panel=openPanel({eyebrow:'MODELLED TECHNOLOGY REACH',title:claim.trade_route?'Possible reach through a trade network':claim.basis==='local reach scenario'?'Possible nearby reach':'Possible transmission corridor',onClose:()=>this.clear(),closeLabel:'Close spread hypothesis'});
     panel.append(element('span','Exploratory hypothesis · not a new find','badge'),element('p',claim.trade_route?'A cited trade network provides a possible channel. Intermediate technology presence and arrival dates remain hypotheses.':claim.basis==='local reach scenario'?'Illustrative 100 km reach around a source. This is not a terrain-aware boundary.':'A hypothetical corridor between relocation endpoints. Possible exposure does not establish local adoption.'));
     panel.append(element('h3','Evidence behind this area'));

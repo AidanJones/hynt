@@ -33,7 +33,7 @@ def footprint(coordinates,land,radius_km=RADIUS_KM):
     pieces=[translate(unwrapped,xoff=offset).intersection(box(-180,-90,180,90)) for offset in (-360,0,360)]
     geometry=unary_union(pieces).intersection(land)
     if geometry.is_empty:return None
-    from pipeline.technology_regions import polygons_only
+    from pipeline.geo import polygons_only
     geometry=polygons_only(geometry).simplify(.01,preserve_topology=True)
     if geometry.is_empty:return None
     return mapping(geometry)

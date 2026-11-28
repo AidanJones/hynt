@@ -1,7 +1,7 @@
 # Hynt — Human History Atlas
 
 <!-- FIGURES: current as of data revision 5f433377139a6eeaeacbdc894b70f8805b72c8b5; regenerate with `python -m pipeline.report_figures --write` -->
-> **Figures current as of `5f43337`** — Sparse spread claims: 114 · Shared cell sets: 74 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14342158 · Technology packages: 7 · Technology attestations: 35 · Polity entities: 1444 · Polity shapes: 13412
+> **Figures current as of `5f43337`** — Sparse spread claims: 114 · Shared cell sets: 74 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14348465 · Technology packages: 7 · Technology attestations: 35 · Polity entities: 1444 · Polity shapes: 13412
 
 Updated 23 November 2026: the atlas now uses hierarchical S2 map cells, sparse dated technology claims and global day navigation, with trade-route history and regional maths coverage before 1771. See [the implementation guide](MAP_CELLS_AND_TIME.md). Publishing runs through the GitHub Pages verification workflow; dated reports describe the local validation performed before release.
 
@@ -82,6 +82,12 @@ node --test tests/*.test.js
 # Start the HTTP server above in another terminal, then:
 ./.venv/Scripts/python.exe tests/run_browser_suite.py http://127.0.0.1:8000
 ```
+
+Two linters run in CI and can be run by hand. `ruff check .` reads the rule set in `ruff.toml`; `npx eslint .` reads the flat config in `eslint.config.js`. Both are configured for mistakes rather than taste — an undefined name, an unused binding, a duplicate key — so neither rewrites the hand-written viewer or the mixed-style pipeline. The linters are development-only: the published atlas still has no runtime dependency, no build step and nothing to install.
+
+The stylesheets are committed in readable form, one declaration per line, so a change to them can be reviewed. `npm run format:css` formats them and CI checks that they stay formatted. The published atlas serves the readable files; GitHub Pages compresses them on the way out, and `npm run minify:css` writes compressed copies into `dist/` for a host that does not.
+
+Every report quotes the size of the published atlas, so a change to the viewer makes those figures stale. Run `python -m pipeline.report_figures --write` to refresh the banners; the reports say so at the top.
 
 The suite runner executes every browser script in turn and prints one line per script. It is the same command the GitHub Pages workflow runs, so the README and CI cannot drift apart. The scripts share one harness module for the browser, the viewport and the error capture, and each one fails on an uncaught page error or a `console.error`. Screenshots and measurements go to ignored `test-results/`. [verification.md](verification.md) records the latest run and its limits.
 

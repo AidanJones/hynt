@@ -1,5 +1,5 @@
 """History catalogue, time filters, actual route clicks and technology provenance."""
-from harness import URL, expect, finish, launch, open_context_page, shot, sync_playwright, wait_ready
+from harness import URL, expect, finish, launch, open_context_page, shot, sync_playwright
 
 with sync_playwright() as p:
     browser = launch(p)

@@ -1,0 +1,21 @@
+# A minimal rule set for the pipeline.
+#
+# The rules here catch mistakes rather than taste: undefined names, unused
+# code, and the bug patterns that bite in a build pipeline. The pipeline
+# deliberately mixes two house styles, and the style question is still open,
+# so the rules that would flag the existing style — several statements on one
+# line, imports packed together — are not selected. `ruff format --diff`
+# shows what a formatter would change, without changing anything.
+target-version = "py312"
+line-length = 200
+
+exclude = [
+    ".venv",
+    ".tools",
+    "node_modules",
+    "pipeline/raw",
+    "atlas/data",
+]
+
+[lint]
+select = ["E9", "F", "B"]

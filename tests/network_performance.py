@@ -2,7 +2,7 @@
 import json
 import time
 
-from harness import OUT, ROOT, URL, finish, launch, open_context_page, sync_playwright
+from harness import OUT, URL, finish, launch, open_context_page, sync_playwright
 
 records = []
 with sync_playwright() as p:

@@ -1,8 +1,10 @@
 import json
 from pathlib import Path
 from shapely.geometry import box, mapping, shape
-from pipeline.technology_regions import make_cells, build_ledger, cell_id
+from pipeline.geo import cell_id
 from pipeline.technologies import load_curated
+
+from legacy_grid import build_ledger, make_cells
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -15,7 +17,7 @@ def test_grid_is_stable_land_clipped_and_has_no_area_overlap():
     assert cell_id(-180,-60)=='0:0'
     assert sum(shape(c['geometry']).area for c in cells)==land.area
     assert all(shape(c['geometry']).within(land) for c in cells)
-    for a,b in zip(cells,cells[1:]):
+    for a,b in zip(cells,cells[1:],strict=False):
         assert shape(a['geometry']).intersection(shape(b['geometry'])).area==0
 
 

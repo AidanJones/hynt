@@ -10,7 +10,7 @@ from shapely.geometry import Polygon, box, mapping, shape
 from shapely.ops import unary_union
 from shapely.prepared import prep
 from pipeline.package import deterministic_gzip
-from pipeline.technology_regions import polygons_only, region_name, cell_id as legacy_id
+from pipeline.geo import MINIMUM_CELL_AREA, cell_id as legacy_id, polygons_only, region_name, round_coords
 
 ROOT=Path(__file__).resolve().parents[1]
 GRID_VERSION='s2-v1'
@@ -69,7 +69,7 @@ def grid(land,level=LEVEL,candidate_ids=None):
         polygon=cell_polygon(start)
         if not prepared.intersects(polygon):continue
         clipped=polygons_only(make_valid(polygon.intersection(land)))
-        if clipped.is_empty or clipped.area<=1e-9:continue
+        if clipped.is_empty or clipped.area<=MINIMUM_CELL_AREA:continue
         point=clipped.representative_point();lon,lat=point.x,point.y
         key=f's2:{level}:{start.to_token()}'
         name=region_name(lon,lat) if lat>=-60 else 'Antarctica'
@@ -89,12 +89,9 @@ def write_grid(features,land_hash):
     partitions=[]
     for parent,rows in sorted(groups.items()):
         display=[]
-        def rounded(value):
-            if isinstance(value,(tuple,list)):return [rounded(v) for v in value]
-            return round(value,4)
         for f in rows:
             g=mapping(shape(f['geometry']).simplify(0.01,preserve_topology=True))
-            g['coordinates']=rounded(g['coordinates'])
+            g['coordinates']=round_coords(g['coordinates'])
             g=mapping(make_valid(shape(g)))
             display.append({'type':'Feature','id':f['id'],'properties':{'id':f['id']},'geometry':g})
         raw=json.dumps({'type':'FeatureCollection','features':display},separators=(',',':')).encode()

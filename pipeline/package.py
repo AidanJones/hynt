@@ -24,7 +24,7 @@ def pack_ring(points):
         encoded = [round(v * SCALE) for v in point]
         deltas.extend([encoded[0] - previous[0], encoded[1] - previous[1]])
         previous = encoded
-        if any(v / SCALE != original for v, original in zip(encoded, point)):
+        if any(v / SCALE != original for v, original in zip(encoded, point, strict=True)):
             exact.append([index, *point])
     return {'d': deltas, 'e': exact} if exact else deltas
 

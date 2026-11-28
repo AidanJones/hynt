@@ -6,3 +6,5 @@ test-results/
 *.log
 .beads.gate.lock
 .tools/
+node_modules/
+dist/

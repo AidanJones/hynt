@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from pipeline.technologies import validate, load_curated
+from pipeline.technologies import enrich, validate, load_curated
 from pipeline.chronology import bp_to_civil
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,7 +13,7 @@ DATA = load_curated()
 
 def test_curated_data_is_valid_and_packaged_without_changes():
     assert validate(DATA)
-    assert json.loads((ROOT / 'atlas/data/technologies.json').read_text(encoding='utf-8')) == DATA
+    assert json.loads((ROOT / 'atlas/data/technologies.json').read_text(encoding='utf-8')) == enrich(validate(DATA))
 
 def test_bp_epoch_and_civil_year_boundary():
     assert bp_to_civil(0) == 1950

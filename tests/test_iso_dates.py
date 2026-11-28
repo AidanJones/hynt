@@ -60,6 +60,7 @@ def test_a_bce_event_is_accepted_and_timed():
             'title': 'T', 'author': 'A', 'locator': 'L', 'url': 'https://example.org/x'}},
     }
     events.validate(data)
+    data = events.enrich(data)
     temporal = data['events'][0]['temporal']
     assert temporal['earliest'] == day_number(-500, 3, 15)
 
@@ -82,6 +83,7 @@ def test_a_bce_campaign_waypoint_is_accepted_and_ordered():
             'title': 'T', 'author': 'A', 'locator': 'L', 'url': 'https://example.org/x'}},
     }
     events.validate(data)
+    data = events.enrich(data)
     waypoints = data['campaigns'][0]['waypoints']
     assert waypoints[0]['temporal']['earliest'] < waypoints[1]['temporal']['earliest']
 

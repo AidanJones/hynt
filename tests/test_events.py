@@ -2,13 +2,13 @@ import copy
 import json
 from pathlib import Path
 import pytest
-from pipeline.events import validate
+from pipeline.events import enrich, validate
 ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/'pipeline/curated/events.json').read_text(encoding='utf-8'))
 
 def test_events_are_valid_and_packaged():
     assert validate(DATA)
-    assert json.loads((ROOT/'atlas/data/events.json').read_text(encoding='utf-8'))==DATA
+    assert json.loads((ROOT/'atlas/data/events.json').read_text(encoding='utf-8'))==enrich(validate(DATA))
 
 @pytest.mark.parametrize('error',['source','duplicate','waypoint','coordinate'])
 def test_event_contract(error):

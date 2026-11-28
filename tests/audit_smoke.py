@@ -1,6 +1,5 @@
 """Check that date decisions and historical interpretation notes reach the viewer."""
 import re
-import sys
 
 from harness import URL, finish, launch, open_page, sync_playwright, wait_loaded, wait_ready
 

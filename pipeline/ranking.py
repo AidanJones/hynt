@@ -21,7 +21,7 @@ def derive(features,top=10):
     for f in features:
         p=f['properties'];additions[p['from']].append(p);removals[p['to']].append(p)
     years=sorted(set(additions)|set(removals));active=defaultdict(dict);areas={};history=defaultdict(list);snapshots=[]
-    for year,end in zip(years,years[1:]):
+    for year,end in zip(years,years[1:],strict=False):
         changed=set()
         for p in removals[year]:active[p['entity']].pop(p['id'],None);changed.add(p['entity'])
         for p in additions[year]:active[p['entity']][p['id']]=geometries[p['id']];changed.add(p['entity'])

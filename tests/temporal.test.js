@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {dayNumber,dateParts,parseDate,formatDate,yearBounds} from '../atlas/temporal.js';
+import {dayNumber,dateParts,parseDate,formatDate} from '../atlas/temporal.js';
 import {readState,serializeState} from '../atlas/state.js';
 import {visibleAttestations,evidenceNavigation} from '../atlas/technology.js';
 test('daily chronology crosses BCE/CE, leap centuries and deep time without Date',()=>{

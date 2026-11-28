@@ -13,7 +13,7 @@ import {BritainLayer} from './britain.js';
 import {MigrationLayer} from './migrations.js';
 import {bpToCivil} from './chronology.js';
 import {CultureLayer} from './cultures.js';
-import {dateParts,dayNumber,queryDay} from './temporal.js';
+import {dateParts,dayNumber} from './temporal.js';
 import {TradeRoutes} from './trade-routes.js';
 import {clearSelections, hasOpenDetails} from './selection.js';
 import {mapPadding, isDesktop} from './layout.js';

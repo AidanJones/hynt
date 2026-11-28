@@ -26,11 +26,17 @@ def load_curated():
 
 
 def validate(data):
-    data['schema_version']=2
+    """Check the curated evidence without changing it.
+
+    The derived temporal envelope is computed here because a transmission is
+    only sound if its endpoints line up, but it is attached to the records by
+    `enrich`, so that what was checked and what was derived stay apart.
+    """
     packages = {p['id']: p for p in data['packages']}
     require(len(packages) == len(data['packages']), 'Duplicate package IDs')
     records = {a['id']: a for a in data['attestations']}
     require(len(records) == len(data['attestations']), 'Duplicate evidence IDs')
+    temporal = {}
     for p in packages.values():
         require(p['name'] and p['components'] and p['description'], f"{p['id']}: package needs a name, components and description")
     for a in records.values():
@@ -47,7 +53,7 @@ def validate(data):
                 f"{aid}: missing a required text field")
         require(a['sources'] and all(s in data['sources'] for s in a['sources']),
                 f"{aid}: missing or unknown source citation")
-        a['temporal']=occurrence(a)
+        temporal[aid] = occurrence(a)
         if 'source_date' in a:
             date = a['source_date']
             require(date['system'] == 'cal BP', f"{aid}: source_date must use the calibrated BP system")
@@ -80,7 +86,7 @@ def validate(data):
         require(origin['package'] == target['package'] == edge['package'],
                 f"{edge['id']}: transmission endpoints must share the declared package")
         require(origin['date_to'] <= target['date_from'], 'Transmission predates its origin')
-        require(origin['temporal']['latest_exclusive']-1 <= target['temporal']['earliest'],
+        require(temporal[origin['id']]['latest_exclusive']-1 <= temporal[target['id']]['earliest'],
                 'Transmission chronology is not supported at source precision')
         require(edge['sources'] and all(s in data['sources'] for s in edge['sources']),
                 f"{edge['id']}: missing or unknown source citation")
@@ -91,8 +97,20 @@ def validate(data):
     return data
 
 
+def enrich(data):
+    """Return the evidence with the temporal envelope derived from it.
+
+    The published records carry the envelope the validator worked from, so a
+    reader can see the same chronology the checks were made against.
+    """
+    enriched = dict(data)
+    enriched['schema_version'] = 2
+    enriched['attestations'] = [dict(a, temporal=occurrence(a)) for a in data['attestations']]
+    return enriched
+
+
 def main():
-    data = validate(load_curated())
+    data = enrich(validate(load_curated()))
     (ROOT / 'atlas/data/technologies.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(f"Packaged {len(data['packages'])} technology packages, {len(data['attestations'])} attestations, {len(data['transmissions'])} evidenced links")
 

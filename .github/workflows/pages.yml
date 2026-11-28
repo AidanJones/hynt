@@ -7,6 +7,9 @@ on:
       - 'pipeline/**'
       - 'tests/**'
       - 'package.json'
+      - 'package-lock.json'
+      - 'eslint.config.js'
+      - 'ruff.toml'
       - '.github/workflows/**'
   pull_request:
   workflow_dispatch:
@@ -30,11 +33,18 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: pipeline/requirements.txt
+          cache-dependency-path: pipeline/requirements-dev.txt
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
+          cache: npm
       - run: pip install -r pipeline/requirements-dev.txt
+      - run: npm ci
+      - name: Lint
+        run: |
+          ruff check .
+          npx eslint .
+          npx prettier --check "atlas/*.css"
       - run: python -m pytest tests -q
       - run: node --test tests/*.test.js
       - run: python -m playwright install --with-deps chromium

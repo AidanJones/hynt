@@ -1,6 +1,7 @@
 """Rebuild distributed data: python -m pipeline.build (Python 3.12+)."""
 import argparse
 import hashlib
+import io
 import json
 import math
 import re
@@ -11,8 +12,9 @@ from pathlib import Path
 
 from shapely import make_valid
 from shapely.geometry import mapping, shape
-from pipeline.identity import apply_identity,entity_index
+from pipeline.geo import polygons_only, round_coords
 from pipeline.chronology import next_civil_year
+from pipeline.identity import apply_identity, entity_index
 from pipeline.validate import require
 from pipeline.figures import GENERATED_MARKER, banner as figures_banner
 
@@ -45,17 +47,13 @@ def write(path, value):
 
 
 def rounded(value):
-    if isinstance(value, (list, tuple)):
-        return [rounded(v) for v in value]
-    return round(value, 4) if isinstance(value, float) else value
+    """Round every number in a nested coordinate structure."""
+    return round_coords(value)
 
 
 def polygonal(geometry):
-    if geometry.geom_type in ('Polygon', 'MultiPolygon'):
-        return geometry
-    from shapely.ops import unary_union
-    pieces = [g for g in getattr(geometry, 'geoms', []) if g.geom_type in ('Polygon', 'MultiPolygon')]
-    return unary_union(pieces)
+    """Keep only the polygonal parts of a geometry."""
+    return polygons_only(geometry)
 
 
 class InvalidSourceDate(ValueError):
@@ -160,59 +158,58 @@ def collect_features(original, quarantine_path):
     return features, excluded, quarantined, date_decisions
 
 
-def main():
-    from pipeline.technologies import main as build_technologies
-    from pipeline.britain import main as build_britain
-    from pipeline.migrations import main as build_migrations
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--offline', action='store_true', help='Require cached input, do not fetch')
-    args = parser.parse_args()
-    build_technologies()
-    build_britain()
-    build_migrations()
+def fetch_archive(offline=False):
+    """Download the pinned archive when it is allowed to, and return its bytes."""
     archive = RAW / 'cliopatria.geojson.zip'
-    if not args.offline:
+    if not offline:
         fetch(BASE + archive.name, archive)
         fetch(BASE + 'LICENSE.md', RAW / 'LICENSE.md')
-    archive_bytes = cached_archive(archive)
-    with zipfile.ZipFile(archive) as z:
-        names = [n for n in z.namelist() if n.endswith('.geojson')]
+    return cached_archive(archive)
+
+
+def read_source(archive_bytes):
+    """Read the source records out of the pinned archive."""
+    with zipfile.ZipFile(io.BytesIO(archive_bytes)) as archive:
+        names = [name for name in archive.namelist() if name.endswith('.geojson')]
         require(len(names) == 1, 'Expected one GeoJSON archive member')
-        original = json.loads(z.read(names[0]))
-    sources = {'cliopatria': {
+        return json.loads(archive.read(names[0]))
+
+
+def source_citation(archive_bytes):
+    """The citation block for the pinned source."""
+    return {'cliopatria': {
         'title': 'Cliopatria · Seshat Global History Databank',
         'author': 'Cliopatria contributors / Seshat Global History Databank',
         'url': f'https://github.com/Seshat-Global-History-Databank/cliopatria/tree/{REVISION}',
         'licence': 'CC BY 4.0', 'licence_url': 'https://creativecommons.org/licenses/by/4.0/',
-        'revision': REVISION, 'download_url': BASE + archive.name,
+        'revision': REVISION, 'download_url': BASE + 'cliopatria.geojson.zip',
         'sha256': hashlib.sha256(archive_bytes).hexdigest(),
         'type': 'dataset', 'citation': 'Cliopatria, Seshat Global History Databank, pinned Git revision ' + REVISION,
         'changes': 'Inclusive dates converted to half-open civil-year intervals; geometries repaired, simplified at 0.035 degrees and rounded to 4 decimals. Original area retained. Confidence not supplied.'}}
+
+
+def build_features(original, sources):
+    """Normalise and validate the source records."""
     features, excluded, quarantined, date_decisions = collect_features(original, ROOT / 'pipeline' / 'quarantine.json')
     for feature in features:
         validate_feature(feature, sources)
-    entities = {}
-    for f in features:
-        p = f['properties']
-        entry = entities.setdefault(p['entity'], dict(id=p['entity'], name=p['name'], **{'from': p['from'], 'to': p['to']}))
-        entry['from'] = min(entry['from'], p['from'])
-        entry['to'] = max(entry['to'], p['to'])
+    return features, excluded, quarantined, date_decisions
+
+
+def write_era_chunks(features):
+    """Write the era files and return the chunk list the manifest describes."""
     boundaries = [-3400, -3000, -2500, -2000, -1500, -1000, -500, 1, 500, 1000, 1500, 1600, 1700, 1800, 1900, 1950, 2000, 2027]
     chunks = []
-    for start, end in zip(boundaries, boundaries[1:]):
+    for start, end in zip(boundaries, boundaries[1:], strict=False):
         selected = [f for f in features if f['properties']['from'] < end and f['properties']['to'] > start]
         relative = f'polities/era_{start}_{end}.geojson'
         write(OUT / relative, {'type': 'FeatureCollection', 'features': selected})
         chunks.append({'from': start, 'to': end, 'url': relative, 'features': len(selected), 'bytes': (OUT / relative).stat().st_size})
-    write(OUT / 'sources.json', sources)
-    write(ROOT / 'pipeline' / 'date-decisions.json', date_decisions)
-    write(OUT / 'entities.json', entity_index(features))
-    write(OUT / 'manifest.json', {'schema_version': 1, 'minimum_year': -3400, 'maximum_year': 2026,
-                                'coverage_to': max(f['properties']['source_to'] for f in features),
-                                'revision': REVISION, 'chunks': chunks})
-    from pipeline.package import main as package_data
-    package_data()
-    chunks = json.loads((OUT / 'manifest.json').read_text(encoding='utf-8'))['chunks']
+    return chunks
+
+
+def write_reports(original, features, entities, excluded, quarantined, date_decisions, chunks):
+    """Write the build report."""
     era_rows = '\n'.join(f"| {c['from']} to <{c['to']} | {c['features']} | {c['bytes'] / 1_000_000:.2f} MB |" for c in chunks)
     checks = []
     for year, fragment in [(117, 'Roman Empire'), (1280, 'Mongol'), (1920, 'British')]:
@@ -255,6 +252,10 @@ Separate curated evidence is documented in [technology-report.md](technology-rep
 - Performance budgets and expert historical acceptance are not certified by data validation. See verification.md for measured checks.
 '''
     (ROOT / 'build-report.md').write_text(report, encoding='utf-8')
+
+
+def run_steps():
+    """Build the layers that are derived from the packed polity data."""
     from pipeline.audit import main as audit_data
     audit_data()
     from pipeline.technology_regions import main as regional_technologies
@@ -269,6 +270,35 @@ Separate curated evidence is documented in [technology-report.md](technology-rep
     build_cultures()
     from pipeline.review_pack import main as review_pack
     review_pack()
+
+
+def main():
+    from pipeline.technologies import main as build_technologies
+    from pipeline.britain import main as build_britain
+    from pipeline.migrations import main as build_migrations
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--offline', action='store_true', help='Require cached input, do not fetch')
+    args = parser.parse_args()
+    build_technologies()
+    build_britain()
+    build_migrations()
+    archive_bytes = fetch_archive(args.offline)
+    original = read_source(archive_bytes)
+    sources = source_citation(archive_bytes)
+    features, excluded, quarantined, date_decisions = build_features(original, sources)
+    entities = entity_index(features)
+    chunks = write_era_chunks(features)
+    write(OUT / 'sources.json', sources)
+    write(ROOT / 'pipeline' / 'date-decisions.json', date_decisions)
+    write(OUT / 'entities.json', entities)
+    write(OUT / 'manifest.json', {'schema_version': 1, 'minimum_year': -3400, 'maximum_year': 2026,
+                                'coverage_to': max(f['properties']['source_to'] for f in features),
+                                'revision': REVISION, 'chunks': chunks})
+    from pipeline.package import main as package_data
+    package_data()
+    chunks = json.loads((OUT / 'manifest.json').read_text(encoding='utf-8'))['chunks']
+    write_reports(original, features, entities, excluded, quarantined, date_decisions, chunks)
+    run_steps()
     # The figures quote the size of the published data, and the steps above
     # have only now finished writing it, so the reports are restamped here.
     from pipeline.figures import GENERATED_REPORTS, stamp_generated
