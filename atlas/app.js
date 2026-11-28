@@ -16,7 +16,7 @@ import {CultureLayer} from './cultures.js';
 import {dateParts,dayNumber} from './temporal.js';
 import {TradeRoutes} from './trade-routes.js';
 import {clearSelections, hasOpenDetails} from './selection.js';
-import {mapPadding, isDesktop} from './layout.js';
+import {mapPadding, isDesktop, mapCaption} from './layout.js';
 
 const $ = selector => document.querySelector(selector);
 let state = readState(), map, store, sources, entities = [], currentChunk = '', collection = null, ready = false, sequence = 0;
@@ -31,6 +31,7 @@ let regionalPromise,rankingPromise;
 let britain, selectedBritish = null;
 let migrations, selectedMigration = null;
 let reviewNotes=[];
+let lastCaption='';
 let cultureLayer,culturePromise;
 let tradeLayer,tradePromise,pendingTrade;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -271,7 +272,8 @@ async function update({url='discrete'}={}) {
   syncTechnology();
   syncBritain();
   syncMigrations();
-  $('#map-caption-text').textContent=state.trade&&state.tradeMode==='history'?'All catalogue periods together; muted routes are inactive at this date. Paths are schematic. Click a line for its history and sources.':state.technology&&state.technologyCoverage==='model'?'Green: evidence. Blue: regional coverage assumptions. Other shading: reach hypotheses. Click for sources and limits. Trade lines are schematic.':state.trade?'Dashed trade lines connect selected places schematically. Catalogue gaps and broad date windows remain; click a line for its history.':'Uncoloured land = no data in this layer. Boundaries are approximate. Confidence is not assessed.';
+  const caption=mapCaption(state);
+  if(caption!==lastCaption){$('#map-caption-text').textContent=caption;lastCaption=caption;}
   $('#event-toggle').checked=state.events;$('#event-category').value=state.eventCategory;
   eventLayer?.update(state);
   $('#religion-toggle').checked=state.religion;$('#religion-kind').value=state.religionKind;$('#religion-compare').checked=state.compareReligion;

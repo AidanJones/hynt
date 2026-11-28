@@ -61,3 +61,25 @@ export function mapPadding(preset = 'standard', {width = viewportWidth(), timeli
   if (detailsOpen && chosen.openRight !== undefined) padding.right = chosen.openRight;
   return padding;
 }
+
+/**
+ * The captions that explain what the colours on the map mean.
+ *
+ * The caption was a four-branch nested ternary rebuilt on every tick, even
+ * though it only changes when the layer state does.
+ */
+export const CAPTIONS = {
+  tradeHistory: 'All catalogue periods together; muted routes are inactive at this date. Paths are schematic. Click a line for its history and sources.',
+  technologyModel: 'Green: evidence. Blue: regional coverage assumptions. Other shading: reach hypotheses. Click for sources and limits. Trade lines are schematic.',
+  trade: 'Dashed trade lines connect selected places schematically. Catalogue gaps and broad date windows remain; click a line for its history.',
+  default: 'Uncoloured land = no data in this layer. Boundaries are approximate. Confidence is not assessed.',
+};
+
+/** The caption for the current layer state. */
+export function mapCaption(state = {}) {
+  if (state.trade && state.tradeMode === 'history') return CAPTIONS.tradeHistory;
+  if (state.technology && state.technologyCoverage === 'model') return CAPTIONS.technologyModel;
+  if (state.trade) return CAPTIONS.trade;
+  return CAPTIONS.default;
+}
+

@@ -1,7 +1,7 @@
 # Regional technology coverage — 15 November 2026
 
 <!-- FIGURES: current as of data revision 5f433377139a6eeaeacbdc894b70f8805b72c8b5; regenerate with `python -m pipeline.report_figures --write` -->
-> **Figures current as of `5f43337`** — Sparse spread claims: 114 · Shared cell sets: 74 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14348465 · Technology packages: 7 · Technology attestations: 35 · Polity entities: 1444 · Polity shapes: 13412
+> **Figures current as of `5f43337`** — Sparse spread claims: 114 · Shared cell sets: 74 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14349116 · Technology packages: 7 · Technology attestations: 35 · Polity entities: 1444 · Polity shapes: 13412
 
 **Implemented migration, 22 November:** the fixed 955-cell v1 ledger described below has been replaced by 8,412 hierarchical S2 land cells, shared viewport geometry and 54 sparse source-linked claims. See [MAP_CELLS_AND_TIME.md](MAP_CELLS_AND_TIME.md) for the current schema, day navigation, size measurements and limitations. All v1 counts and proposed-work language below are historical.
 

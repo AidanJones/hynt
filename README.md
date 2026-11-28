@@ -1,7 +1,7 @@
 # Hynt — Human History Atlas
 
 <!-- FIGURES: current as of data revision 5f433377139a6eeaeacbdc894b70f8805b72c8b5; regenerate with `python -m pipeline.report_figures --write` -->
-> **Figures current as of `5f43337`** — Sparse spread claims: 114 · Shared cell sets: 74 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14348465 · Technology packages: 7 · Technology attestations: 35 · Polity entities: 1444 · Polity shapes: 13412
+> **Figures current as of `5f43337`** — Sparse spread claims: 114 · Shared cell sets: 74 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14349116 · Technology packages: 7 · Technology attestations: 35 · Polity entities: 1444 · Polity shapes: 13412
 
 Updated 23 November 2026: the atlas now uses hierarchical S2 map cells, sparse dated technology claims and global day navigation, with trade-route history and regional maths coverage before 1771. See [the implementation guide](MAP_CELLS_AND_TIME.md). Publishing runs through the GitHub Pages verification workflow; dated reports describe the local validation performed before release.
 

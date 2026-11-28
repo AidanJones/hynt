@@ -1,6 +1,6 @@
-import test from 'node:test';
+﻿import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DESKTOP_BREAKPOINT, isDesktop, mapPadding} from '../atlas/layout.js';
+import {DESKTOP_BREAKPOINT, isDesktop, mapCaption, mapPadding} from '../atlas/layout.js';
 
 test('the breakpoint is the one the stylesheet switches at', () => {
   // style.css uses @media(max-width:650px), so 650 is the last phone width.
@@ -72,4 +72,29 @@ test('the viewport width comes from the window when it is not given', () => {
     if (previous === undefined) delete globalThis.innerWidth;
     else globalThis.innerWidth = previous;
   }
+});
+
+test('the caption explains the trade catalogue when its whole history is shown', () => {
+  const caption = mapCaption({trade: true, tradeMode: 'history'});
+  assert.match(caption, /All catalogue periods together/);
+});
+
+test('the caption explains the model coverage when the technology model is shown', () => {
+  const caption = mapCaption({technology: true, technologyCoverage: 'model'});
+  assert.match(caption, /Green: evidence/);
+});
+
+test('the caption explains the trade routes on their own', () => {
+  const caption = mapCaption({trade: true, tradeMode: 'active'});
+  assert.match(caption, /Dashed trade lines/);
+});
+
+test('the caption falls back to the default when nothing is layered on', () => {
+  const caption = mapCaption({});
+  assert.match(caption, /Uncoloured land = no data/);
+});
+
+test('the trade history caption wins over the technology model', () => {
+  const caption = mapCaption({trade: true, tradeMode: 'history', technology: true, technologyCoverage: 'model'});
+  assert.match(caption, /All catalogue periods together/);
 });
