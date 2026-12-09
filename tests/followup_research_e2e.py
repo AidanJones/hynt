@@ -1,0 +1,73 @@
+"""Regional curriculum, Welsh river context and fine-process/date distinctions."""
+from harness import URL,expect,finish,launch,open_context_page,shot,sync_playwright,wait_ready
+
+with sync_playwright() as p:
+    browser=launch(p)
+    for name,size in [('desktop',{'width':1440,'height':1000}),('mobile',{'width':390,'height':844})]:
+        context,page=open_context_page(browser,size,reduced_motion='reduce')
+        try:
+            page.goto(URL+'/#y=-599&t=iron&cap=iron-objects&l=technology&tc=model&c=-3.6,51.58,7',wait_until='networkidle')
+            wait_ready(page)
+            expect(page.locator('#technology-components')).to_have_text('Iron-object use')
+            page.wait_for_function('Array.from(document.querySelectorAll("[data-reach]")).some(e=>e.dataset.reach==="basin:iron-llyn-fawr")')
+            reach=page.locator('#technology-regional-controls>details').filter(has=page.locator('#technology-reach-list'))
+            if reach.get_attribute('open') is None:reach.locator('summary').click()
+            page.locator('[data-reach="basin:iron-llyn-fawr"]').click()
+            expect(page.locator('#details')).to_contain_text('Iron-object circulation')
+            expect(page.locator('#details')).to_contain_text('not an Iron Age reconstruction')
+            expect(page.locator('#details')).to_contain_text('Ordnance Survey')
+            assert page.locator('#details a[href*="datamap.gov.wales"]').count()>=2
+            assert page.evaluate('window.atlas.map.querySourceFeatures("technology-reach").some(f=>f.geometry.type.includes("LineString"))')
+            shot(page,f'welsh-catchment-{name}.png')
+            page.get_by_role('button',name='Close spread hypothesis').click()
+            page.goto(URL+'/#date=1912-02-15%20CE&t=iron&cap=iron-steelmaking&l=technology&tc=model&c=86,22,4',wait_until='networkidle')
+            wait_ready(page)
+            expect(page.locator('[data-attestation="iron-jamshedpur-steel"]')).to_have_count(0)
+            page.get_by_role('button',name='Next day',exact=True).click()
+            expect(page.locator('[data-attestation="iron-jamshedpur-steel"]')).to_have_count(1)
+            expect(page.locator('[data-attestation="iron-jamshedpur-furnace"]')).to_have_count(0)
+            expect(page.locator('#technology-components')).to_have_text('Steel production')
+            page.reload(wait_until='networkidle')
+            expect(page.locator('#technology-capability')).to_have_value('iron-steelmaking')
+            page.goto(URL+'/#y=868&t=printing&cap=printing-woodblock&l=technology&tc=evidence',wait_until='networkidle')
+            wait_ready(page)
+            expect(page.locator('[data-attestation="printing-diamond-sutra"]')).to_have_count(1)
+            expect(page.locator('[data-attestation="printing-cheongju"]')).to_have_count(0)
+            page.goto(URL+'/#y=2010&t=mathematics&l=technology&tc=evidence&c=79,23,3',wait_until='networkidle')
+            wait_ready(page)
+            page.wait_for_function('window.atlas.map.getSource("technology-regions")&&window.atlas.map.querySourceFeatures("technology-regions").some(f=>f.properties.status==="regional")')
+            assert page.evaluate('window.atlas.map.querySourceFeatures("technology-regions").some(f=>f.properties.status==="unknown")')
+            page.goto(URL+'/#y=-4000&t=farming&l=technology&tc=model',wait_until='networkidle')
+            wait_ready(page)
+            page.locator('#technology-mechanism-research>summary').click()
+            expect(page.locator('#technology-mechanism-cases')).to_contain_text('not calibrated local contact distance')
+            expect(page.locator('#technology-mechanism-cases')).to_contain_text('No rate is applied to iron')
+            # Statutory provision begins at commencement, not passage, and
+            # arithmetic provision never grants geometry to a region.
+            page.goto(URL+'/#date=1877-12-31%20CE&t=mathematics&cap=mathematics-calculation&l=technology&tc=evidence&c=174,-44,5',wait_until='networkidle')
+            wait_ready(page)
+            if not page.locator('#map-controls').is_hidden() and name=='mobile':
+                page.get_by_role('button',name='Hide controls',exact=True).click()
+            page.get_by_role('button',name='Next day',exact=True).click()
+            page.wait_for_function('''()=>{const m=window.atlas.map;return m.queryRenderedFeatures(m.project([174.77,-41.29]),{layers:['technology-region-fill']}).some(f=>f.properties.status==='regional');}''')
+            point=page.evaluate('''()=>{const p=window.atlas.map.project([174.77,-41.29]);return{x:p.x,y:p.y};}''')
+            page.mouse.click(**point)
+            expect(page.locator('#details')).to_contain_text('New Zealand principal islands')
+            expect(page.locator('#details')).to_contain_text('Maori attendance')
+            expect(page.locator('#details a[href*="legislation.govt.nz"]')).to_have_count(1)
+            page.get_by_role('button',name='Close regional technology details').click()
+            for package,year,ident in [('printing',1539,'printing-mexico-pablos'),('paper',1580,'paper-culhuacan')]:
+                page.goto(URL+f'/#y={year}&t={package}&l=technology&tc=evidence&c=-99,16,5',wait_until='networkidle')
+                wait_ready(page)
+                if name=='mobile' and not page.locator('#map-controls').is_hidden():
+                    page.get_by_role('button',name='Hide controls',exact=True).click()
+                page.locator(f'[data-attestation="{ident}"]').click()
+                expect(page.locator('#details')).to_contain_text('Sources & evidence')
+                if package=='paper':
+                    expect(page.locator('#details')).to_contain_text('exact installation date is unknown')
+                page.get_by_role('button',name='Close technology details').click()
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            finish(page)
+        finally:context.close()
+    browser.close()
+print('Welsh sources/river context, exact steel date, woodblock distinction and scoped institutional coverage passed on desktop/mobile.')

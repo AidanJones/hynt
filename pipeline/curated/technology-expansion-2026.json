@@ -1,0 +1,212 @@
+{
+  "packages": [],
+  "transmissions": [],
+  "sources": {
+    "gatech-paper-spread": {
+      "title": "Early Papermaking",
+      "author": "Robert C. Williams Museum of Papermaking, Georgia Tech",
+      "url": "https://paper.gatech.edu/early-papermaking",
+      "locator": "Regional production chronology: Korea, traditional Japan account, Baghdad, Morocco and southern Europe. Century envelopes are retained; no precise arrival dates are inferred."
+    },
+    "philadelphia-paper": {
+      "title": "Philly250: Rittenhouse Town (1707)",
+      "author": "Philadelphia Historical Commission, 2026",
+      "url": "https://www.phila.gov/2026-05-27-philly250-rittenhouse-town-1707/",
+      "locator": "1690 mill foundation and supply to Germantown/Philadelphia print shops; the house date is not the mill date."
+    },
+    "harvard-shen-kuo": {
+      "title": "Shen Gua’s Writings in Translation, appendix 3",
+      "author": "Harvard University Asia Center",
+      "url": "https://asiacenter.harvard.edu/sites/default/files/2023-06/shengua_app3.pdf",
+      "locator": "Translation of the account of Bi Sheng during the Qingli reign, 1041–1048. Retrospective textual evidence, not surviving type or a located workshop."
+    }
+  },
+  "attestations": [
+    {
+      "id": "paper-korea",
+      "package": "paper",
+      "name": "Papermaking in Korea",
+      "place": "Korea (regional anchor)",
+      "coordinates": [
+        127,
+        36
+      ],
+      "date_from": 500,
+      "date_to": 599,
+      "approximate": true,
+      "date_label": "500–599 CE · selected account",
+      "evidence": "institutional historical synthesis",
+      "components": [
+        "paper production"
+      ],
+      "summary": "Sixth-century paper production is described. This is a selected source milestone, not a universally earliest date.",
+      "location_note": "Illustrative regional/city anchor, not an excavated workshop or first-adoption coordinate. Source chronology and attribution limits apply.",
+      "sources": [
+        "gatech-paper-spread"
+      ]
+    },
+    {
+      "id": "paper-japan",
+      "package": "paper",
+      "name": "Traditional papermaking transmission to Japan",
+      "place": "Japan (Kinai regional anchor)",
+      "coordinates": [
+        135.8,
+        34.5
+      ],
+      "date_from": 610,
+      "date_to": 610,
+      "approximate": true,
+      "date_label": "610 CE · selected account",
+      "evidence": "institutional historical synthesis",
+      "components": [
+        "paper production",
+        "teaching a craft"
+      ],
+      "summary": "A traditional account places craft transmission around 610. This is a selected source milestone, not a universally earliest date.",
+      "location_note": "Illustrative regional/city anchor, not an excavated workshop or first-adoption coordinate. Source chronology and attribution limits apply.",
+      "sources": [
+        "gatech-paper-spread"
+      ]
+    },
+    {
+      "id": "paper-baghdad",
+      "package": "paper",
+      "name": "Papermaking in Baghdad",
+      "place": "Baghdad",
+      "coordinates": [
+        44.36,
+        33.31
+      ],
+      "date_from": 700,
+      "date_to": 799,
+      "approximate": true,
+      "date_label": "700–799 CE · selected account",
+      "evidence": "institutional historical synthesis",
+      "components": [
+        "paper production"
+      ],
+      "summary": "Production is placed in the eighth century. This is a selected source milestone, not a universally earliest date.",
+      "location_note": "Illustrative regional/city anchor, not an excavated workshop or first-adoption coordinate. Source chronology and attribution limits apply.",
+      "sources": [
+        "gatech-paper-spread"
+      ]
+    },
+    {
+      "id": "paper-morocco",
+      "package": "paper",
+      "name": "Papermaking in Morocco",
+      "place": "Morocco (regional anchor)",
+      "coordinates": [
+        -5,
+        34
+      ],
+      "date_from": 900,
+      "date_to": 999,
+      "approximate": true,
+      "date_label": "900–999 CE · selected account",
+      "evidence": "institutional historical synthesis",
+      "components": [
+        "paper production"
+      ],
+      "summary": "Production in Morocco is placed by the tenth century. This is a selected source milestone, not a universally earliest date.",
+      "location_note": "Illustrative regional/city anchor, not an excavated workshop or first-adoption coordinate. Source chronology and attribution limits apply.",
+      "sources": [
+        "gatech-paper-spread"
+      ]
+    },
+    {
+      "id": "paper-iberia",
+      "package": "paper",
+      "name": "Papermaking in Spain",
+      "place": "Eastern Iberia (regional anchor)",
+      "coordinates": [
+        -0.5,
+        39.2
+      ],
+      "date_from": 1100,
+      "date_to": 1199,
+      "approximate": true,
+      "date_label": "1100–1199 CE · selected account",
+      "evidence": "institutional historical synthesis",
+      "components": [
+        "paper production"
+      ],
+      "summary": "The museum places Spanish production in the twelfth century. This is a selected source milestone, not a universally earliest date.",
+      "location_note": "Illustrative regional/city anchor, not an excavated workshop or first-adoption coordinate. Source chronology and attribution limits apply.",
+      "sources": [
+        "gatech-paper-spread"
+      ]
+    },
+    {
+      "id": "paper-italy",
+      "package": "paper",
+      "name": "Papermaking in Italy",
+      "place": "Central Italy (regional anchor)",
+      "coordinates": [
+        12.6,
+        43
+      ],
+      "date_from": 1100,
+      "date_to": 1199,
+      "approximate": true,
+      "date_label": "1100–1199 CE · selected account",
+      "evidence": "institutional historical synthesis",
+      "components": [
+        "paper production"
+      ],
+      "summary": "Italian production is placed in the twelfth century. This is a selected source milestone, not a universally earliest date.",
+      "location_note": "Illustrative regional/city anchor, not an excavated workshop or first-adoption coordinate. Source chronology and attribution limits apply.",
+      "sources": [
+        "gatech-paper-spread"
+      ]
+    },
+    {
+      "id": "paper-rittenhouse",
+      "package": "paper",
+      "name": "Rittenhouse paper mill",
+      "place": "Germantown / Philadelphia",
+      "coordinates": [
+        -75.18,
+        40.03
+      ],
+      "date_from": 1690,
+      "date_to": 1690,
+      "approximate": true,
+      "date_label": "1690 CE · selected account",
+      "evidence": "institutional historical synthesis",
+      "components": [
+        "paper production",
+        "paper supply"
+      ],
+      "summary": "The mill supplied local printing from 1690. This is a selected source milestone, not a universally earliest date.",
+      "location_note": "Illustrative regional/city anchor, not an excavated workshop or first-adoption coordinate. Source chronology and attribution limits apply.",
+      "sources": [
+        "philadelphia-paper"
+      ]
+    },
+    {
+      "id": "printing-bisheng",
+      "package": "printing",
+      "name": "Bi Sheng’s ceramic movable type",
+      "place": "Song China (regional anchor)",
+      "coordinates": [
+        114.5,
+        32
+      ],
+      "date_from": 1041,
+      "date_to": 1048,
+      "approximate": true,
+      "date_label": "1041–1048 CE · selected account",
+      "evidence": "retrospective technical account",
+      "components": [
+        "ceramic movable type"
+      ],
+      "summary": "Shen Kuo’s later account describes ceramic type in 1041–1048. This is a selected source milestone, not a universally earliest date.",
+      "location_note": "Illustrative regional/city anchor, not an excavated workshop or first-adoption coordinate. Source chronology and attribution limits apply.",
+      "sources": [
+        "harvard-shen-kuo"
+      ]
+    }
+  ]
+}

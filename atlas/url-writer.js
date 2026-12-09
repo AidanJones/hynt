@@ -26,6 +26,11 @@ export function createUrlWriter(commit, {interval = 1000, setTimer = setTimeout,
   }
 
   return {
+    /** Discard a queued write when another navigation takes ownership. */
+    cancel() {
+      if (handle !== null) { clearTimer(handle); handle = null; }
+      pending = null;
+    },
     /** Write now, dropping anything that was waiting. */
     write(value) {
       if (handle !== null) { clearTimer(handle); handle = null; }

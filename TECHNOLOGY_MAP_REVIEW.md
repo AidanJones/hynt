@@ -1,7 +1,7 @@
 # Technology maps: evidence, diffusion and modern coverage
 
 <!-- FIGURES: current as of data revision 5f433377139a6eeaeacbdc894b70f8805b72c8b5; regenerate with `python -m pipeline.report_figures --write` -->
-> **Figures current as of `5f43337`** — Sparse spread claims: 114 · Shared cell sets: 74 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14349116 · Technology packages: 7 · Technology attestations: 35 · Polity entities: 1444 · Polity shapes: 13412
+> **Figures current as of `5f43337`** — Sparse spread claims: 184 · Shared cell sets: 139 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14697189 · Technology packages: 7 · Technology attestations: 62 · Polity entities: 1444 · Polity shapes: 13412
 
 Reviewed 23 November 2026. This is a review and implementation backlog, not a new adoption dataset. Reviewed the curated records, sparse claim builders, viewer/navigation code and the saved browser startup screenshot. The comparison with *Guns, Germs, and Steel* uses Diamond's own published explanation and the sources below; it is not a page-by-page review of the book or a reproduction of its maps.
 
@@ -47,7 +47,7 @@ Keep S2 as the storage/query index. Add source-defined regional geometries and m
 
 The default view should combine sourced area coverage with labelled inferences, as requested. A click must explain the source and the inference. Unknown areas remain research gaps. A modern broad-coverage claim can coexist with ancient evidence and later regional milestones without implying that all regions adopted together. [UNESCO's mathematics framework](https://www.uis.unesco.org/en/publication/global-proficiency-framework-gpf-mathematics) helps distinguish curricular knowledge from measured proficiency; additional geographically scoped evidence is needed for mapped coverage.
 
-## Ordered Beads follow-ups
+## Original ordered Beads follow-ups (now implemented within bounded scope)
 
 1. `hynt-yyx` — dated regional and modern coverage, mathematics and writing first (P1).
 2. `hynt-oey` — technology-specific mechanisms and dated connections (P2).
@@ -55,3 +55,7 @@ The default view should combine sourced area coverage with labelled inferences, 
 4. `hynt-dnb` — component controls, regional journey milestones and clearer overview (P2).
 
 Acceptance should include an ancient, transitional and modern mathematics view; modern coverage must not backfill earlier dates. An imported iron object must not establish local smelting. A route must not establish adoption at every stop. Evidence-only mode must remain available. This review changes documentation and the backlog only; no new historical coverage has been asserted in the viewer.
+
+## Implementation update — 8 December 2026
+
+The review above describes the earlier baseline. The four requested increments now add a regional audit/source expansion, component filtering and combined milestone journey, explicit mechanism rules, and a real USGS WBD catchment pilot while keeping S2. [Implementation details, evidence limits and new Beads follow-ups](TECHNOLOGY_ROADMAP_IMPLEMENTATION.md). The broad research questions remain open; the pilot does not establish worldwide terrain-aware adoption.

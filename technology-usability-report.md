@@ -1,5 +1,7 @@
 # Technology exploration QA — 19 November 2026
 
+**8 December 2026 update:** the default journey now includes regional milestones, with an explicit **Evidence dates only** option. **Show a component** filters points, regions, polity hypotheses and reach together, survives share/reload, and resets on package changes. The catchment pilot exposes original references and modelling limits through the same details panel. Desktop/mobile interaction checks and visual inspection passed; [current scope](TECHNOLOGY_ROADMAP_IMPLEMENTATION.md) and [verification](verification.md) supersede the dated counts below.
+
 **22 November integration:** [MAP_CELLS_AND_TIME.md](MAP_CELLS_AND_TIME.md) documents the implemented S2/day migration. The source journeys below remain in CI alongside the new daily calendar/cell tests. [verification.md](verification.md) records the latest results.
 
 The technology view now has a prominent **Explore technology spread** entry point. It starts writing at its earliest selected evidence date, opens a worldwide view of the researched places and hides unrelated overlays. Select another package and choose **Start at first selected evidence** to follow its own chronology. Previous/next evidence-date buttons remain above the timeline, including when mobile controls are hidden. They stop at the available evidence and support keyboard activation.

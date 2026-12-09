@@ -51,6 +51,7 @@ test('nothing is open when no layer and no record is selected', () => {
 test('a selected record counts as an open detail', () => {
   assert.equal(hasOpenDetails({selectedID: 'rome-1'}), true);
   assert.equal(hasOpenDetails({selectedTechnology: {id: 'a'}}), true);
+  assert.equal(hasOpenDetails({selectedTechnologyReview: {id: 'research'}}), true);
   assert.equal(hasOpenDetails({selectedBritish: {id: 'b'}}), true);
   assert.equal(hasOpenDetails({selectedMigration: {id: 'c'}}), true);
 });

@@ -1,4 +1,5 @@
 import {element, link, openPanel} from './panel.js';
+import {matchesCapability} from './technology.js';
 import {formatYear} from './timeline.js';
 import {SpreadStore} from './spread-store.js';
 import {queryDay,possible,uncertain,temporal} from './temporal.js';
@@ -94,13 +95,13 @@ export function rowsEqual(a, b) {
 }
 
 // Chunk membership is an index of evidence/model provenance, never a literacy rate.
-export function coverageRows(data, technologies, year, packageID, mode='evidence',day=null) {
+export function coverageRows(data, technologies, year, packageID, mode='evidence',day=null,capability='all') {
   const tick=queryDay({year,day});
-  const records=new Map(technologies.attestations.filter(a=>a.package===packageID).map(a=>[a.id,a]));
+  const records=new Map(technologies.attestations.filter(a=>a.package===packageID&&matchesCapability(a,capability)).map(a=>[a.id,a]));
   const direct=new Map(), inferred=new Map(), regional=new Map();
   for(const claim of data.regional||[]) {
     if(mode==='off')continue;
-    if(claim.technology!==packageID||tick<claim.effective_from||tick>=claim.valid_to)continue;
+    if(claim.technology!==packageID||!matchesCapability(claim,capability)||tick<claim.effective_from||tick>=claim.valid_to)continue;
     if(claim.basis==='regional assumption'&&mode!=='model')continue;
     const record=technologies.coverage?.find(c=>c.id===claim.coverage_id);if(!record)continue;
     for(const id of claim.cells){if(!regional.has(id))regional.set(id,[]);regional.get(id).push({...claim,record});}
@@ -125,23 +126,24 @@ export function coverageRows(data, technologies, year, packageID, mode='evidence
     const evidence=(direct.get(cell.id)||[]).sort((a,b)=>temporal(a).earliest-temporal(b).earliest||temporal(a).latest_exclusive-temporal(b).latest_exclusive||a.id.localeCompare(b.id));
     const assumptions=(inferred.get(cell.id)||[]).sort((a,b)=>(a.effective_from??queryDay({year:a.year}))-(b.effective_from??queryDay({year:b.year}))||a.attestation.localeCompare(b.attestation)||a.polity.id.localeCompare(b.polity.id));
     const first=evidence[0], model=assumptions[0];
-    const regions=regional.get(cell.id)||[];
+    const regions=(regional.get(cell.id)||[]).sort((a,b)=>(b.record.priority||0)-(a.record.priority||0));
     return {cell,evidence,assumptions,first,model,regions,
       status:first?(uncertain(first,tick)?'window':'direct'):regions.length?'regional':model?'inferred':'unknown'};
   });
 }
 
 export class TechnologyRegions {
-  constructor(map,data,technologies,onEvidence,onSelect,onRoute=()=>{},status=null) {
+  constructor(map,data,technologies,onEvidence,onSelect,onRoute=()=>{},status=null,onInspect=()=>{}) {
     this.map=map;this.data=data;this.technologies=technologies;this.onEvidence=onEvidence;this.onSelect=onSelect;
     this.onRoute=onRoute;
+    this.onInspect=onInspect;
     this.status=status??new RegionalStatus();
     this.limit=24;this.selected=null;
     this.selectedReach=null;
     this.pushedRows=null;this.pushedReach=null;this.revision=1;
     if(data.schema_version===2){this.store=new SpreadStore(data);map.on('moveend',()=>{if(this.state)this.update(this.state);});}
     map.addSource('technology-regions',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
-    map.addSource('technology-reach',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+    map.addSource('technology-reach',{type:'geojson',data:{type:'FeatureCollection',features:[]},attribution:'<a href="https://datamap.gov.wales/layers/geonode:nrw_wfd_river_waterbody_catchments_c2/metadata_detail">© NRW / Crown / OS · OGL</a>'});
     map.addLayer({id:'technology-reach-fill',type:'fill',source:'technology-reach',paint:{'fill-color':['match',['get','basis'],'transmission corridor scenario','#8367a0','trade-network scenario','#6a77aa','#52949a'],'fill-opacity':0.3,'fill-antialias':false}},'polity-line');
     map.addLayer({id:'technology-reach-line',type:'line',source:'technology-reach',paint:{'line-color':['match',['get','basis'],'transmission corridor scenario','#664d84','trade-network scenario','#485786','#37777e'],'line-width':1.5,'line-dasharray':[3,2]}},'polity-line');
     const hatch=new Uint8Array(8*8*4);
@@ -181,7 +183,8 @@ export class TechnologyRegions {
       if(this.selected||this.selectedReach)document.querySelector('#details').hidden=true;
       this.selected=null;this.rowsData=null;return;
     }
-    const scope=JSON.stringify([state.technologyPackage,state.technologyCoverage]);
+    const scope=JSON.stringify([state.technologyPackage,state.technologyCoverage,state.technologyCapability,state.technologyInspection]);
+    for(const id of ['technology-region-fill','technology-region-line','technology-region-inference'])if(this.map.getLayer?.(id))this.map.setLayoutProperty(id,'visibility',state.technologyInspection?'none':'visible');
     if(this.scope!==scope){
       this.scope=scope;this.pushedRows=null;this.rowsData=null;
       this.map.getSource('technology-regions').setData({type:'FeatureCollection',features:[]});
@@ -208,21 +211,28 @@ export class TechnologyRegions {
     }
     // Most day ticks do not cross an evidence boundary. Reuse the 8k-cell result.
     const tick=queryDay(state);
-    this.activeReach=state.technologyCoverage==='model'?(this.data.reach||[]).filter(c=>c.effective_from<=tick&&(c.valid_to===null||tick<c.valid_to)):[];
-    if(!sameCellIds(this.pushedReach,this.activeReach)){
+    this.activeReach=state.technologyCoverage==='model'?(this.data.reach||[]).filter(c=>matchesCapability(c,state.technologyCapability)&&c.effective_from<=tick&&(c.valid_to===null||tick<c.valid_to)):[];
+    if(state.technologyInspection){
+      const selected=this.activeReach.find(c=>c.id===state.technologyInspection&&c.basis==='catchment contact scenario');
+      if(!selected){this.onInspect(null);return;}
+      this.activeReach=[selected];
+    }
+    const reachChanged=!sameCellIds(this.pushedReach,this.activeReach);
+    if(reachChanged){
       this.pushedReach=this.activeReach;
-      this.map.getSource('technology-reach').setData({type:'FeatureCollection',features:this.activeReach.map(c=>({type:'Feature',id:c.id,properties:{id:c.id,basis:c.basis},geometry:c.display_geometry}))});
+      this.map.getSource('technology-reach').setData({type:'FeatureCollection',features:this.activeReach.flatMap(c=>[{type:'Feature',id:c.id,properties:{id:c.id,basis:c.basis},geometry:c.display_geometry},...(c.network_geometry?[{type:'Feature',id:c.id+':river',properties:{id:c.id,basis:c.basis,context:'Present-day rivers; not a historical itinerary'},geometry:c.network_geometry}]:[])])});
     }
     if(this.selectedReach&&!this.activeReach.some(c=>c.id===this.selectedReach)){this.selectedReach=null;document.querySelector('#details').hidden=true;}
-    const band=bandSignature({package:state.technologyPackage,coverage:state.technologyCoverage,tick,revision:this.revision||0});
+    const band=bandSignature({package:state.technologyPackage,coverage:state.technologyCoverage+':'+(state.technologyCapability||'all')+':'+(state.technologyInspection||''),tick,revision:this.revision||0});
     if(this.rowsData===this.data&&this.band===band){if(this.selectedReach)this.showReachDetails(this.selectedReach);else if(this.selected)this.showDetails(this.selected);return;}
     this.rowsData=this.data;this.band=band;
-    this.rows=coverageRows(this.data,this.technologies,state.year,state.technologyPackage,state.technologyCoverage,state.day);
-    if(!rowsEqual(this.pushedRows,this.rows)) {
+    this.rows=coverageRows(this.data,this.technologies,state.year,state.technologyPackage,state.technologyCoverage,state.day,state.technologyCapability);
+    const rowsChanged=!rowsEqual(this.pushedRows,this.rows);
+    if(rowsChanged) {
       this.pushedRows=this.rows;
       this.map.getSource('technology-regions').setData({type:'FeatureCollection',features:this.rows.filter(r=>r.cell.geometry).map(r=>({...r.cell,properties:{...r.cell.properties,status:r.status}}))});
-      this.renderList();
     }
+    if(rowsChanged||reachChanged)this.renderList();
     if(this.selectedReach)this.showReachDetails(this.selectedReach);else if(this.selected)this.showDetails(this.selected);
   }
   renderList() {
@@ -235,10 +245,12 @@ export class TechnologyRegions {
         ||(a.first?.date_from??a.model?.year??Infinity)-(b.first?.date_from??b.model?.year??Infinity)
         ||a.cell.properties.name.localeCompare(b.cell.properties.name));
     const list=document.querySelector('#technology-region-list');list.replaceChildren();
+    document.querySelector('#technology-cell-research').hidden=!!this.state.technologyInspection;
     const counts={direct:0,window:0,regional:0,inferred:0,unknown:0};this.rows.forEach(r=>counts[r.status]++);
-    this.status.setCount(`${counts.direct+counts.window} evidence map cells · ${counts.regional} regional coverage · ${counts.inferred} inferred only · ${counts.unknown} without coverage in this selection${this.activeReach?.length?` · ${this.activeReach.length} possible-reach footprints`:''}`);
+    this.status.setCount(`${counts.direct+counts.window} evidence map cells · ${counts.regional} regional coverage · ${counts.inferred} inferred only · ${counts.unknown} without coverage in this selection · ${this.activeReach?.length||0} possible-reach footprints`);
+    if(this.state.technologyInspection)this.status.setCount('Local contact view · overview chunks hidden. The selected footprint is a hypothesis; click for its evidence and limits.');
     const reaches=document.querySelector('#technology-reach-list');reaches.replaceChildren();
-    for(const c of this.activeReach||[]){const a=this.technologies.attestations.find(a=>a.id===c.evidence),button=element('button',`${c.trade_route?'Trade network':c.basis==='local reach scenario'?'Nearby reach':'Possible corridor'} · ${a.name}`,'technology-region-stop');button.dataset.reach=c.id;button.onclick=()=>{this.onSelect();this.showReachDetails(c.id);};reaches.append(button);}
+    for(const c of this.activeReach||[]){const a=this.technologies.attestations.find(a=>a.id===c.evidence),button=element('button',`${c.trade_route?'Trade network':c.basis==='catchment contact scenario'?'Catchment contact':c.basis==='local reach scenario'?'Nearby reach':'Possible corridor'} · ${a.name}`,'technology-region-stop');button.dataset.reach=c.id;button.onclick=()=>{this.onSelect();this.showReachDetails(c.id);};reaches.append(button);}
     for(const row of rows.slice(0,this.limit)) {
       const button=element('button',undefined,'technology-region-stop');button.dataset.cell=row.cell.id;
       const label=row.first?`Earliest selected evidence: ${row.first.date_label}`:row.regions.length?row.regions[0].record.date_label:row.model?`Modelled from ${formatYear(this.technologies.attestations.find(a=>a.id===row.model.attestation).date_to)}`:'No evidence entered by this date';
@@ -294,8 +306,12 @@ export class TechnologyRegions {
   showReachDetails(id) {
     const claim=this.activeReach?.find(c=>c.id===id);if(!claim)return;
     this.selectedReach=id;this.selected=null;
-    const panel=openPanel({eyebrow:'MODELLED TECHNOLOGY REACH',title:claim.trade_route?'Possible reach through a trade network':claim.basis==='local reach scenario'?'Possible nearby reach':'Possible transmission corridor',onClose:()=>this.clear(),closeLabel:'Close spread hypothesis'});
-    panel.append(element('span','Exploratory hypothesis · not a new find','badge'),element('p',claim.trade_route?'A cited trade network provides a possible channel. Intermediate technology presence and arrival dates remain hypotheses.':claim.basis==='local reach scenario'?'Illustrative 100 km reach around a source. This is not a terrain-aware boundary.':'A hypothetical corridor between relocation endpoints. Possible exposure does not establish local adoption.'));
+    const panel=openPanel({eyebrow:'MODELLED TECHNOLOGY REACH',title:claim.trade_route?'Possible reach through a trade network':claim.basis==='catchment contact scenario'?'Catchment contact · terrain pilot':claim.basis==='local reach scenario'?'Possible nearby reach':'Possible transmission corridor',onClose:()=>this.clear(),closeLabel:'Close spread hypothesis'});
+    panel.append(element('span','Exploratory hypothesis · not a new find','badge'),element('p',claim.mechanism||claim.basis));
+    if(claim.basis==='catchment contact scenario'){
+      const inspect=element('button',this.state.technologyInspection?'Fit this contact area ↗':'Inspect this contact area ↗');
+      inspect.onclick=()=>this.onInspect(claim);panel.append(inspect);
+    }
     panel.append(element('h3','Evidence behind this area'));
     for(const evidenceID of [claim.origin_evidence,claim.evidence].filter(Boolean)) {
       const record=this.technologies.attestations.find(r=>r.id===evidenceID);
@@ -305,7 +321,11 @@ export class TechnologyRegions {
     if(claim.transmission){const edge=this.technologies.transmissions.find(t=>t.id===claim.transmission);panel.append(element('p',edge.summary));}
     if(claim.trade_route){const button=element('button','Explore this trade route’s history ↗');button.onclick=()=>this.onRoute(claim.trade_route);panel.append(button);}
     panel.append(element('h3','How this area was modelled'),element('p',claim.assumption));
-    panel.append(element('p',`Model: ${claim.method}; distance parameter: ${claim.radius_km} km. Shown only after the seed’s latest date (or the destination’s latest date for a corridor). No inferred area seeds further spread. These models are not calibrated probabilities and do not account for valley connectivity.`));
+    if(claim.network_geometry)panel.append(element('p','Dashed river linework is present-day geographic context, not a historical itinerary or proof of navigability.'));
+    if(claim.attribution)panel.append(element('p',claim.attribution));
+    panel.append(element('p',`Model: ${claim.method}${claim.radius_km?`; distance parameter: ${claim.radius_km} km`:''}. Shown only after the seed’s latest date (or the destination’s latest date for a corridor). No inferred area seeds further spread. These models are not calibrated probabilities. An open end date retains the historical hypothesis; it does not prove continuous adoption.`));
+    const definitions=this.technologies.capability_definitions?.[claim.technology]||[];
+    panel.append(element('p',`Components: ${(claim.capabilities||[]).map(id=>definitions.find(d=>d.id===id)?.name||id).join(', ')}.`));
     panel.append(element('h3','Original references'));
     for(const sid of claim.sources){const source=this.technologies.sources[sid];panel.append(link(source.title,source.url),element('p',source.author),element('p',source.locator));}
     for(const source of claim.source_refs||[])panel.append(link(source.title,source.url),element('p',source.author),element('p',source.locator));

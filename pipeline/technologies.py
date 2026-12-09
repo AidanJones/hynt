@@ -3,25 +3,37 @@ import json
 import math
 from pathlib import Path
 from pipeline.chronology import bp_to_civil
-from pipeline.temporal import occurrence
+from pipeline.temporal import occurrence,year_bounds
 from pipeline.validate import require
 
 ROOT = Path(__file__).resolve().parents[1]
 
 def load_curated():
     data = json.loads((ROOT / 'pipeline/curated/technologies.json').read_text(encoding='utf-8'))
-    for filename in ['technology-expansion.json', 'technology-regional.json', 'technology-americas.json']:
+    for filename in ['technology-expansion.json', 'technology-regional.json', 'technology-americas.json', 'technology-expansion-2026.json', 'technology-research-2026.json']:
         extension = json.loads((ROOT / 'pipeline/curated' / filename).read_text(encoding='utf-8'))
         for key in ['packages','attestations','transmissions']:
             data[key].extend(extension[key])
         require(not data['sources'].keys() & extension['sources'].keys(),
                 f'Duplicate source IDs between technologies.json and {filename}')
         data['sources'].update(extension['sources'])
+    context = json.loads((ROOT / 'pipeline/curated/technology-context.json').read_text(encoding='utf-8'))
+    require(not data['sources'].keys() & context['sources'].keys(), 'Duplicate technology context source IDs')
+    data['sources'].update(context['sources'])
+    data['objects'] = context['objects']
+    data['evidence_reviews'] = context['evidence_reviews']
     extension = json.loads((ROOT / 'pipeline/curated/technology-coverage.json').read_text(encoding='utf-8'))
     require(not data['sources'].keys() & extension['sources'].keys(),
             'Duplicate source IDs between technologies.json and technology-coverage.json')
     data['sources'].update(extension['sources'])
     data['coverage'] = extension['coverage']
+    capability = json.loads((ROOT / 'pipeline/curated/technology-capabilities.json').read_text(encoding='utf-8'))
+    data['capability_definitions'] = capability['definitions']
+    for key in ('attestations', 'coverage'):
+        for record in data[key]:
+            require(record['id'] in capability[key], f"Missing explicit capabilities for {record['id']}")
+            record['capabilities'] = capability[key][record['id']]
+    data['spread_reference_cases']=json.loads((ROOT/'pipeline/curated/spread-reference-cases.json').read_text(encoding='utf-8'))['cases']
     return data
 
 
@@ -33,9 +45,50 @@ def validate(data):
     `enrich`, so that what was checked and what was derived stay apart.
     """
     packages = {p['id']: p for p in data['packages']}
+    for case in data.get('spread_reference_cases',[]):
+        require(case['technology'] in packages and case['use']=='comparison-only','Research speed cases must not become universal runtime rules')
+        for comparison in case['comparisons']:
+            require(0<comparison['min_km_per_year']<=comparison['max_km_per_year'],'Invalid research comparison range')
     require(len(packages) == len(data['packages']), 'Duplicate package IDs')
     records = {a['id']: a for a in data['attestations']}
+    for key in ('attestations', 'coverage'):
+        for record in data.get(key, []):
+            declared = {c['id'] for c in data.get('capability_definitions', {}).get(record['package'], [])}
+            if declared:
+                require(record.get('capabilities') and set(record['capabilities']) <= declared, f"Invalid capabilities for {record['id']}")
+                for definition in data['capability_definitions'][record['package']]:
+                    if definition['id'] in record['capabilities'] and definition.get('parent'):
+                        require(definition['parent'] in record['capabilities'],f"Missing parent capability for {record['id']}")
     require(len(records) == len(data['attestations']), 'Duplicate evidence IDs')
+    objects = {o['id']:o for o in data.get('objects', [])}
+    require(len(objects) == len(data.get('objects', [])), 'Duplicate shared object IDs')
+    for record in records.values():
+        if record.get('object_id'):
+            require(record['object_id'] in objects, f"{record['id']}: unknown shared object")
+    for oid, obj in objects.items():
+        members = [r for r in records.values() if r.get('object_id') == oid]
+        require(len(members) >= 2 and len({r['package'] for r in members}) == len(members),
+                f'{oid}: shared object needs distinct package observations')
+        require(len({(occurrence(r)['earliest'],occurrence(r)['latest_exclusive']) for r in members}) == 1,
+                f'{oid}: shared object observations disagree about the object date')
+        require(obj['name'] and obj['summary'] and obj['sources'] and all(s in data['sources'] for s in obj['sources']),
+                f'{oid}: invalid object source or description')
+        require(all(set(r['sources']) & set(obj['sources']) for r in members), f'{oid}: members lack a shared source')
+    review_ids = set()
+    for review in data.get('evidence_reviews', []):
+        rid = review['id']
+        require(rid not in review_ids and rid not in records, f'{rid}: duplicate review ID')
+        review_ids.add(rid)
+        require(review['package'] in packages and review['status'] == 'research-only', f'{rid}: invalid research scope')
+        require(not {'coordinates','capabilities','date_from','date_to'} & review.keys(), f'{rid}: research-only context cannot be mapped evidence')
+        require(review['title'] and review['context'] and review['conclusion'] and review['findings'] and review['sources']
+                and all(s in data['sources'] for s in review['sources']), f'{rid}: missing review source or text')
+        for finding in review['findings']:
+            require(finding['role'] in ('material','superseded-material','modelled-material-phase','textual-assessment'),
+                    f'{rid}: unsupported date role')
+            require(all(type(finding[k]) is int and finding[k] != 0 for k in ('from_year','to_year'))
+                    and -10000 <= finding['from_year'] <= finding['to_year'] <= 2026, f'{rid}: invalid review date range')
+            require(finding['label'] and finding['source'] in review['sources'], f'{rid}: invalid finding source')
     temporal = {}
     for p in packages.values():
         require(p['name'] and p['components'] and p['description'], f"{p['id']}: package needs a name, components and description")
@@ -61,6 +114,11 @@ def validate(data):
             require(a['date_to'] == bp_to_civil(date['youngest']), f"{aid}: date_to does not match the cited BP age")
     coverage_ids = set()
     for c in data.get('coverage', []):
+        if c.get('seed'):
+            seed = records.get(c['seed'])
+            require(seed is not None and seed['package'] == c['package'], f"{c['id']}: invalid seed")
+            require(c['from_year'] >= seed['date_to'], f"{c['id']}: coverage predates seed")
+            require(set(c.get('capabilities', [])) <= set(seed.get('capabilities', [])), f"{c['id']}: coverage broadens seed capabilities")
         require(c['id'] not in coverage_ids, f"Duplicate coverage ID {c['id']}")
         coverage_ids.add(c['id'])
         require(c['package'] in packages and c['basis'] in ('regional assumption', 'regional evidence'),
@@ -78,6 +136,8 @@ def validate(data):
                 f"{c['id']}: missing a required text field")
         require(c['sources'] and all(s in data['sources'] for s in c['sources']),
                 f"{c['id']}: missing or unknown source citation")
+        if c.get('start_parts'):
+            occurrence({'date_from':c['from_year'],'date_to':c['from_year'],'date_parts':c['start_parts']})
     seen = set()
     for edge in data['transmissions']:
         require(edge['id'] not in seen, f"Duplicate transmission ID {edge['id']}")
@@ -106,7 +166,18 @@ def enrich(data):
     enriched = dict(data)
     enriched['schema_version'] = 2
     enriched['attestations'] = [dict(a, temporal=occurrence(a)) for a in data['attestations']]
+    records={a['id']:a for a in data['attestations']}
+    enriched['coverage'] = [dict(c,effective_from=coverage_start(c,records)) for c in data.get('coverage',[])]
     return enriched
+
+
+def coverage_start(record,attestations):
+    start=year_bounds(record['from_year'])[0]
+    if record.get('start_parts'):
+        start=occurrence({'date_from':record['from_year'],'date_to':record['from_year'],'date_parts':record['start_parts']})['latest_exclusive']-1
+    if record.get('seed'):
+        start=max(start,occurrence(attestations[record['seed']])['latest_exclusive']-1)
+    return start
 
 
 def main():

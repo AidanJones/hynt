@@ -40,6 +40,18 @@ test('a scheduled URL write does not land immediately', () => {
   assert.deepEqual(written, ['a']);
 });
 
+test('external navigation discards an old pending write even if playback then stops',()=>{
+  const {clock,written,writer}=setup();
+  writer.schedule('old playback view');
+  writer.cancel();
+  assert.equal(writer.flush(),false);
+  clock.advance(2000);
+  assert.deepEqual(written,[]);
+  writer.write('incoming view');
+  assert.deepEqual(written,['incoming view']);
+  assert.equal(clock.count,0);
+});
+
 test('continuous playback writes about once per second, not once per tick', () => {
   const {clock, written, writer} = setup();
   // Ten years a second for four seconds: forty updates.

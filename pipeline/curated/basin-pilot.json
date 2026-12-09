@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-08",
+  "service": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_Watersheds_01/MapServer/5",
+  "query_url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_Watersheds_01/MapServer/5/query?where=huc12+LIKE+%2702040203%25%27&outFields=huc12%2Cname%2Ctohuc%2Chutype%2Chumod%2Careasqkm%2Cloaddate%2Ctnmid%2Csourceoriginator&outSR=4326&f=geojson&returnGeometry=true",
+  "upstream_response_sha256": "8ae7f067a0ef877ab7cd880946776ef5543dde74645031b10d41c435fefcaba9",
+  "upstream_features": 61,
+  "geometry_file": "basin-pilot.geojson",
+  "geometry_sha256": "e933b79837f1ab98738a396b262a6aeaf3ecb6d93786d970b2a515a2897d3761",
+  "selected_huc12": [
+    "020402030901",
+    "020402030902",
+    "020402031003",
+    "020402031004",
+    "020402031005",
+    "020402031006",
+    "020402031007",
+    "020402031008",
+    "020402030809"
+  ],
+  "seed": "paper-rittenhouse",
+  "s2_level": 12,
+  "cost_budget_km": 15,
+  "licence": "U.S. public domain government data; source attribution retained. Original atlas code/annotations retain repository terms.",
+  "licence_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "sources": [
+    {
+      "title": "USGS Watershed Boundary Dataset · HUC12 data dictionary",
+      "author": "USGS / USDA-NRCS / EPA and partner agencies",
+      "url": "https://www.usgs.gov/ngp-standards-and-specifications/watershed-boundary-dataset-wbd-data-dictionary",
+      "locator": "HUC12 subwatersheds and ToHUC majority natural downstream receiver; present-day hydrology, not past human travel."
+    },
+    {
+      "title": "USDA mirror of USGS Watershed Boundary Dataset",
+      "author": "USDA Forest Service Enterprise Data Warehouse",
+      "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_Watersheds_01/MapServer/5",
+      "locator": "Nine selected standard HUC12 polygons in the Lower Schuylkill/Wissahickon area, retrieved 8 December 2026."
+    }
+  ],
+  "review": "Verified unique standard HUC12s, valid polygons, actual seed containment in Lower Wissahickon, no clipping of upstream source geometries, original ToHUC/name/load dates retained. External downstream targets terminate the graph. Present-day modified catchments are not a reconstruction of 1690; no claim that each ToHUC was navigable. HydroBASINS evaluated but not redistributed because its stand-alone redistribution restrictions conflict with a simple open geodata subset."
+}

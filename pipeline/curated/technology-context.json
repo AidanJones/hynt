@@ -1,0 +1,184 @@
+{
+  "sources": {
+    "oxford-bakhshali-2024": {
+      "title": "Radiocarbon dating of the Bakhshali manuscript",
+      "author": "David Chivall, Virginia Llado-Buisan, David Howell and Gillian Evison, University of Oxford (2024)",
+      "url": "https://ora.ox.ac.uk/objects/uuid%3A5a6d1dd7-f20c-4209-adb6-33849f5b08f4/files/snp193c210",
+      "locator": "Table 1 and Discussion: bark determinations and separate phase boundaries; no ink sampled. Folio 16 is 901-1032 cal CE in this report."
+    },
+    "plofker-bakhshali-2017": {
+      "title": "The Bakhshali Manuscript: A Response to the Bodleian Library’s Radiocarbon Dating",
+      "author": "Kim Plofker, Agathe Keller, Takao Hayashi, Clemency Montelle and Dominik Wujastyk, History of Science in South Asia 5.1 (2017), 134-150",
+      "url": "https://pdfs.semanticscholar.org/9941/d738cf37f0f8637f4cae2a77194e38d36ff6.pdf",
+      "locator": "Pages 135-136: distinguish bark, copied manuscript and composition; reports Hayashi’s tentative palaeographic proposal, not a measured writing date."
+    },
+    "idp-diamond-object": {
+      "title": "Printed copy of the Diamond Sutra, Or.8210/P.2",
+      "author": "International Dunhuang Programme, British Library",
+      "url": "https://idp.bl.uk/collection/51FDAEAFB4A24E2E9981692A98130BC8/",
+      "locator": "Catalogue medium: woodblock print, ink on paper, dated 868. Dunhuang is provenance; a findspot does not identify manufacture."
+    },
+    "feuerbach-merv-steel": {
+      "title": "Production of Crucible Steel by Co-Fusion",
+      "author": "Ann Feuerbach, John F. Merkel and Dafydd R. Griffiths, MRS Proceedings 462 (1996/1997), 105",
+      "url": "https://doi.org/10.1557/PROC-462-105",
+      "locator": "Abstract: metallurgical workshop at Merv, ninth-early tenth centuries; crucibles and slag support co-fusion steel production. 800-949 CE is an atlas century envelope, not an exact site date."
+    },
+    "han-chen-cast-iron": {
+      "title": "Casting iron in ancient China",
+      "author": "Han Rubin and Chen Jianli (2013)",
+      "url": "https://archaeology.pku.edu.cn/2013Casting-iron-in-ancient-China.pdf",
+      "locator": "Pages 169-170, Table 1: Xinzheng thin plate and white-iron microstructure, around fifth century BCE. Material identification does not locate a furnace. Earlier fragments have intentionality caveats."
+    },
+    "craddock-east-africa": {
+      "title": "Early Iron Age iron-smelting debris from Rwanda and Burundi, East Africa",
+      "author": "Paul Craddock, Ian Freestone, Andrew Middleton and Marie-Claude Van Grunderbeek, Historical Metallurgy 41(1) (2007), 1-14",
+      "url": "https://hmsjournal.org/index.php/home/article/download/218/212",
+      "locator": "Page 2: Kabuye II and Mutwarubona II smelting contexts around the sixth century CE. Regional chronology is much broader; these are not first African iron dates."
+    },
+    "kay-fuller-west-africa": {
+      "title": "Diversification, Intensification and Specialization: Changing Land Use in Western Africa from 1800 BC to AD 1500",
+      "author": "Andrea U. Kay et al., Journal of World Prehistory 32 (2019), 179-228",
+      "url": "https://doi.org/10.1007/s10963-019-09131-2",
+      "locator": "Pages 198-199: Kintampo c. 2100-1400 BCE; charred pearl millet at Birimi. Atlas uses the broad cultural-context envelope, not an individual grain radiocarbon date."
+    },
+    "dandrea-birimi": {
+      "title": "Pearl Millet and Kintampo Subsistence",
+      "author": "A. C. D’Andrea and J. Casey, African Archaeological Review 19 (2002), 147-173",
+      "url": "https://doi.org/10.1023/A:1016518919072",
+      "locator": "Birimi charred plant remains support pearl-millet cultivation; no barley, wheat, maize or first-domestication claim follows."
+    },
+    "stuart-san-bartolo-calendar": {
+      "title": "An early Maya calendar record from San Bartolo, Guatemala",
+      "author": "David Stuart, Heather Hurst, Boris Beltran and William A. Saturno, Science Advances 8 (2022), eabl9290",
+      "url": "https://doi.org/10.1126/sciadv.abl9290",
+      "locator": "Sealed Sub-V context dates the 7 Deer mural fragment to 300-200 BCE. This is a calendar day sign, not a Long Count base date or evidence of all mathematical practices."
+    },
+    "blakelock-bloomery": {
+      "title": "Slag inclusions in iron objects and the quest for provenance: an experiment and a case study",
+      "author": "Eleanor Blakelock, Marcos Martinon-Torres, Harald A. Veldhuijzen and Tim Young, Journal of Archaeological Science 36 (2009), 1745-1757",
+      "url": "https://doi.org/10.1016/j.jas.2009.03.032",
+      "locator": "Bloomery process and the c. 930 cal BCE Tell Hammeh / c. 900 cal BCE Beth-Shemesh case study. Specimen provenance does not establish a transmission link."
+    },
+    "teara-early-maori-education": {
+      "title": "Maori education: Missionaries and the early colonial period",
+      "author": "Ross Calman, Te Ara Encyclopedia of New Zealand",
+      "url": "https://teara.govt.nz/en/maori-education-matauranga/page-2",
+      "locator": "Rangihoua school opened in 1816 with reading/writing instruction. Later Maori-run schools and visitor reports show agency and uneven access; early estimates are not representative proficiency measurements."
+    },
+    "teara-rangitawhiro-copybook": {
+      "title": "Rangitawhiro’s copy book",
+      "author": "Ross Calman, Te Ara; Auckland Libraries, Sir George Grey Special Collections, GNZMS 19",
+      "url": "https://teara.govt.nz/en/document/34871/rangitawhiros-copy-book",
+      "locator": "Caption identifies Rangitawhiro as a Rangihoua pupil in the 1820s. This dates a selected learner’s writing context, not universal literacy. No image is reproduced."
+    },
+    "teara-native-schools": {
+      "title": "The native schools system, 1867 to 1969",
+      "author": "Ross Calman, Te Ara Encyclopedia of New Zealand",
+      "url": "https://teara.govt.nz/en/maori-education-matauranga/page-3",
+      "locator": "Separate school system from 1867, initial land/cost requirements, 1880 code and compulsory schooling for Maori from 1894. These institutional dates are not first learning or literacy dates."
+    },
+    "rangihoua-place-context": {
+      "title": "Rangihoua Heritage Park",
+      "author": "New Zealand Department of Conservation",
+      "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/kerikeri-area/rangihoua-heritage-park/",
+      "locator": "Identifies the coastal mission and school-house context. Atlas coordinates are a rounded place anchor, not a surveyed school building or learner residence."
+    }
+  },
+  "objects": [
+    {
+      "id": "diamond-sutra-868",
+      "name": "Diamond Sutra scroll, Or.8210/P.2",
+      "summary": "One physical scroll supports distinct observations of woodblock printing, paper use and written recording. These links create no transmission route and confer no additional manufacturing capabilities.",
+      "sources": [
+        "idp-diamond-object"
+      ]
+    }
+  ],
+  "evidence_reviews": [
+    {
+      "id": "bakhshali-dating",
+      "package": "mathematics",
+      "title": "Bakhshali: bark dates and writing dates",
+      "status": "research-only",
+      "context": "Bark, manuscript copying and mathematical composition are different events. The 2024 report sampled uninked bark. This review is available at every map date and creates no technology marker or spread claim.",
+      "conclusion": "The earlier Folio 16 result was inaccurate. The five-folio combined age fails the reported consistency test. Phase boundaries concern bark formation; they do not measure copying or the invention of zero. The tentative textual assessment is separate and does not turn these material ages into a writing interval.",
+      "sources": [
+        "oxford-bakhshali-2024",
+        "plofker-bakhshali-2017"
+      ],
+      "findings": [
+        {
+          "label": "Folio 16, 2024 report; 95.4%",
+          "from_year": 901,
+          "to_year": 1032,
+          "role": "material",
+          "source": "oxford-bakhshali-2024"
+        },
+        {
+          "label": "Folio 16, 2017 result (superseded)",
+          "from_year": 224,
+          "to_year": 383,
+          "role": "superseded-material",
+          "source": "plofker-bakhshali-2017"
+        },
+        {
+          "label": "Folio 15, 2024 report; 95.4%",
+          "from_year": 773,
+          "to_year": 986,
+          "role": "material",
+          "source": "oxford-bakhshali-2024"
+        },
+        {
+          "label": "Folio 23, 2024 report; 95.4%",
+          "from_year": 890,
+          "to_year": 1014,
+          "role": "material",
+          "source": "oxford-bakhshali-2024"
+        },
+        {
+          "label": "Folio 33, 2024 report; 95.4%",
+          "from_year": 885,
+          "to_year": 995,
+          "role": "material",
+          "source": "oxford-bakhshali-2024"
+        },
+        {
+          "label": "Folio 55, 2024 report; 95.4%",
+          "from_year": 774,
+          "to_year": 991,
+          "role": "material",
+          "source": "oxford-bakhshali-2024"
+        },
+        {
+          "label": "Phase start, 95.4%",
+          "from_year": 799,
+          "to_year": 892,
+          "role": "modelled-material-phase",
+          "source": "oxford-bakhshali-2024"
+        },
+        {
+          "label": "Phase end, 95.4%",
+          "from_year": 900,
+          "to_year": 1102,
+          "role": "modelled-material-phase",
+          "source": "oxford-bakhshali-2024"
+        },
+        {
+          "label": "Tentative manuscript-copy assessment reported in 2017",
+          "from_year": 700,
+          "to_year": 1199,
+          "role": "textual-assessment",
+          "source": "plofker-bakhshali-2017"
+        },
+        {
+          "label": "Tentative commentary composition reported in 2017",
+          "from_year": 600,
+          "to_year": 699,
+          "role": "textual-assessment",
+          "source": "plofker-bakhshali-2017"
+        }
+      ]
+    }
+  ]
+}

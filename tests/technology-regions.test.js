@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {coverageRows,bandSignature,rowsEqual,sameCellIds} from '../atlas/technology-regions.js';
+import {coverageRows,bandSignature,rowsEqual,sameCellIds,TechnologyRegions} from '../atlas/technology-regions.js';
 import {readState,serializeState} from '../atlas/state.js';
 import {spreadFixture} from './spread-fixture.js';
 import {dayNumber} from '../atlas/temporal.js';
@@ -16,10 +16,10 @@ test('modern coverage is a finite assumption, never backdated or presented as di
     assert.ok(rows(2021,'model',dayNumber(2021)).every(r=>modern(r).length===1));
     assert.ok(rows(2026).every(r=>modern(r).length===1&&r.status!=='unknown'));
     assert.ok(rows(2027).every(r=>!r.regions.length));
-    for(const mode of ['evidence','polity'])assert.ok(rows(2026,mode).every(r=>!r.regions.length));
-    assert.ok(rows(2026).filter(r=>r.status==='regional').every(r=>!r.first&&r.regions[0].basis==='regional assumption'));
+    for(const mode of ['evidence','polity'])assert.ok(rows(2026,mode).every(r=>r.regions.every(c=>c.basis==='regional evidence')));
+    assert.ok(rows(2026).filter(r=>r.status==='regional').every(r=>!r.first));
   }
-  assert.ok(coverageRows(data,tech,2026,'iron','model').every(r=>!r.regions.length));
+  assert.ok(coverageRows(data,tech,2026,'iron','model').every(r=>r.regions.every(c=>c.record.scope.kind!=='world-land')));
 });
 
 test('historical mathematics grows through dated regional milestones before the modern benchmark',()=>{
@@ -122,4 +122,23 @@ test('cell lists are compared by identity, not by being rebuilt',()=>{
   assert.equal(sameCellIds(null,a),false);
   assert.equal(sameCellIds(a,null),false);
   assert.equal(sameCellIds([],[]),true);
+});
+
+test('reach expiry refreshes the list even when every coverage row is unchanged',async()=>{
+  const layer=Object.create(TechnologyRegions.prototype),lists=[],sources=new Map();
+  layer.map={getSource:id=>({setData:value=>sources.set(id,value)})};
+  layer.data={direct:[],inferred:[],regional:[],cells:{features:[]},reach:[{
+    id:'trade:paper',effective_from:0,valid_to:dayNumber(1601),basis:'trade-network scenario',
+    display_geometry:{type:'Polygon',coordinates:[[[0,0],[1,0],[1,1],[0,0]]]},
+  }]};
+  layer.technologies={attestations:[]};
+  layer.status={sync(){},loading(){}};
+  layer.renderList=()=>lists.push(layer.activeReach.map(c=>c.id));
+  const state={technology:true,technologyPackage:'paper',technologyCoverage:'model',year:1600};
+  await layer.update(state);
+  await layer.update({...state,year:1601});
+  assert.deepEqual(lists,[['trade:paper'],[]]);
+  assert.deepEqual(sources.get('technology-reach').features,[]);
+  await layer.update(state);
+  assert.deepEqual(lists.at(-1),['trade:paper']);
 });

@@ -1,0 +1,560 @@
+{
+  "packages": [],
+  "transmissions": [
+    {
+      "id": "paper-korea-japan",
+      "package": "paper",
+      "origin": "paper-korea",
+      "destination": "paper-japan",
+      "kind": "reported craft transmission",
+      "mechanism": "reported movement of craft teaching",
+      "summary": "The museum history reports transmission to Japan by a Korean monk around 610. This links regional source anchors in a traditional account; no sea itinerary, intermediate workshop, or independent invention claim follows.",
+      "sources": [
+        "gatech-paper-spread"
+      ]
+    }
+  ],
+  "sources": {
+    "loc-timbuktu-arithmetic": {
+      "title": "Arithmetic Primer · Ancient Manuscripts from Timbuktu",
+      "author": "Library of Congress",
+      "url": "https://www.loc.gov/exhibits/mali/mali-exhibit.html#obj11",
+      "locator": "Eighteenth-century al-Rasmuki commentary and arithmetic teaching in Timbuktu/North Africa; not a dated first arrival."
+    },
+    "mactutor-sulba": {
+      "title": "The Indian Sulbasutras",
+      "author": "J. J. O’Connor and E. F. Robertson, University of St Andrews MacTutor",
+      "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Indian_sulbasutras/",
+      "locator": "Baudhayana c. 800 BCE and Apastamba c. 600 BCE; altar constructions and geometry. Author locations and exact composition dates are unknown."
+    },
+    "unesco-lumbini-writing": {
+      "title": "Lumbini, the Birthplace of the Lord Buddha",
+      "author": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/666/",
+      "locator": "Ashoka pillar inscription in Brahmi at Lumbini, 249 BCE; this record concerns writing, not the separate birth-date tradition."
+    },
+    "slub-maya-codex": {
+      "title": "The Maya Codex in the SLUB Dresden",
+      "author": "Sächsische Landesbibliothek – Staats- und Universitätsbibliothek Dresden",
+      "url": "https://www.slub-dresden.de/en/explore/manuscripts/the-dresden-maya-codex",
+      "locator": "Later post-classical c. 1300–1521, Yucatan origin; calendar and astronomical tables. Present collection location is not historical provenance."
+    },
+    "lang-stump-engaruka": {
+      "title": "Geoarchaeological evidence for the construction, irrigation, cultivation, and resilience of 15th–18th century AD terraced landscape at Engaruka",
+      "author": "Carol Lang and Daryl Stump, Quaternary Research (2017)",
+      "url": "https://doi.org/10.1017/qua.2017.54",
+      "locator": "Excavated irrigation and sediment-retaining agriculture; broad 15th–18th-century occupation and eighteenth-century abandonment. No specific crop or diffusion rate inferred."
+    },
+    "tata-first-metals": {
+      "title": "Tata Steel completes 100 years of Blast Furnace operations",
+      "author": "Tata Steel (2011), company historical account",
+      "url": "https://www.tatasteel.com/media/newsroom/press-releases/india/2011/tata-steel-completes-100-years-of-blast-furnace-operations/",
+      "locator": "Jamshedpur blast furnace began in 1911; steel production 16 February 1912. Another company release differs on the December furnace day, so the furnace record retains year precision. These are plant milestones, not first Indian or world metalworking."
+    },
+    "idp-diamond-sutra": {
+      "title": "Buddhist texts: The Diamond Sutra",
+      "author": "International Dunhuang Programme, British Library",
+      "url": "https://idp.bl.uk/discover/learning/buddhism-on-the-silk-roads/articles/buddhism-on-the-ground/buddhist-texts-the-diamond-sutra/",
+      "locator": "Woodblock-printed paper scroll dated 868 CE. Dunhuang is the find/provenance context, not an established printing workshop. This object does not demonstrate movable type or a European printing press."
+    },
+    "sic-mexico-printing": {
+      "title": "Casa de la Primera Imprenta de America",
+      "author": "Sistema de Informacion Cultural, Secretaria de Cultura, Mexico",
+      "url": "https://sic.cultura.gob.mx/ficha.php?table=centro_cultural&table_id=1679",
+      "locator": "Juan Pablos established the workshop at Primo Verdad/Moneda in 1539; approximate anchor, year precision. No claim about all print technologies or Indigenous manuscripts."
+    },
+    "inah-culhuacan-paper": {
+      "title": "El primer molino de papel de America",
+      "author": "Instituto Nacional de Antropologia e Historia",
+      "url": "https://www.inah.gob.mx/index.php/foto-del-dia/el-primer-molino-de-papel-de-america",
+      "locator": "Mill recorded in the 1580 Relacion geografica; installation date unknown. The year is a documentary benchmark, not a founding date."
+    },
+    "inah-culhuacan-museum": {
+      "title": "Museo de Sitio, Sala IV",
+      "author": "INAH, Ex Convento de Culhuacan",
+      "url": "https://www.exconventodeculhuacan.inah.gob.mx/consulta/sala4.php?id_contenido=MTU%3D",
+      "locator": "1580 paper mill and seminary demand; no production quantity or surveyed supply area."
+    },
+    "unam-pablos-contract": {
+      "title": "Contrato celebrado entre Juan Pablos y Juan Cromberger para establecer la imprenta, 1539",
+      "author": "UNAM, Instituto de Investigaciones Historicas, Historia documental de Mexico, vol. I",
+      "url": "https://historicas.unam.mx/publicaciones/publicadigital/libros/historia_documental/v01/593t1c_04_12_epocacolonial.pdf",
+      "locator": "Page 601: typographical workshop contract of 12 June 1539, identifying Pablos as a compositor of cast letters. Contract date is not treated as actual workshop opening or arrival day."
+    }
+  },
+  "attestations": [
+    {
+      "id": "math-timbuktu-primer",
+      "package": "mathematics",
+      "name": "Arithmetic teaching represented by the Timbuktu primer",
+      "place": "Timbuktu, Mali",
+      "coordinates": [
+        -3.0,
+        16.77
+      ],
+      "date_from": 1700,
+      "date_to": 1799,
+      "approximate": true,
+      "date_label": "1700 CE–1799 CE · selected source envelope",
+      "evidence": "cited textual or archaeological synthesis",
+      "components": [
+        "arithmetic teaching"
+      ],
+      "sources": [
+        "loc-timbuktu-arithmetic"
+      ],
+      "summary": "An eighteenth-century commentary explains elementary arithmetic and is reported in use by students in Timbuktu and North Africa. This does not date the beginning of regional mathematics.",
+      "polity_eligible": false,
+      "location_note": "Approximate source-region anchor; not a precise findspot or a centre from which diffusion is established."
+    },
+    {
+      "id": "math-sulbasutras",
+      "package": "mathematics",
+      "name": "Geometry in the Sulbasutras",
+      "place": "Northern South Asia · regional context",
+      "coordinates": [
+        79,
+        27
+      ],
+      "date_from": -800,
+      "date_to": -600,
+      "approximate": true,
+      "date_label": "800 BCE–600 BCE · selected source envelope",
+      "evidence": "cited textual or archaeological synthesis",
+      "components": [
+        "altar geometry",
+        "measurement"
+      ],
+      "sources": [
+        "mactutor-sulba"
+      ],
+      "summary": "Selected approximate composition dates span the Baudhayana and Apastamba traditions. This is textual knowledge with uncertain location, not an excavated school or proof of a single invention.",
+      "polity_eligible": false,
+      "location_note": "Approximate source-region anchor; not a precise findspot or a centre from which diffusion is established."
+    },
+    {
+      "id": "writing-lumbini",
+      "package": "writing",
+      "name": "Ashoka pillar inscription at Lumbini",
+      "place": "Lumbini, Nepal",
+      "coordinates": [
+        83.276,
+        27.469
+      ],
+      "date_from": -249,
+      "date_to": -249,
+      "approximate": true,
+      "date_label": "249 BCE–249 BCE · selected source envelope",
+      "evidence": "cited textual or archaeological synthesis",
+      "components": [
+        "Brahmi inscription"
+      ],
+      "sources": [
+        "unesco-lumbini-writing"
+      ],
+      "summary": "A royal inscription documents written recording at Lumbini. It does not establish universal literacy or first writing in South Asia.",
+      "polity_eligible": true,
+      "location_note": "Approximate monument/site vicinity, not a surveyed activity boundary."
+    },
+    {
+      "id": "math-maya-codex",
+      "package": "mathematics",
+      "name": "Maya time calculation in the Dresden Codex",
+      "place": "Yucatan · regional provenance",
+      "coordinates": [
+        -89,
+        20.5
+      ],
+      "date_from": 1300,
+      "date_to": 1521,
+      "approximate": true,
+      "date_label": "1300 CE–1521 CE · selected source envelope",
+      "evidence": "cited textual or archaeological synthesis",
+      "components": [
+        "calendar calculation",
+        "astronomical tables"
+      ],
+      "sources": [
+        "slub-maya-codex"
+      ],
+      "summary": "The codex contains numerical calendar and astronomical tables. The library dates the surviving object broadly; older base dates in its tables are not its manufacture date. No transfer from Eurasia is inferred.",
+      "polity_eligible": false,
+      "location_note": "Approximate source-region anchor; not a precise findspot or a centre from which diffusion is established."
+    },
+    {
+      "id": "farming-engaruka",
+      "package": "farming",
+      "name": "Irrigated cultivation at Engaruka",
+      "place": "Engaruka, Tanzania",
+      "coordinates": [
+        35.96,
+        -2.99
+      ],
+      "date_from": 1400,
+      "date_to": 1799,
+      "approximate": true,
+      "date_label": "1400 CE–1799 CE · selected source envelope",
+      "evidence": "cited textual or archaeological synthesis",
+      "components": [
+        "irrigation",
+        "terraced cultivation"
+      ],
+      "sources": [
+        "lang-stump-engaruka"
+      ],
+      "summary": "Excavations document irrigation and cultivated terraces over a broad occupation interval. The range dates a landscape, not one arrival event; occupation ended in the eighteenth century.",
+      "polity_eligible": true,
+      "location_note": "Approximate monument/site vicinity, not a surveyed activity boundary."
+    },
+    {
+      "id": "iron-jamshedpur-furnace",
+      "package": "iron",
+      "name": "Blast-furnace iron production at Jamshedpur",
+      "place": "Jamshedpur, India",
+      "coordinates": [
+        86.18,
+        22.8
+      ],
+      "date_from": 1911,
+      "date_to": 1911,
+      "date_label": "1911 CE · source-year precision",
+      "approximate": false,
+      "components": [
+        "blast-furnace ironmaking"
+      ],
+      "sources": [
+        "tata-first-metals"
+      ],
+      "summary": "The company dates the start of furnace operation to 1911. Conflicting December days are not resolved by guessing.",
+      "evidence": "company production history",
+      "location_note": "Approximate facility/provenance anchor, not a surveyed production footprint.",
+      "polity_eligible": false
+    },
+    {
+      "id": "iron-jamshedpur-steel",
+      "package": "iron",
+      "name": "Steel production at Jamshedpur",
+      "place": "Jamshedpur, India",
+      "coordinates": [
+        86.18,
+        22.8
+      ],
+      "date_from": 1912,
+      "date_to": 1912,
+      "date_label": "1912-02-16",
+      "approximate": false,
+      "components": [
+        "steel production"
+      ],
+      "sources": [
+        "tata-first-metals"
+      ],
+      "summary": "A documented plant steel-production milestone is distinguished from the earlier iron furnace. This does not date the invention of steel.",
+      "evidence": "company production history",
+      "location_note": "Approximate facility/provenance anchor, not a surveyed production footprint.",
+      "polity_eligible": false,
+      "date": "1912-02-16"
+    },
+    {
+      "id": "printing-diamond-sutra",
+      "package": "printing",
+      "name": "Woodblock-printed Diamond Sutra",
+      "place": "Dunhuang provenance, China",
+      "coordinates": [
+        94.81,
+        40.04
+      ],
+      "date_from": 868,
+      "date_to": 868,
+      "date_label": "868 CE · source-year precision",
+      "approximate": false,
+      "components": [
+        "woodblock-printed text"
+      ],
+      "sources": [
+        "idp-diamond-sutra",
+        "idp-diamond-object"
+      ],
+      "summary": "This dated printed object attests woodblock technique. Its presence at Dunhuang does not locate the printing workshop; no movable type or press operation is inferred.",
+      "evidence": "dated printed object",
+      "location_note": "Approximate facility/provenance anchor, not a surveyed production footprint.",
+      "polity_eligible": false,
+      "object_id": "diamond-sutra-868"
+    },
+    {
+      "id": "printing-mexico-pablos",
+      "package": "printing",
+      "name": "Juan Pablos printing workshop",
+      "place": "Historic centre, Mexico City",
+      "coordinates": [
+        -99.131,
+        19.434
+      ],
+      "date_from": 1539,
+      "date_to": 1539,
+      "date_label": "1539 CE · documentary benchmark, year precision",
+      "approximate": false,
+      "evidence": "cited institutional workshop history",
+      "components": [
+        "metal movable type",
+        "press operation"
+      ],
+      "sources": [
+        "sic-mexico-printing",
+        "unam-pablos-contract"
+      ],
+      "summary": "The cultural heritage register dates this workshop to 1539. This is local printing presence, not the arrival of all written or reproduced knowledge in the Americas.",
+      "location_note": "Approximate site anchor, not a surveyed workshop or distribution footprint.",
+      "polity_eligible": false
+    },
+    {
+      "id": "paper-culhuacan",
+      "package": "paper",
+      "name": "Paper mill documented at Culhuacan",
+      "place": "Culhuacan, Mexico City",
+      "coordinates": [
+        -99.108,
+        19.341
+      ],
+      "date_from": 1580,
+      "date_to": 1580,
+      "date_label": "1580 CE · documentary benchmark, year precision",
+      "approximate": false,
+      "evidence": "cited institutional workshop history",
+      "components": [
+        "papermaking",
+        "paper use"
+      ],
+      "sources": [
+        "inah-culhuacan-paper",
+        "inah-culhuacan-museum"
+      ],
+      "summary": "The mill is recorded in the 1580 geographical account. Its exact installation date is unknown; this is a documentary benchmark, not the beginning of Indigenous bark-paper traditions.",
+      "location_note": "Approximate site anchor, not a surveyed workshop or distribution footprint.",
+      "polity_eligible": false
+    },
+    {
+      "id": "paper-diamond-sutra",
+      "package": "paper",
+      "name": "Paper used in the Diamond Sutra",
+      "place": "Dunhuang provenance, China",
+      "coordinates": [
+        94.81,
+        40.04
+      ],
+      "date_from": 868,
+      "date_to": 868,
+      "date_label": "868 CE · source-year precision",
+      "approximate": false,
+      "components": [
+        "paper support"
+      ],
+      "sources": [
+        "idp-diamond-object"
+      ],
+      "summary": "The same 868 scroll provides this package-specific observation. The support is paper and the text is written Chinese; neither local papermaking nor universal literacy follows.",
+      "evidence": "dated printed object",
+      "location_note": "Dunhuang provenance context, not an established workshop location or proof that the object reached this place in 868.",
+      "polity_eligible": false,
+      "object_id": "diamond-sutra-868"
+    },
+    {
+      "id": "writing-diamond-sutra",
+      "package": "writing",
+      "name": "Chinese written text in the Diamond Sutra",
+      "place": "Dunhuang provenance, China",
+      "coordinates": [
+        94.81,
+        40.04
+      ],
+      "date_from": 868,
+      "date_to": 868,
+      "date_label": "868 CE · source-year precision",
+      "approximate": false,
+      "components": [
+        "Chinese written text"
+      ],
+      "sources": [
+        "idp-diamond-object"
+      ],
+      "summary": "The same 868 scroll provides this package-specific observation. The support is paper and the text is written Chinese; neither local papermaking nor universal literacy follows.",
+      "evidence": "dated printed object",
+      "location_note": "Dunhuang provenance context, not an established workshop location or proof that the object reached this place in 868.",
+      "polity_eligible": false,
+      "object_id": "diamond-sutra-868"
+    },
+    {
+      "id": "iron-merv-crucible",
+      "package": "iron",
+      "name": "Crucible steel production at Merv",
+      "place": "Ancient Merv, Turkmenistan",
+      "coordinates": [
+        62.18,
+        37.66
+      ],
+      "date_from": 800,
+      "date_to": 949,
+      "approximate": true,
+      "date_label": "800 CE–949 CE · selected source envelope",
+      "components": [
+        "crucible steel production"
+      ],
+      "sources": [
+        "feuerbach-merv-steel"
+      ],
+      "summary": "Crucibles and slag from a workshop attest co-fusion steelmaking. The selected ninth-early tenth-century envelope is not a first-invention claim.",
+      "evidence": "cited archaeological or archaeobotanical analysis",
+      "location_note": "Approximate site or source-region index, not a surveyed production or adoption footprint. Source and chronology limits apply.",
+      "polity_eligible": false
+    },
+    {
+      "id": "iron-xinzheng-cast",
+      "package": "iron",
+      "name": "Cast-iron thin plate from Xinzheng",
+      "place": "Xinzheng, Henan, China",
+      "coordinates": [
+        113.74,
+        34.4
+      ],
+      "date_from": -500,
+      "date_to": -401,
+      "approximate": true,
+      "date_label": "500 BCE–401 BCE · selected source envelope",
+      "components": [
+        "cast-iron object"
+      ],
+      "sources": [
+        "han-chen-cast-iron"
+      ],
+      "summary": "Metallography identifies white cast iron in a fifth-century BCE object. This find does not locate its furnace or demonstrate local ore smelting.",
+      "evidence": "cited archaeological or archaeobotanical analysis",
+      "location_note": "Approximate site or source-region index, not a surveyed production or adoption footprint. Source and chronology limits apply.",
+      "polity_eligible": false
+    },
+    {
+      "id": "iron-rwanda-burundi-sixth-century",
+      "package": "iron",
+      "name": "Sixth-century smelting contexts in Rwanda and Burundi",
+      "place": "Rwanda/Burundi (regional anchor)",
+      "coordinates": [
+        29.8,
+        -2.8
+      ],
+      "date_from": 500,
+      "date_to": 599,
+      "approximate": true,
+      "date_label": "500 CE–599 CE · selected source envelope",
+      "components": [
+        "ore smelting"
+      ],
+      "sources": [
+        "craddock-east-africa"
+      ],
+      "summary": "The study reports sixth-century furnace contexts at Kabuye II and Mutwarubona II. This regional index is not a precise furnace coordinate or a date for the origin of African metallurgy.",
+      "evidence": "cited archaeological or archaeobotanical analysis",
+      "location_note": "Approximate site or source-region index, not a surveyed production or adoption footprint. Source and chronology limits apply.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-birimi",
+      "package": "farming",
+      "name": "Pearl millet cultivation at Birimi",
+      "place": "Northern Ghana (regional anchor)",
+      "coordinates": [
+        -0.3,
+        10.5
+      ],
+      "date_from": -2100,
+      "date_to": -1400,
+      "approximate": true,
+      "date_label": "2100 BCE–1400 BCE · selected source envelope",
+      "components": [
+        "pearl millet cultivation"
+      ],
+      "sources": [
+        "kay-fuller-west-africa",
+        "dandrea-birimi"
+      ],
+      "summary": "Charred plant remains support pearl-millet cultivation. The display retains the broad Kintampo context, not an individual-grain radiocarbon interval or a first-domestication date.",
+      "evidence": "cited archaeological or archaeobotanical analysis",
+      "location_note": "Approximate site or source-region index, not a surveyed production or adoption footprint. Source and chronology limits apply.",
+      "polity_eligible": false
+    },
+    {
+      "id": "math-san-bartolo-calendar",
+      "package": "mathematics",
+      "name": "7 Deer calendar notation at San Bartolo",
+      "place": "San Bartolo, Guatemala",
+      "coordinates": [
+        -89.4,
+        17.54
+      ],
+      "date_from": -300,
+      "date_to": -200,
+      "approximate": true,
+      "date_label": "300 BCE–200 BCE · selected source envelope",
+      "components": [
+        "calendar day notation"
+      ],
+      "sources": [
+        "stuart-san-bartolo-calendar"
+      ],
+      "summary": "A painted day sign records the 260-day calendar. Its sealed archaeological context dates to 300-200 BCE; no older calendar base date is substituted for the object context.",
+      "evidence": "cited archaeological or archaeobotanical analysis",
+      "location_note": "Approximate site or source-region index, not a surveyed production or adoption footprint. Source and chronology limits apply.",
+      "polity_eligible": false
+    },
+    {
+      "id": "writing-rangihoua-school",
+      "package": "writing",
+      "name": "Reading and writing instruction at Rangihoua",
+      "place": "Rangihoua, Bay of Islands (approximate anchor)",
+      "coordinates": [
+        174.09,
+        -35.17
+      ],
+      "date_from": 1816,
+      "date_to": 1816,
+      "approximate": true,
+      "date_label": "1816 CE · source-year/context precision",
+      "evidence": "documented teaching context",
+      "components": [
+        "written recording and teaching"
+      ],
+      "summary": "A mission school provided reading and writing instruction in 1816. This is a documented local teaching context, not the beginning of Maori knowledge or universal access.",
+      "sources": [
+        "teara-early-maori-education",
+        "teara-native-schools",
+        "rangihoua-place-context"
+      ],
+      "location_note": "Approximate source-place anchor, not a surveyed school or distribution footprint. A teaching institution, a learner’s writing, compulsory provision and proficiency are different evidence. No first-arrival or mathematics claim follows.",
+      "polity_eligible": false
+    },
+    {
+      "id": "writing-rangitawhiro-copybook",
+      "package": "writing",
+      "name": "Rangitawhiro’s written exercises",
+      "place": "Rangihoua, Bay of Islands (approximate anchor)",
+      "coordinates": [
+        174.09,
+        -35.17
+      ],
+      "date_from": 1820,
+      "date_to": 1829,
+      "approximate": true,
+      "date_label": "1820 CE–1829 CE · source-year/context precision",
+      "evidence": "named learner’s copy book context",
+      "components": [
+        "written recording and teaching"
+      ],
+      "summary": "A named learner’s copy book provides evidence of written practice in the 1820s, well before the 1878 policy benchmark. Changing spelling does not imply absence of writing.",
+      "sources": [
+        "teara-rangitawhiro-copybook",
+        "teara-early-maori-education",
+        "rangihoua-place-context"
+      ],
+      "location_note": "Approximate source-place anchor, not a surveyed school or distribution footprint. A teaching institution, a learner’s writing, compulsory provision and proficiency are different evidence. No first-arrival or mathematics claim follows.",
+      "polity_eligible": false
+    }
+  ]
+}

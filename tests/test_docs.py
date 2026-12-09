@@ -145,10 +145,11 @@ def test_the_readme_and_ci_agree_about_the_checks():
 
 def test_the_readme_points_at_a_live_beads_task():
     readme = read(README)
-    assert 'bd show hynt-yyx' in readme, 'the README still points at a closed task'
     assert 'hynt-deep' not in readme.split('## Task tracking')[1], 'a closed task is still listed as live'
     issues = [json.loads(line) for line in read(BEADS).splitlines() if line.strip()]
     live = [issue['id'] for issue in issues if issue.get('status') not in ('closed',)]
     assert live, 'the Beads snapshot lists no live tasks'
+    example = re.search(r'bd show (hynt-[\w-]+)', readme)
+    assert example and example.group(1) in live, 'the README task example does not point at a live task'
     for identifier in live:
         assert identifier in readme, f'the README does not mention the live task {identifier}'

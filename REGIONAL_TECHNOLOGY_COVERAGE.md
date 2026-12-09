@@ -1,7 +1,7 @@
 # Regional technology coverage — first increment
 
 <!-- FIGURES: current as of data revision 5f433377139a6eeaeacbdc894b70f8805b72c8b5; regenerate with `python -m pipeline.report_figures --write` -->
-> **Figures current as of `5f43337`** — Sparse spread claims: 114 · Shared cell sets: 74 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14349116 · Technology packages: 7 · Technology attestations: 35 · Polity entities: 1444 · Polity shapes: 13412
+> **Figures current as of `5f43337`** — Sparse spread claims: 184 · Shared cell sets: 139 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14697189 · Technology packages: 7 · Technology attestations: 62 · Polity entities: 1444 · Polity shapes: 13412
 
 Implemented locally on 23 November 2026; not published.
 
@@ -11,11 +11,11 @@ The 1771 North American gap was missing research, not historical absence. Added 
 
 Three additional regional hypotheses cover New England from a chosen mid-century 1650 milestone, selected Atlantic colonial connections from 1750, and selected Andean numerical-accounting regions from 1500. The existing independent Maya footprint remains. These boundaries are schematic; neither navigators' skills nor European arrival establishes maths in every American locality. The regional models indicate access to selected practices and retain that availability forward as a hypothesis, without claiming unchanged institutions or universal education.
 
-The current dataset has 35 observations, 15 regional records (13 historical maths hypotheses plus two modern assumptions), **114 sparse claims and 74 shared cell sets**. Historical coverage outside this catalogue remains partial.
+The current dataset has 62 observations, 67 regional records, **184 sparse claims and 139 shared cell sets**. Seeded regional hypotheses wait for their specific evidence and retain its component limits. The earlier paper/printing expansion and later institutional/workshop additions are documented separately. See [the implementation](TECHNOLOGY_ROADMAP_IMPLEMENTATION.md). Historical coverage outside this catalogue remains partial.
 
 ## Correction: historical regional milestones
 
-The initial modern-only increment produced an abrupt global change at 2021. This was a display benchmark, not a reconstruction of diffusion. Ten earlier mathematics footprints are now available in inferred mode, with **Next regional date** navigation that fits the selected region and hides mobile controls. The existing evidence-date buttons still navigate observations separately.
+The initial modern-only increment produced an abrupt global change at 2021. This was a display benchmark, not a reconstruction of diffusion. Ten earlier mathematics footprints are now available in inferred mode, with **Next regional date** navigation that fits the selected region and hides mobile controls. The main First/Previous/Next milestone controls now include regional dates by default. Choose **Evidence dates only** to navigate observations separately; **Show a component** filters both.
 
 | Selected regional milestone | Display starts |
 | --- | --- |
@@ -44,10 +44,20 @@ The first two records are explicitly **regional availability assumptions**, disp
 
 `pipeline/curated/technology-coverage.json` contains independent regional records with technology, components, meaning, sources, date limits and either a world-land scope or original Polygon/MultiPolygon geometry. `pipeline.technologies` validates and publishes them alongside the selected observations. `pipeline.spread` intersects regional geometry with existing S2 cells and shares the resulting cell memberships. It emits finite half-open validity intervals and distinct coverage IDs, without creating artificial point attestations or recursive seeds. Global coverage shares one target set across both packages.
 
-The atlas now contains 114 sparse claims and 74 shared cell sets: the earlier 88 claims plus the modern regional assumptions and the American additions. Geometry remains shared. There are no daily world snapshots. Package revision hashes include curated coverage and its source metadata. No new schema version is required: the v2 sparse ledger now has regional claim bases and coverage references alongside direct, polity and reach claims. Consumers must classify by basis/reference rather than requiring every claim to have point evidence.
+The atlas now contains 184 sparse claims and 139 shared cell sets, including regional hypotheses, explicit mechanism scenarios and the bounded real-catchment pilot. Geometry remains shared. There are no daily world snapshots. Package revision hashes include curated coverage and its source metadata. No new schema version is required: the v2 sparse ledger now has regional claim bases and coverage references alongside direct, polity and reach claims. Consumers must classify by basis/reference rather than requiring every claim to have point evidence.
 
 Rebuild with `python -m pipeline.technologies` followed by `python -m pipeline.spread`, or use the normal full pipeline. A geometry/cell-grid change still requires rebuilding map cells first.
 
 ## Remaining work
 
-This fixes the modern endpoint and adds the regional-data foundation. It does not yet reconstruct the intervening spread. Bead `hynt-yyx` remains in progress for sourced regional/historical adoption milestones, particularly outside the existing ancient records. The next content pass should use geographically scoped sources rather than treating a global educational framework as local evidence. `hynt-oey` tracks mechanisms; `hynt-dnb` tracks component controls and fuller journey integration. Modern coverage is currently a separate button, not an invented evidence milestone.
+The implemented increments are documented in [TECHNOLOGY_ROADMAP_IMPLEMENTATION.md](TECHNOLOGY_ROADMAP_IMPLEMENTATION.md). They deliver the regional audit, component filters, combined journey, explicit mechanisms and a bounded terrain pilot. Global coverage is still incomplete. Follow-ups `hynt-1fk` and `hynt-omg` research geographical gaps and replace coarse modern benchmarks with regional evidence; `hynt-4bp` reviews finer components; `hynt-235`, `hynt-dkm` and `hynt-hc7` extend and calibrate contact models. Modern assumptions stay distinct from observations and do not backfill earlier dates.
+
+## Scoped institutional evidence and subsequent research
+
+Six documented curricular records cover England, India and South Africa with actual jurisdiction outlines and month/year activation precision. Specific documentation is listed before the generic global assumption and is visible in evidence-only mode. This demonstrates institutional presence, not universal proficiency, continuous policy or a first historical arrival. Historical source additions and remaining research are in [the follow-up implementation](TECHNOLOGY_FOLLOWUP_IMPLEMENTATION.md).
+
+The later New Zealand curriculum and Mexican workshop additions, including exact commencement, limited subject scope and production-vicinity assumptions, are documented in [the follow-up implementation](TECHNOLOGY_FOLLOWUP_IMPLEMENTATION.md). The global modern fallback remains explicit.
+
+The 9 December pass adds process-specific metal evidence, African cultivation/smelting and Maya calendar notation. Shared specimen links grant no new capabilities. Material-date research stays outside the ledger; [scope and sources](TECHNOLOGY_FOLLOWUP_IMPLEMENTATION.md#regional-evidence-and-manuscript-review-hynt-rdp--9-december-2026).
+
+France’s 1882 institutional records use dated metropolitan geometry, with separate writing-law and mathematics-study-plan dates. Early Rangihoua teaching and a named Maori learner provide independent access evidence before the 1878 New Zealand framework. See [scope and provenance](TECHNOLOGY_FOLLOWUP_IMPLEMENTATION.md#earlier-school-frameworks-and-observed-learning-hynt-2c5--9-december-2026).

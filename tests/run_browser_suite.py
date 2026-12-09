@@ -21,7 +21,10 @@ SCRIPTS = [
     'inferred_reach_e2e.py', 'local_startup_e2e.py', 'modern_coverage_e2e.py', 'religion_smoke.py',
     'review_polish_smoke.py', 'subyear_spread_e2e.py', 'technology_journey_e2e.py',
     'technology_regions_smoke.py', 'trade_routes_e2e.py', 'ui_accessibility_smoke.py',
-    'url_writes_smoke.py',
+    'url_writes_smoke.py', 'h3_pilot_smoke.py', 'technology_components_e2e.py', 'followup_research_e2e.py',
+    'local_inspection_e2e.py',
+    'technology_context_e2e.py',
+    'institutional_history_e2e.py',
 ]
 
 failed = []

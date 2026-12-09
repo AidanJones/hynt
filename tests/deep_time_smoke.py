@@ -22,7 +22,9 @@ with sync_playwright() as p:
     assert page.locator('[data-attestation="writing-uruk"]').count() == 1
     page.locator('#technology-package').select_option('paper')
     year(page, '950')
-    assert page.locator('.technology-marker').count() == 2
+    assert page.locator('[data-attestation="paper-egypt"]').count() == 1
+    assert page.locator('[data-attestation="paper-diamond-sutra"]').count() == 1
+    assert page.locator('[data-attestation="paper-rittenhouse"]').count() == 0
     page.locator('.technology-journey>summary').click()
     page.locator('#technology-trail button').filter(has_text='Paper cut-out').click()
     assert page.locator('#details a').filter(has_text='1978.546.42').count() == 1

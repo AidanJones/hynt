@@ -24,6 +24,23 @@ def test_bp_epoch_and_civil_year_boundary():
     with pytest.raises(AssertionError): validate(altered)
 
 
+def test_seeded_regional_models_cannot_broaden_an_imported_object_into_smelting():
+    altered=copy.deepcopy(DATA)
+    record=next(c for c in altered['coverage'] if c.get('seed')=='iron-llyn-fawr')
+    record['capabilities']=['iron-smelting']
+    with pytest.raises(AssertionError,match='broadens seed capabilities'):
+        validate(altered)
+
+
+def test_regional_seed_models_wait_for_last_possible_day_within_the_start_year():
+    from pipeline.temporal import occurrence
+    data=enrich(DATA)
+    records={a['id']:a for a in data['attestations']}
+    for c in data['coverage']:
+        if c.get('seed'):
+            assert c['effective_from']>=occurrence(records[c['seed']])['latest_exclusive']-1
+
+
 @pytest.mark.parametrize('change', ['no-source','zero-year','reversed','bad-coordinate','duplicate','future-origin'])
 def test_evidence_contract_rejects_bad_records(change):
     data = copy.deepcopy(DATA)

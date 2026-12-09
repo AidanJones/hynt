@@ -4,19 +4,19 @@
   "coverage": "A selected global catalogue of major networks and phases, not every historical route. Lines connect named places schematically; they are not copied survey geometry or claims of uninterrupted traffic.",
   "sources": {
     "silk-east": {
-      "title": "Silk Roads: Chang'an–Tianshan corridor",
+      "title": "Silk Roads: Chang'anâ€“Tianshan corridor",
       "author": "UNESCO World Heritage Centre",
       "url": "https://whc.unesco.org/en/list/1442/",
       "locator": "Network geography, named capitals and corridors, development from the second century BCE and use into the sixteenth century."
     },
     "silk-west": {
-      "title": "Silk Roads: Zarafshan–Karakum corridor",
+      "title": "Silk Roads: Zarafshanâ€“Karakum corridor",
       "author": "UNESCO World Heritage Centre",
       "url": "https://whc.unesco.org/en/list/1675/",
       "locator": "Zarafshan valley to Merv; exchange between the second century BCE and sixteenth century CE."
     },
     "sahara": {
-      "title": "The Trans-Saharan Gold Trade (7th–14th Century)",
+      "title": "The Trans-Saharan Gold Trade (7thâ€“14th Century)",
       "author": "Metropolitan Museum of Art",
       "url": "https://www.metmuseum.org/essays/the-trans-saharan-gold-trade-7th-14th-century",
       "locator": "Caravan trade, gold, salt and western Saharan trading centres. The displayed period is this essay's focus, not the full duration of the network."
@@ -28,7 +28,7 @@
       "locator": "Long-term maritime exchange in the Indian Ocean, including early archaeological evidence and later port connections."
     },
     "phoenician": {
-      "title": "The Phoenicians (1500–300 B.C.)",
+      "title": "The Phoenicians (1500â€“300 B.C.)",
       "author": "Metropolitan Museum of Art",
       "url": "https://www.metmuseum.org/essays/the-phoenicians-1500-300-b-c",
       "locator": "Maritime exchange and first-millennium Mediterranean trading settlements."
@@ -37,13 +37,13 @@
       "title": "Incense Route: Desert Cities in the Negev",
       "author": "UNESCO World Heritage Centre",
       "url": "https://whc.unesco.org/en/list/1107/",
-      "locator": "South Arabia–Mediterranean exchange and Negev towns; third century BCE to second century CE flourishing phase."
+      "locator": "South Arabiaâ€“Mediterranean exchange and Negev towns; third century BCE to second century CE flourishing phase."
     },
     "hanse": {
-      "title": "Hanseatic City of Lübeck",
+      "title": "Hanseatic City of LÃ¼beck",
       "author": "UNESCO World Heritage Centre",
       "url": "https://whc.unesco.org/en/list/272/",
-      "locator": "Lübeck's northern-European maritime trading role from the twelfth through sixteenth centuries."
+      "locator": "LÃ¼beck's northern-European maritime trading role from the twelfth through sixteenth centuries."
     },
     "canal-china": {
       "title": "The Grand Canal",
@@ -52,7 +52,7 @@
       "locator": "Incremental construction from the fifth century BCE, unified Sui system and subsequent Yuan-era extension."
     },
     "andes": {
-      "title": "Qhapaq Ñan, Andean Road System",
+      "title": "Qhapaq Ã‘an, Andean Road System",
       "author": "UNESCO World Heritage Centre",
       "url": "https://whc.unesco.org/en/list/1459/",
       "locator": "Andean exchange, administration and road network; fifteenth-century maximum extent and continuing community use."
@@ -61,10 +61,10 @@
       "title": "History and Culture: Santa Fe Trail",
       "author": "US National Park Service",
       "url": "https://www.nps.gov/safe/learn/historyculture/index.htm",
-      "locator": "Commercial route 1821–1880, Mountain and Cimarron branches. Eastern termini changed over time."
+      "locator": "Commercial route 1821â€“1880, Mountain and Cimarron branches. Eastern termini changed over time."
     },
     "manila": {
-      "title": "The Manila Galleon Trade (1565–1815)",
+      "title": "The Manila Galleon Trade (1565â€“1815)",
       "author": "Metropolitan Museum of Art",
       "url": "https://www.metmuseum.org/essays/the-manila-galleon-trade-1565-1815",
       "locator": "Pacific exchange between the Philippines and Acapulco; Asian goods and American silver."
@@ -85,11 +85,11 @@
   "routes": [
     {
       "id": "silk-tianshan",
-      "name": "Silk Roads · Chang'an–Tianshan network",
+      "name": "Silk Roads Â· Chang'anâ€“Tianshan network",
       "kind": "land",
       "from": -200,
       "to": 1601,
-      "date_label": "c. 2nd century BCE–16th century CE",
+      "date_label": "c. 2nd century BCEâ€“16th century CE",
       "period_note": "Broad network-use envelope. Particular towns and branches flourished at different times; the full drawn network is not attested at every moment.",
       "summary": "An eastern Silk Roads network linking Chinese capitals, Hexi oases and Central Asian centres. Multiple merchants and communities participated; this was a branching system rather than one continuous end-to-end road.",
       "goods": [
@@ -176,17 +176,20 @@
           "seed": "paper-china-report",
           "technology": "paper",
           "source": "silk-east",
-          "note": "Paper at the Chinese source anchor could have circulated through this exchange network. The shaded corridor is a possible-reach scenario; it does not establish dates of paper arrival or manufacture at intermediate towns."
+          "note": "Paper at the Chinese source anchor could have circulated through this exchange network. The shaded corridor is a possible-reach scenario; it does not establish dates of paper arrival or manufacture at intermediate towns.",
+          "capabilities": [
+            "paper-use"
+          ]
         }
       ]
     },
     {
       "id": "silk-zarafshan",
-      "name": "Silk Roads · Zarafshan–Karakum network",
+      "name": "Silk Roads Â· Zarafshanâ€“Karakum network",
       "kind": "land",
       "from": -200,
       "to": 1601,
-      "date_label": "c. 2nd century BCE–16th century CE",
+      "date_label": "c. 2nd century BCEâ€“16th century CE",
       "period_note": "Selected broad historical envelope, not simultaneous use of every connector.",
       "summary": "A Central Asian exchange corridor following the Zarafshan region and caravan connections towards the Merv oasis. The displayed lines are original schematic links between selected centres.",
       "goods": [
@@ -237,7 +240,7 @@
       "kind": "land",
       "from": 600,
       "to": 1401,
-      "date_label": "Selected 7th–14th-century phase",
+      "date_label": "Selected 7thâ€“14th-century phase",
       "period_note": "Source-focused medieval window; exchange existed before and continued after it. Individual termini changed.",
       "summary": "Caravan connections linked North African markets, desert provisioning points and West African trading centres. This selection illustrates western branches without representing every itinerary or caravan stop.",
       "goods": [
@@ -255,7 +258,7 @@
             "Sijilmasa",
             "Taghaza vicinity",
             "Timbuktu",
-            "Djenné"
+            "DjennÃ©"
           ],
           "coordinates": [
             [
@@ -284,7 +287,7 @@
       "kind": "sea",
       "from": 1,
       "to": 1501,
-      "date_label": "Selected 1st–15th-century phases",
+      "date_label": "Selected 1stâ€“15th-century phases",
       "period_note": "A long-lived network with earlier roots and later continuations. The shown branches are a catalogue overview, not a dated voyage or proof that every port operated throughout.",
       "summary": "Maritime exchanges linked the Red Sea, Arabian coast, India and East Africa. Seasonal sailing conditions and successive trading communities shaped changing connections.",
       "goods": [
@@ -373,7 +376,7 @@
       "kind": "sea",
       "from": -900,
       "to": -299,
-      "date_label": "Selected c. 900–300 BCE phase",
+      "date_label": "Selected c. 900â€“300 BCE phase",
       "period_note": "First-millennium selection; individual settlements and sea connections had distinct chronologies.",
       "summary": "Levantine maritime traders developed connections with Mediterranean settlements and western markets. These connectors illustrate the network's reach rather than surveyed sailing tracks.",
       "goods": [
@@ -392,7 +395,7 @@
             "Cyprus",
             "central Mediterranean",
             "Carthage",
-            "Gadir / Cádiz"
+            "Gadir / CÃ¡diz"
           ],
           "coordinates": [
             [
@@ -433,11 +436,11 @@
     },
     {
       "id": "incense-negev",
-      "name": "Incense Route · Negev connections",
+      "name": "Incense Route Â· Negev connections",
       "kind": "land",
       "from": -300,
       "to": 201,
-      "date_label": "Selected 3rd century BCE–2nd century CE flourishing phase",
+      "date_label": "Selected 3rd century BCEâ€“2nd century CE flourishing phase",
       "period_note": "A selected part and period of a much wider Arabian trade network.",
       "summary": "Negev trading towns supported exchange between Arabian incense-producing regions and Mediterranean markets. The selected branch connects town vicinities and does not reconstruct the full Arabian itinerary.",
       "goods": [
@@ -489,9 +492,9 @@
       "kind": "sea",
       "from": 1200,
       "to": 1601,
-      "date_label": "Selected 13th–16th-century phase",
+      "date_label": "Selected 13thâ€“16th-century phase",
       "period_note": "This display window summarises the cited city's trading era; it is not the full history or membership of the Hanseatic League.",
-      "summary": "Lübeck linked a changing group of northern-European trading towns. The illustrated branches connect selected ports; membership, commodities and voyage patterns varied.",
+      "summary": "LÃ¼beck linked a changing group of northern-European trading towns. The illustrated branches connect selected ports; membership, commodities and voyage patterns varied.",
       "goods": [
         "grain",
         "timber",
@@ -506,8 +509,8 @@
         {
           "name": "Baltic branch",
           "places": [
-            "Lübeck",
-            "Gdańsk",
+            "LÃ¼beck",
+            "GdaÅ„sk",
             "Riga"
           ],
           "coordinates": [
@@ -536,7 +539,7 @@
         {
           "name": "North Sea branch",
           "places": [
-            "Lübeck vicinity",
+            "LÃ¼beck vicinity",
             "Danish straits",
             "Bergen",
             "North Sea",
@@ -577,11 +580,11 @@
     },
     {
       "id": "grand-canal-sui",
-      "name": "Grand Canal · selected Sui-era connections",
+      "name": "Grand Canal Â· selected Sui-era connections",
       "kind": "canal",
       "from": 600,
       "to": 1300,
-      "date_label": "Selected c. 7th–13th-century phase",
+      "date_label": "Selected c. 7thâ€“13th-century phase",
       "period_note": "A coarse era window for early unified connections. The exact opening dates and changing paths of individual sections are not reconstructed. Pre-Sui sections are not separately mapped.",
       "summary": "Successive Chinese dynasties developed canals for grain and other freight, administration and communication. The network changed substantially between its early unified system and later northern extensions.",
       "goods": [
@@ -624,7 +627,7 @@
     },
     {
       "id": "grand-canal",
-      "name": "Grand Canal · selected Yuan and later network",
+      "name": "Grand Canal Â· selected Yuan and later network",
       "kind": "canal",
       "from": 1300,
       "to": 2027,
@@ -686,11 +689,11 @@
     },
     {
       "id": "qhapaq-nan",
-      "name": "Qhapaq Ñan · Andean exchange and communication",
+      "name": "Qhapaq Ã‘an Â· Andean exchange and communication",
       "kind": "land",
       "from": 1400,
       "to": 1534,
-      "date_label": "Selected 15th–early 16th-century imperial phase",
+      "date_label": "Selected 15thâ€“early 16th-century imperial phase",
       "period_note": "Roads had pre-Inca predecessors and many sections continued in community use. This window is not their complete lifespan.",
       "summary": "Andean roads linked communities, production and storage centres with imperial administration. Trade, redistribution and state-directed movement overlapped; this was not simply a market-trading highway.",
       "goods": [
@@ -759,11 +762,11 @@
     },
     {
       "id": "santa-fe",
-      "name": "Santa Fe Trail · commercial-route history",
+      "name": "Santa Fe Trail Â· commercial-route history",
       "kind": "land",
       "from": 1821,
       "to": 1881,
-      "date_label": "1821–1880 commercial phase",
+      "date_label": "1821â€“1880 commercial phase",
       "period_note": "Eastern termini shifted as railways advanced. Lines give a schematic overview of the branches, not one unchanged trail for all sixty years.",
       "summary": "Trade between Missouri and Santa Fe used changing Mountain and Cimarron branches. The route also involved conflict and dispossession; the display does not reduce its history to the movement of commodities.",
       "goods": [
@@ -829,11 +832,11 @@
     },
     {
       "id": "manila-galleon",
-      "name": "Manila–Acapulco galleon exchange",
+      "name": "Manilaâ€“Acapulco galleon exchange",
       "kind": "sea",
       "from": 1565,
       "to": 1816,
-      "date_label": "1565–1815 network envelope",
+      "date_label": "1565â€“1815 network envelope",
       "period_note": "The service's early and later termini and directional sailing tracks differed. The wide ocean connector is schematic; intermediate control points are not port calls.",
       "summary": "Pacific shipping connected Asian goods with American silver under Spanish colonial rule. A single line cannot represent the differing outward and return voyages or their changing conditions.",
       "goods": [
@@ -884,12 +887,12 @@
     },
     {
       "id": "suez",
-      "name": "Suez Canal · Mediterranean–Red Sea freight",
+      "name": "Suez Canal Â· Mediterraneanâ€“Red Sea freight",
       "kind": "canal",
       "from": 1869,
       "to": 2027,
       "start_date": "1869-11-17",
-      "date_label": "Opened 1869; major closure 1967–1975",
+      "date_label": "Opened 1869; major closure 1967â€“1975",
       "period_note": "The major eight-year closure is represented. Shorter closures and changing capacity are not a complete operational record; the modern endpoint is the atlas coverage limit.",
       "summary": "The canal connected Mediterranean and Red Sea navigation, changing long-distance shipping geography. The displayed line marks the waterway vicinity, not global shipping lanes or current traffic.",
       "goods": [
@@ -902,7 +905,7 @@
         {
           "from": 1967,
           "to": 1976,
-          "note": "Coarse annual mask for the documented 1967–June 1975 closure; partial opening/closing years are intentionally conservative."
+          "note": "Coarse annual mask for the documented 1967â€“June 1975 closure; partial opening/closing years are intentionally conservative."
         }
       ],
       "segments": [
@@ -932,7 +935,7 @@
     },
     {
       "id": "panama",
-      "name": "Panama Canal · interoceanic freight",
+      "name": "Panama Canal Â· interoceanic freight",
       "kind": "canal",
       "from": 1914,
       "to": 2027,
@@ -950,7 +953,7 @@
         {
           "name": "Canal vicinity",
           "places": [
-            "Colón",
+            "ColÃ³n",
             "Gatun Lake vicinity",
             "Pacific entrance"
           ],

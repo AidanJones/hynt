@@ -58,5 +58,9 @@ def test_actual_ledger_references_real_facts_cells_and_preserves_sources():
                 assert claim['polity']['from']<=claim['source_year']<claim['polity']['to']
                 assert claim['source']=='cliopatria'
             else:
-                assert claim['radius_km']==100 and shape(claim['display_geometry']).is_valid
+                assert shape(claim['display_geometry']).is_valid
+                if claim['basis']=='catchment contact scenario':
+                    assert claim['terrain_revision'] and set(claim['capabilities'])<=set(records[claim['evidence']]['capabilities'])
+                else:
+                    assert claim.get('scope') or 0<claim['radius_km']<=100
     assert len(direct)==len(records)

@@ -15,6 +15,8 @@ ROOT=Path(__file__).resolve().parents[1];DATA=ROOT/'atlas/data'
 
 
 def build_claims(cells,technology,polities):
+    from pipeline.technologies import coverage_start
+    records={a['id']:a for a in technology['attestations']}
     ids=[f['id'] for f in cells];geometries=[shape(f['geometry']) for f in cells]
     tree=STRtree(geometries);cellsets={};claims=[]
     # Parse each polity at most once, and only if some attestation year finds
@@ -44,8 +46,9 @@ def build_claims(cells,technology,polities):
         claims.append({'id':f'evidence:{a["id"]}','technology':a['package'],'basis':'direct',
                        'evidence':a['id'],'target':target_set([key]),'occurrence':time,
                        'effective_from':time['earliest'],'valid_to':None,'sources':a['sources'],
-                       'method':'evidence-history-v1','coordinates':a['coordinates']})
+                       'method':'evidence-history-v1','coordinates':a['coordinates'],'capabilities':a.get('capabilities',[])})
         year=civil_year(time['latest_exclusive']-1);point=Point(a['coordinates'])
+        if a.get('polity_eligible') is False:continue
         for f in live_polities(year):
             p=f['properties']
             geometry=polity_geometry(f)
@@ -57,7 +60,7 @@ def build_claims(cells,technology,polities):
                            'source_year':a['date_to'],'index_year':year,
                            'sources':a['sources'],'method':'dated-polity-intersection-v2',
                            'polity':{k:p[k] for k in ['id','entity','name','from','to','source_id'] if k in p},
-                           'wikipedia':p.get('wikipedia',''),'source':'cliopatria'})
+                           'wikipedia':p.get('wikipedia',''),'source':'cliopatria','capabilities':a.get('capabilities',[])})
     for c in technology.get('coverage', []):
         if c['scope']['kind'] == 'world-land':
             members = ids
@@ -67,9 +70,9 @@ def build_claims(cells,technology,polities):
                        if area.intersection(geometries[int(i)]).area > 1e-9]
         claims.append({'id':f'coverage:{c["id"]}', 'technology':c['package'],
                        'basis':c['basis'], 'coverage_id':c['id'], 'target':target_set(members),
-                       'effective_from':year_bounds(c['from_year'])[0],
+                       'effective_from':coverage_start(c,records),
                        'valid_to':year_bounds(c['through_year'])[1],
-                       'sources':c['sources'], 'method':'source-defined-regional-coverage-v1'})
+                       'sources':c['sources'], 'method':'source-defined-regional-coverage-v1','capabilities':c.get('capabilities',[])})
     return claims,cellsets
 
 
@@ -102,14 +105,16 @@ def main(cells=None,grid_manifest=None):
     for _chunk,chunk_features in iter_chunks(DATA,manifest,only=lambda c:any(c['from']<=y<c['to'] for y in years)):
         for f in chunk_features:polities[f['properties']['id']]=f
     claims,cellsets=build_claims(cells,technology,list(polities.values()))
-    from pipeline.reach import build_reach,build_trade_reach
+    from pipeline.reach import build_reach,build_trade_reach,load_mechanisms
     from shapely.ops import unary_union
     land=unary_union([shape(f['geometry']) for f in json.loads((DATA/'land.geojson').read_bytes())['features']])
     claims.extend(build_reach(technology,land))
     from pipeline.trade_routes import load_curated as trade_data
     catalogue=trade_data();claims.extend(build_trade_reach(technology,land,catalogue))
-    code='\n'.join((ROOT/'pipeline'/name).read_text(encoding='utf-8').replace('\r\n','\n') for name in ['spread.py','reach.py'])
-    revision=hashlib.sha256(json.dumps({'technology':technology,'trade_routes':catalogue,'grid':grid_manifest,
+    from pipeline.basins import build_all_basin_reach,basin_inputs
+    claims.extend(build_all_basin_reach(technology,land))
+    code='\n'.join((ROOT/'pipeline'/name).read_text(encoding='utf-8').replace('\r\n','\n') for name in ['spread.py','reach.py','basins.py','technologies.py','temporal.py','map_cells.py'])
+    revision=hashlib.sha256(json.dumps({'technology':technology,'basins':basin_inputs(),'mechanisms':load_mechanisms(),'trade_routes':catalogue,'grid':grid_manifest,
         'polities':manifest['revision'],'model_code_sha256':hashlib.sha256(code.encode()).hexdigest()},sort_keys=True,separators=(',',':')).encode()).hexdigest()
     for claim in claims:claim.update(recorded_revision=revision,supersedes=None)
     folder=DATA/'spread';folder.mkdir(exist_ok=True);packages=[]
@@ -128,5 +133,7 @@ def main(cells=None,grid_manifest=None):
            'legacy':{'grid':'latlon5-v1','links':'Existing year/package links remain valid; legacy cell IDs are searchable geographic aids.'}}
     (DATA/'technology-regions.json').write_text(json.dumps(index,separators=(',',':')),encoding='utf-8')
     print(f'Packaged {len(claims)} sparse claims and {len(cellsets)} shared cell sets across {len(packages)} lazy technology files.',flush=True)
+    from pipeline.technology_audit import main as build_audit
+    build_audit()
 
 if __name__=='__main__':main()

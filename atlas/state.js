@@ -7,9 +7,11 @@ const writer = createUrlWriter(state => history.replaceState(null, '', serialize
 export function readState(hash = location.hash) {
   const params = new URLSearchParams(hash.replace(/^#/, ''));
   const camera = (params.get('c') || '').split(',').map(Number);
+  const technologyEnabled=!params.has('l')||params.get('l').split(',').includes('technology');
+  const inspection=technologyEnabled&&!['off','evidence','polity'].includes(params.get('tc'))&&/^basin:[a-z-]{1,60}$/.test(params.get('inspect')||'')?params.get('inspect'):'';
   const boundParts=(params.get('box')||'').split(',');
   const bounds=boundParts.every(v=>v.trim()!=='')?boundParts.map(Number):[];
-  const validCamera = camera.length === 3 && camera.every(Number.isFinite) && Math.abs(camera[0]) <= 180 && Math.abs(camera[1]) <= 80 && camera[2] >= 0.5 && camera[2] <= 7;
+  const validCamera = camera.length === 3 && camera.every(Number.isFinite) && Math.abs(camera[0]) <= 180 && Math.abs(camera[1]) <= 80 && camera[2] >= 0.5 && camera[2] <= (inspection?11:7);
   const calendar=params.get('cal')==='julian'?'julian':'gregorian';
   let day=parseDate(params.get('date'),calendar);
   if(day!==null&&(day<yearBounds(MIN_YEAR)[0]||day>=yearBounds(MAX_YEAR)[1]))day=null;
@@ -18,6 +20,9 @@ export function readState(hash = location.hash) {
     technology: !params.has('l') || params.get('l').split(',').includes('technology'),
     technologyPackage: /^[a-z-]{1,30}$/.test(params.get('t') || '') ? params.get('t') : params.has('l')?'all':'writing',
     technologyMode: params.get('tm') === 'window' ? 'window' : 'cumulative',
+    technologyCapability: /^[a-z-]{1,50}$/.test(params.get('cap')||'')?params.get('cap'):'all',
+    technologyJourney: params.get('journey')==='evidence'?'evidence':'milestones',
+    technologyInspection: inspection,
     technologyCoverage: ['off','polity','evidence'].includes(params.get('tc')) ? params.get('tc') : 'model',
     trade:!params.has('l')||params.get('l').split(',').includes('trade'),
     tradeMode:params.get('tradeMode')==='history'?'history':'active',
@@ -62,6 +67,9 @@ export function serializeState(state) {
   if (state.britainMode === 'window') params.set('bm','window');
   if (state.technologyPackage) params.set('t',state.technologyPackage);
   if (state.technologyMode === 'window') params.set('tm','window');
+  if (state.technologyCapability && state.technologyCapability!=='all') params.set('cap',state.technologyCapability);
+  if (state.technologyJourney==='evidence') params.set('journey','evidence');
+  if (state.technologyInspection) params.set('inspect',state.technologyInspection);
   if (state.technologyCoverage) params.set('tc',state.technologyCoverage);
   if (state.focus) params.set('f', state.focus);
   params.set('c', state.camera.map(x => Number(x.toFixed(3))).join(','));
@@ -77,4 +85,7 @@ export function writeStateSoon(state) {
 /** Write any waiting address bar update now. */
 export function flushState() {
   return writer.flush();
+}
+export function cancelState() {
+  writer.cancel();
 }

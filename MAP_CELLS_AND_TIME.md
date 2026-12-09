@@ -1,7 +1,7 @@
 # Map cells and sparse dated claims
 
 <!-- FIGURES: current as of data revision 5f433377139a6eeaeacbdc894b70f8805b72c8b5; regenerate with `python -m pipeline.report_figures --write` -->
-> **Figures current as of `5f43337`** — Sparse spread claims: 114 · Shared cell sets: 74 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14349116 · Technology packages: 7 · Technology attestations: 35 · Polity entities: 1444 · Polity shapes: 13412
+> **Figures current as of `5f43337`** — Sparse spread claims: 184 · Shared cell sets: 139 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14697189 · Technology packages: 7 · Technology attestations: 62 · Polity entities: 1444 · Polity shapes: 13412
 
 Implemented locally on 22 November 2026. This replaces the technology layer's fixed five-degree coverage ledger. Source polity and culture polygons remain preserved historical evidence; they are not replaced by a grid.
 
@@ -29,8 +29,8 @@ Cell identity and hierarchy come from S2. Rendering/intersection geometry sample
 - `atlas/data/map-cells.json`: reusable grid manifest.
 - `atlas/data/map-cells/index.json.gz`: shared cell metadata and labels, **281,965 bytes**.
 - `atlas/data/map-cells/*.json.gz`: **70** coarse spatial partitions, **288,305 bytes combined**. Only intersecting viewport partitions load; a wrapped world view may conservatively load all.
-- `atlas/data/spread/*.json.gz`: seven lazy technology files, approximately **62 KB combined**, with **114 claims**.
-- `atlas/data/spread/cell-sets.json.gz`: **74 shared cell sets**, **29,289 bytes**, reused across technology files.
+- `atlas/data/spread/*.json.gz`: seven lazy technology files, with **165 claims** (see current shard byte counts in the manifest).
+- `atlas/data/spread/cell-sets.json.gz`: **130 shared cell sets**, reused across technology files.
 
 Every compressed shard has a byte count and SHA-256 in its manifest. Failed requests and bad checksums are retryable. Request generations prevent delayed results from painting over a newer package, time or camera view. Downloaded shards are reused, and the cell result is reused between evidence/validity boundaries instead of rebuilding thousands of rows every day. Complete IDs and source references survive compaction; cells with no evidence remain unknown.
 
@@ -63,3 +63,13 @@ python -m pipeline.storage_study
 The full build and identity reconciliation already invoke the migrated regional builder. `python -m pipeline.spread` rebuilds claims from the pinned land and current technology/polity sources without changing the grid's display files. The original v1 storage experiment now reads `benchmarks/technology-regions-v1.json.gz`; current v2 sizes are reported separately in its output.
 
 Unit tests cover calendar boundaries, invalid dates, deep time, S2 poles/seams, sparse source retention, non-recursive inference, year/day navigation and compatibility. Playwright covers desktop/mobile date input, calendar conversion, Hastings before/after, BCE/CE stepping, source precision, actual S2 polygons, package exploration, links, shard retry and disabling/re-enabling coverage. Existing map and layer regression suites remain applicable. Measurements and current results are in [verification.md](verification.md). Physical-phone certification and expert historical border review remain open.
+
+## Real catchment pilot and components
+
+The global S2 level-6 grid remains primary. A bounded Philadelphia paper-supply experiment uses level-12 S2/catchment fragments, preserving partial memberships and real USGS WBD downstream topology. This is a separate derived hypothesis footprint, never promoted to whole global cells. Component IDs filter every claim basis without expanding seed capabilities; source, parameters and model revisions participate in hashes. See [the implementation](TECHNOLOGY_ROADMAP_IMPLEMENTATION.md).
+
+The follow-up now includes NRW WFD catchments and real river linework, with joined downstream IDs and OGL attribution. Source geometry is parsed once per build and indexed spatially for fragment intersections. Region-specific equal-area fractions and [72 sensitivity configurations](TERRAIN_SENSITIVITY.md) quantify modelling choices; fine cells are not a cure for uncertain historical geography. [Implementation](TECHNOLOGY_FOLLOWUP_IMPLEMENTATION.md).
+
+Catchment panels now offer **Inspect this contact area**: overview cells are hidden and a claim-specific shared link allows local zoom to 11. Exit restores the session view; ordinary links remain limited to zoom 7. Fine display does not improve source precision. [Behaviour and limits](TECHNOLOGY_FOLLOWUP_IMPLEMENTATION.md#local-catchment-inspection-hynt-jrc).
+
+The 9 December catalogue adds optional `objects` and `evidence_reviews` metadata. Shared-object membership links independently sourced package observations; it neither expands capabilities nor creates transmission edges. Reviews have explicit material/text date roles and `research-only` status, without map coordinates or an occurrence envelope. They do not enter spread claims or milestone navigation. Material ranges, including modelled phase boundaries, cannot silently become copying or invention dates. These additions leave the sparse ledger schema unchanged.

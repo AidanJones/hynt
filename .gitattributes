@@ -1,2 +1,10 @@
 # Preserve the pinned upstream licence bytes used by the culture-source hash.
 atlas/data/cultures/LICENSE.txt -text
+
+# Published byte budgets and manifest checksums must survive checkout unchanged.
+atlas/** -text
+
+# Terrain manifests verify the exact reviewed source-response bytes.
+pipeline/curated/basin-pilot.geojson -text
+pipeline/curated/wales-basins.geojson -text
+pipeline/curated/wales-rivers.geojson -text

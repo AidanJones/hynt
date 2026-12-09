@@ -1,0 +1,613 @@
+{
+  "definitions": {
+    "farming": [
+      {
+        "id": "farming-cultivation",
+        "name": "Cultivation"
+      },
+      {
+        "id": "farming-herding",
+        "name": "Herding"
+      },
+      {
+        "id": "farming-wheat-barley",
+        "name": "Wheat/barley cultivation",
+        "parent": "farming-cultivation"
+      },
+      {
+        "id": "farming-maize",
+        "name": "Maize cultivation",
+        "parent": "farming-cultivation"
+      },
+      {
+        "id": "farming-squash",
+        "name": "Squash cultivation",
+        "parent": "farming-cultivation"
+      },
+      {
+        "id": "farming-goats",
+        "name": "Goat husbandry",
+        "parent": "farming-herding"
+      },
+      {
+        "id": "farming-sheep",
+        "name": "Sheep husbandry",
+        "parent": "farming-herding"
+      },
+      {
+        "id": "farming-cattle",
+        "name": "Cattle husbandry",
+        "parent": "farming-herding"
+      },
+      {
+        "id": "farming-pigs",
+        "name": "Pig husbandry",
+        "parent": "farming-herding"
+      },
+      {
+        "id": "farming-pearl-millet",
+        "name": "Pearl millet cultivation",
+        "parent": "farming-cultivation"
+      }
+    ],
+    "iron": [
+      {
+        "id": "iron-objects",
+        "name": "Iron-object use"
+      },
+      {
+        "id": "iron-smithing",
+        "name": "Smithing"
+      },
+      {
+        "id": "iron-smelting",
+        "name": "Ore smelting"
+      },
+      {
+        "id": "iron-steelmaking",
+        "name": "Steel production"
+      },
+      {
+        "id": "iron-bloomery",
+        "name": "Bloomery smelting",
+        "parent": "iron-smelting"
+      },
+      {
+        "id": "iron-crucible-steel",
+        "name": "Crucible steel production",
+        "parent": "iron-steelmaking"
+      },
+      {
+        "id": "iron-cast-objects",
+        "name": "Cast-iron objects",
+        "parent": "iron-objects"
+      }
+    ],
+    "algebra": [
+      {
+        "id": "algebra-equations",
+        "name": "Equation-solving and teaching"
+      }
+    ],
+    "printing": [
+      {
+        "id": "printing-ceramic-type",
+        "name": "Ceramic movable type"
+      },
+      {
+        "id": "printing-metal-type",
+        "name": "Metal movable type"
+      },
+      {
+        "id": "printing-press",
+        "name": "Press operation"
+      },
+      {
+        "id": "printing-woodblock",
+        "name": "Woodblock-printed objects"
+      }
+    ],
+    "paper": [
+      {
+        "id": "paper-use",
+        "name": "Paper use"
+      },
+      {
+        "id": "paper-making",
+        "name": "Papermaking"
+      }
+    ],
+    "writing": [
+      {
+        "id": "writing-recording",
+        "name": "Written recording"
+      }
+    ],
+    "mathematics": [
+      {
+        "id": "mathematics-calculation",
+        "name": "Calculation"
+      },
+      {
+        "id": "mathematics-geometry",
+        "name": "Geometry and measurement"
+      },
+      {
+        "id": "mathematics-altar-geometry",
+        "name": "Altar geometry",
+        "parent": "mathematics-geometry"
+      },
+      {
+        "id": "mathematics-calendar",
+        "name": "Calendar calculation",
+        "parent": "mathematics-calculation"
+      },
+      {
+        "id": "mathematics-accounting",
+        "name": "Numerical accounting",
+        "parent": "mathematics-calculation"
+      },
+      {
+        "id": "mathematics-surveying",
+        "name": "Surveying",
+        "parent": "mathematics-geometry"
+      }
+    ]
+  },
+  "attestations": {
+    "farming-middle-east": [
+      "farming-cultivation",
+      "farming-wheat-barley"
+    ],
+    "farming-livestock": [
+      "farming-herding",
+      "farming-goats",
+      "farming-sheep",
+      "farming-cattle",
+      "farming-pigs"
+    ],
+    "farming-mediterranean": [
+      "farming-cultivation"
+    ],
+    "farming-central-europe": [
+      "farming-cultivation"
+    ],
+    "farming-britain": [
+      "farming-cultivation"
+    ],
+    "iron-hammeh": [
+      "iron-smelting",
+      "iron-bloomery"
+    ],
+    "iron-beth-shemesh": [
+      "iron-smithing"
+    ],
+    "algebra-baghdad": [
+      "algebra-equations"
+    ],
+    "algebra-segovia": [
+      "algebra-equations"
+    ],
+    "printing-cheongju": [
+      "printing-metal-type"
+    ],
+    "printing-mainz": [
+      "printing-metal-type",
+      "printing-press"
+    ],
+    "printing-bruges": [
+      "printing-press"
+    ],
+    "printing-westminster": [
+      "printing-press"
+    ],
+    "farming-kuk": [
+      "farming-cultivation"
+    ],
+    "farming-balsas": [
+      "farming-cultivation",
+      "farming-maize",
+      "farming-squash"
+    ],
+    "writing-uruk": [
+      "writing-recording"
+    ],
+    "writing-anyang": [
+      "writing-recording"
+    ],
+    "iron-llyn-fawr": [
+      "iron-objects"
+    ],
+    "iron-llyn-cerrig": [
+      "iron-objects"
+    ],
+    "iron-meroe": [
+      "iron-smelting"
+    ],
+    "algebra-bhinmal": [
+      "algebra-equations"
+    ],
+    "paper-china-report": [
+      "paper-making",
+      "paper-use"
+    ],
+    "paper-egypt": [
+      "paper-use"
+    ],
+    "writing-abydos": [
+      "writing-recording"
+    ],
+    "writing-harappa": [
+      "writing-recording"
+    ],
+    "writing-knossos": [
+      "writing-recording"
+    ],
+    "writing-san-bartolo": [
+      "writing-recording"
+    ],
+    "writing-commius": [
+      "writing-recording"
+    ],
+    "writing-bloomberg": [
+      "writing-recording"
+    ],
+    "math-moscow-papyrus": [
+      "mathematics-calculation",
+      "mathematics-geometry"
+    ],
+    "math-ybc7289": [
+      "mathematics-calculation"
+    ],
+    "math-zhangjiashan": [
+      "mathematics-calculation"
+    ],
+    "math-harvard-colonial": [
+      "mathematics-calculation",
+      "mathematics-geometry",
+      "mathematics-surveying"
+    ],
+    "math-washington-copybooks": [
+      "mathematics-calculation",
+      "mathematics-geometry",
+      "mathematics-surveying"
+    ],
+    "math-inka-chulpaca": [
+      "mathematics-calculation",
+      "mathematics-accounting"
+    ],
+    "paper-korea": [
+      "paper-making",
+      "paper-use"
+    ],
+    "paper-japan": [
+      "paper-making",
+      "paper-use"
+    ],
+    "paper-baghdad": [
+      "paper-making",
+      "paper-use"
+    ],
+    "paper-morocco": [
+      "paper-making",
+      "paper-use"
+    ],
+    "paper-iberia": [
+      "paper-making",
+      "paper-use"
+    ],
+    "paper-italy": [
+      "paper-making",
+      "paper-use"
+    ],
+    "paper-rittenhouse": [
+      "paper-making",
+      "paper-use"
+    ],
+    "printing-bisheng": [
+      "printing-ceramic-type"
+    ],
+    "math-timbuktu-primer": [
+      "mathematics-calculation"
+    ],
+    "math-sulbasutras": [
+      "mathematics-geometry",
+      "mathematics-altar-geometry"
+    ],
+    "writing-lumbini": [
+      "writing-recording"
+    ],
+    "math-maya-codex": [
+      "mathematics-calculation",
+      "mathematics-calendar"
+    ],
+    "farming-engaruka": [
+      "farming-cultivation"
+    ],
+    "iron-jamshedpur-furnace": [
+      "iron-smelting"
+    ],
+    "iron-jamshedpur-steel": [
+      "iron-steelmaking"
+    ],
+    "printing-diamond-sutra": [
+      "printing-woodblock"
+    ],
+    "printing-mexico-pablos": [
+      "printing-metal-type",
+      "printing-press"
+    ],
+    "paper-culhuacan": [
+      "paper-making",
+      "paper-use"
+    ],
+    "paper-diamond-sutra": [
+      "paper-use"
+    ],
+    "writing-diamond-sutra": [
+      "writing-recording"
+    ],
+    "iron-merv-crucible": [
+      "iron-steelmaking",
+      "iron-crucible-steel"
+    ],
+    "iron-xinzheng-cast": [
+      "iron-objects",
+      "iron-cast-objects"
+    ],
+    "iron-rwanda-burundi-sixth-century": [
+      "iron-smelting"
+    ],
+    "farming-birimi": [
+      "farming-cultivation",
+      "farming-pearl-millet"
+    ],
+    "math-san-bartolo-calendar": [
+      "mathematics-calculation",
+      "mathematics-calendar"
+    ],
+    "writing-rangihoua-school": [
+      "writing-recording"
+    ],
+    "writing-rangitawhiro-copybook": [
+      "writing-recording"
+    ]
+  },
+  "coverage": {
+    "modern-mathematics": [
+      "mathematics-calculation",
+      "mathematics-geometry"
+    ],
+    "modern-writing": [
+      "writing-recording"
+    ],
+    "math-region-nile": [
+      "mathematics-calculation"
+    ],
+    "math-region-mesopotamia": [
+      "mathematics-calculation",
+      "mathematics-geometry"
+    ],
+    "math-region-hellenistic": [
+      "mathematics-calculation",
+      "mathematics-geometry"
+    ],
+    "math-region-china": [
+      "mathematics-calculation",
+      "mathematics-geometry"
+    ],
+    "math-region-india": [
+      "mathematics-calculation",
+      "mathematics-geometry"
+    ],
+    "math-region-maya": [
+      "mathematics-calculation"
+    ],
+    "math-region-arabic-east": [
+      "mathematics-calculation",
+      "mathematics-geometry"
+    ],
+    "math-region-arabic-west": [
+      "mathematics-calculation"
+    ],
+    "math-region-italy": [
+      "mathematics-calculation"
+    ],
+    "math-region-western-europe": [
+      "mathematics-calculation"
+    ],
+    "math-region-new-england": [
+      "mathematics-calculation",
+      "mathematics-geometry"
+    ],
+    "math-region-atlantic-america": [
+      "mathematics-calculation",
+      "mathematics-geometry"
+    ],
+    "math-region-andes": [
+      "mathematics-calculation"
+    ],
+    "regional-farming-middle-east": [
+      "farming-cultivation",
+      "farming-wheat-barley"
+    ],
+    "regional-farming-livestock": [
+      "farming-herding",
+      "farming-goats",
+      "farming-sheep",
+      "farming-cattle",
+      "farming-pigs"
+    ],
+    "regional-farming-mediterranean": [
+      "farming-cultivation"
+    ],
+    "regional-farming-central-europe": [
+      "farming-cultivation"
+    ],
+    "regional-farming-britain": [
+      "farming-cultivation"
+    ],
+    "regional-farming-kuk": [
+      "farming-cultivation"
+    ],
+    "regional-farming-balsas": [
+      "farming-cultivation",
+      "farming-maize",
+      "farming-squash"
+    ],
+    "regional-writing-abydos": [
+      "writing-recording"
+    ],
+    "regional-writing-uruk": [
+      "writing-recording"
+    ],
+    "regional-writing-harappa": [
+      "writing-recording"
+    ],
+    "regional-writing-anyang": [
+      "writing-recording"
+    ],
+    "regional-writing-san-bartolo": [
+      "writing-recording"
+    ],
+    "regional-writing-bloomberg": [
+      "writing-recording"
+    ],
+    "regional-iron-hammeh": [
+      "iron-smelting",
+      "iron-bloomery"
+    ],
+    "regional-iron-beth-shemesh": [
+      "iron-smithing"
+    ],
+    "regional-iron-llyn-fawr": [
+      "iron-objects"
+    ],
+    "regional-iron-meroe": [
+      "iron-smelting"
+    ],
+    "regional-algebra-bhinmal": [
+      "algebra-equations"
+    ],
+    "regional-algebra-baghdad": [
+      "algebra-equations"
+    ],
+    "regional-algebra-segovia": [
+      "algebra-equations"
+    ],
+    "regional-printing-bisheng": [
+      "printing-ceramic-type"
+    ],
+    "regional-printing-cheongju": [
+      "printing-metal-type"
+    ],
+    "regional-printing-mainz": [
+      "printing-metal-type",
+      "printing-press"
+    ],
+    "regional-printing-westminster": [
+      "printing-press"
+    ],
+    "regional-paper-china-report": [
+      "paper-making",
+      "paper-use"
+    ],
+    "regional-paper-korea": [
+      "paper-making",
+      "paper-use"
+    ],
+    "regional-paper-japan": [
+      "paper-making",
+      "paper-use"
+    ],
+    "regional-paper-baghdad": [
+      "paper-making",
+      "paper-use"
+    ],
+    "regional-paper-morocco": [
+      "paper-making",
+      "paper-use"
+    ],
+    "regional-paper-iberia": [
+      "paper-making",
+      "paper-use"
+    ],
+    "regional-paper-italy": [
+      "paper-making",
+      "paper-use"
+    ],
+    "regional-paper-rittenhouse": [
+      "paper-making",
+      "paper-use"
+    ],
+    "research-region-math-timbuktu-primer": [
+      "mathematics-calculation"
+    ],
+    "research-region-math-sulbasutras": [
+      "mathematics-geometry",
+      "mathematics-altar-geometry"
+    ],
+    "research-region-writing-lumbini": [
+      "writing-recording"
+    ],
+    "research-region-math-maya-codex": [
+      "mathematics-calculation",
+      "mathematics-calendar"
+    ],
+    "institutional-england-mathematics": [
+      "mathematics-calculation",
+      "mathematics-geometry"
+    ],
+    "institutional-england-writing": [
+      "writing-recording"
+    ],
+    "institutional-india-mathematics": [
+      "mathematics-calculation",
+      "mathematics-geometry"
+    ],
+    "institutional-india-writing": [
+      "writing-recording"
+    ],
+    "institutional-south-africa-mathematics": [
+      "mathematics-calculation",
+      "mathematics-geometry"
+    ],
+    "institutional-south-africa-writing": [
+      "writing-recording"
+    ],
+    "industrial-iron-jamshedpur-furnace": [
+      "iron-smelting"
+    ],
+    "industrial-iron-jamshedpur-steel": [
+      "iron-steelmaking"
+    ],
+    "institutional-new-zealand-mathematics": [
+      "mathematics-calculation"
+    ],
+    "institutional-new-zealand-writing": [
+      "writing-recording"
+    ],
+    "industrial-printing-mexico-pablos": [
+      "printing-metal-type",
+      "printing-press"
+    ],
+    "industrial-paper-culhuacan": [
+      "paper-making",
+      "paper-use"
+    ],
+    "industrial-iron-merv-crucible": [
+      "iron-steelmaking",
+      "iron-crucible-steel"
+    ],
+    "institutional-france-1882-writing": [
+      "writing-recording"
+    ],
+    "institutional-france-1882-mathematics": [
+      "mathematics-calculation",
+      "mathematics-geometry"
+    ],
+    "regional-rangihoua-writing-contact": [
+      "writing-recording"
+    ]
+  }
+}

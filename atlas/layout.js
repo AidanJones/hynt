@@ -42,6 +42,7 @@ const PRESETS = {
   coverage: {desktop: {left: 330, right: 30, top: 110, bottom: 0, timelineGap: 25}, mobile: {left: 20, right: 20, top: 150, bottom: 0, timelineGap: 25}},
   evidence: {desktop: {left: 330, right: 80, top: 140, bottom: 0, timelineGap: 50}, mobile: {left: 25, right: 25, top: 150, bottom: 0, timelineGap: 55}},
   fit: {desktop: {left: 330, right: 80, top: 145, bottom: 0, timelineGap: 50, openRight: 350}, mobile: {left: 35, right: 35, top: 150, bottom: 0, timelineGap: 55}},
+  inspection: {desktop: {left: 330, right: 50, top: 150, bottom: 0, timelineGap: 95}, mobile: {left: 25, right: 25, top: 150, bottom: 0, timelineGap: 100}},
 };
 
 /**
@@ -77,6 +78,7 @@ export const CAPTIONS = {
 
 /** The caption for the current layer state. */
 export function mapCaption(state = {}) {
+  if(state.technology&&state.technologyInspection)return 'Local contact scenario · present-day terrain. Zoom does not improve historical precision. Click for evidence and assumptions.';
   if (state.trade && state.tradeMode === 'history') return CAPTIONS.tradeHistory;
   if (state.technology && state.technologyCoverage === 'model') return CAPTIONS.technologyModel;
   if (state.trade) return CAPTIONS.trade;

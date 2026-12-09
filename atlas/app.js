@@ -1,8 +1,8 @@
 import {bindTimeline, formatYear} from './timeline.js';
-import {readState, writeState, writeStateSoon, flushState} from './state.js';
+import {readState, writeState, writeStateSoon, flushState, cancelState} from './state.js';
 import {EraStore, loadJSON, makeLayers, updateFilters,representativeYear} from './layers.js';
 import {element, showDetails} from './panel.js';
-import {TechnologyLayer, visibleAttestations, evidenceNavigation} from './technology.js';
+import {TechnologyLayer, visibleAttestations, evidenceNavigation, journeyNavigation, matchesCapability} from './technology.js';
 import {TechnologyRegions, RegionalStatus} from './technology-regions.js';
 import {EventsLayer,dayOfYear} from './events.js';
 import {ReligionLayer} from './religion.js';
@@ -21,8 +21,9 @@ import {mapPadding, isDesktop, mapCaption} from './layout.js';
 const $ = selector => document.querySelector(selector);
 let state = readState(), map, store, sources, entities = [], currentChunk = '', collection = null, ready = false, sequence = 0;
 let selectedID = '', opacity = 0.58;
-let technologies, selectedTechnology = null;
+let technologies, selectedTechnology = null, selectedTechnologyReview = null;
 let technologyRegions;
+let inspectionReturn=null;
 let eventLayer;
 let religionLayer;
 let ranking;
@@ -114,6 +115,10 @@ function selectBritish(record,jump = false) {
 }
 
 function syncTechnology() {
+  if(state.technologyInspection&&(!state.technology||state.technologyCoverage!=='model'||state.technologyPackage==='all')){inspectTechnologyClaim(null);return;}
+  const maxZoom=state.technologyInspection?11:7;
+  if(map.getMaxZoom()!==maxZoom)map.setMaxZoom(maxZoom);
+  $('#technology-inspection-exit').hidden=!state.technologyInspection;
   document.body.dataset.technologyView=state.technology&&state.technologyCoverage==='model'?'model':'evidence';
   $('#technology-toggle').checked = state.technology;
   $('#technology-package').value = state.technologyPackage;
@@ -123,6 +128,10 @@ function syncTechnology() {
     technologies.update(state);
     if (selectedTechnology && state.technology) technologies.showDetails(selectedTechnology, state.year,state.day);
     else if (selectedTechnology) {selectedTechnology = null; $('#details').hidden = true;}
+    if(selectedTechnologyReview){
+      if(state.technology&&state.technologyPackage===selectedTechnologyReview.package)technologies.showReview(selectedTechnologyReview,false);
+      else{selectedTechnologyReview=null;$('#details').hidden=true;}
+    }
     const needsRegions=state.technology&&state.technologyCoverage!=='off'&&state.technologyPackage!=='all';
     regionalStatus.sync(state);
     if(needsRegions&&!technologyRegions&&!regionalPromise) {
@@ -130,12 +139,33 @@ function syncTechnology() {
       regionalPromise=loadJSON('data/technology-regions.json').then(data=>{
         technologyRegions=new TechnologyRegions(map,data,technologies.data,selectTechnology,()=>{
           resetSelection();
-        },id=>openTradeRoute(id),regionalStatus);technologyRegions.update(state);
+        },id=>openTradeRoute(id),regionalStatus,inspectTechnologyClaim);technologyRegions.update(state);
       }).catch(()=>{regionalPromise=null;regionalStatus.failed('Regional evidence could not load. Your technology markers are still available.');});
     }
     technologyRegions?.update(state);
   }
 }
+function inspectTechnologyClaim(claim) {
+  if(!claim){
+    state.technologyInspection='';
+    const camera=inspectionReturn?.camera||[state.camera[0],state.camera[1],Math.min(7,state.camera[2])];
+    if(inspectionReturn){Object.assign(state,inspectionReturn.layers);inspectionReturn=null;}
+    technologyRegions?.clear();$('#details').hidden=true;
+    map.setMaxZoom(7);map.jumpTo({center:camera.slice(0,2),zoom:camera[2]});update();return;
+  }
+  if(!state.technologyInspection)inspectionReturn={camera:[...state.camera],layers:Object.fromEntries(['polity','trade','britain','migration','cultures','events','religion','compareReligion','ranking'].map(k=>[k,state[k]]))};
+  state.technologyInspection=claim.id;
+  for(const key of ['polity','trade','britain','migration','cultures','events','religion','compareReligion','ranking'])state[key]=false;
+  technologyRegions.clear();$('#details').hidden=true;
+  if(!isDesktop()&&!$('#map-controls').hidden)$('#controls-toggle').click();
+  update();
+  const bounds=new maplibregl.LngLatBounds();
+  const collect=coordinates=>{if(typeof coordinates[0]==='number')bounds.extend(coordinates);else coordinates.forEach(collect);};
+  collect(claim.display_geometry.coordinates);
+  map.fitBounds(bounds,{padding:mapPadding('inspection',{timelineHeight:timelineHeight()}),maxZoom:11,duration:0});
+  $('#technology-inspection-exit').focus();
+}
+$('#technology-inspection-exit').onclick=()=>inspectTechnologyClaim(null);
 function clearTradeSelection(){pendingTrade=null;tradeLayer?.clear();}
 
 /**
@@ -166,13 +196,14 @@ function resetSelection({keep = [], stopTimeline = true, clearFocus = false} = {
   selectedID = '';
   selectedBritish = null;
   selectedTechnology = null;
+  selectedTechnologyReview = null;
   selectedMigration = null;
   if (clearFocus) {state.focus = ''; $('#clear-focus').hidden = true;}
 }
 
 /** Is anything open in the detail panel? */
 function detailsAreOpen() {
-  return hasOpenDetails({selectedID, selectedTechnology, selectedBritish, selectedMigration, ...selectionLayers()});
+  return hasOpenDetails({selectedID, selectedTechnology, selectedTechnologyReview, selectedBritish, selectedMigration, ...selectionLayers()});
 }
 function syncTrade(){
   $('#trade-toggle').checked=state.trade;$('#trade-explorer').hidden=!state.trade;
@@ -393,15 +424,17 @@ $('#britain-tour').onclick = () => {
   update();
 };
 $('#technology-package').onchange = event => {
-  state.technologyPackage = event.target.value; selectedTechnology = null; state.focus = ''; $('#clear-focus').hidden = true; $('#details').hidden = true; update();
+  state.technologyPackage = event.target.value; state.technologyCapability='all'; selectedTechnology = null; state.focus = ''; $('#clear-focus').hidden = true; $('#details').hidden = true; update();
 };
+$('#technology-capability').onchange=event=>{state.technologyCapability=event.target.value;resetSelection({clearFocus:true});update();};
+$('#technology-journey').onchange=event=>{state.technologyJourney=event.target.value;update();};
 function technologyDate(target, fit = false,unit='year') {
   if (!ready || !technologies || target === null) return;
   resetSelection({clearFocus:true});
   state.year=unit==='day'?dateParts(target).year:target;state.day=unit==='day'?target:null;state.technology=true;
   update();
   if(fit) {
-    const points=technologies.data.attestations.filter(a=>a.package===state.technologyPackage);
+    const points=technologies.data.attestations.filter(a=>a.package===state.technologyPackage&&matchesCapability(a,state.technologyCapability));
     const bounds=points.reduce((b,a)=>b.extend(a.coordinates),new maplibregl.LngLatBounds());
     map.fitBounds(bounds,{maxZoom:3,padding:mapPadding('evidence',{timelineHeight:timelineHeight()}),duration:0});
   }
@@ -413,7 +446,7 @@ function startTechnology() {
   state.polity=false;state.britain=false;state.migration=false;state.cultures=false;state.events=false;
   state.religion=false;state.compareReligion=false;state.ranking=false;
   $('#technology-explorer').open=true;
-  technologyDate(evidenceNavigation(technologies.data,state.year,state.technologyPackage).first,true);
+  technologyDate(evidenceNavigation(technologies.data,state.year,state.technologyPackage,null,state.technologyCapability).first,true);
   if(!isDesktop() && !$('#map-controls').hidden)$('#controls-toggle').click();
 }
 $('#technology-tour').onclick=startTechnology;
@@ -431,7 +464,7 @@ function fitTechnologyCoverage(record) {
 }
 $('#technology-coverage-next').onclick=()=>{
   if(!technologies)return;
-  const next=(technologies.data.coverage||[]).filter(c=>c.package===state.technologyPackage&&c.from_year>state.year).sort((a,b)=>a.from_year-b.from_year)[0];
+  const next=(technologies.data.coverage||[]).filter(c=>c.package===state.technologyPackage&&matchesCapability(c,state.technologyCapability)&&c.from_year>state.year).sort((a,b)=>a.from_year-b.from_year)[0];
   if(!next)return;
   state.technologyCoverage='model';state.polity=false;state.trade=false;
   technologyDate(next.from_year);
@@ -444,11 +477,11 @@ $('#technology-modern').onclick=()=>{
   fitTechnologyCoverage();
 };
 for(const direction of ['first','previous','next'])$('#technology-'+direction).onclick=()=>{
-  if(technologies){const nav=evidenceNavigation(technologies.data,state.year,state.technologyPackage,state.day);technologyDate(nav[direction],false,nav.unit);}
+  if(technologies){const nav=journeyNavigation(technologies.data,state);technologyDate(nav[direction],false,nav.unit);}
 };
 $('#technology-fit').onclick = () => {
   if (!technologies) return;
-  const points = visibleAttestations(technologies.data,state.year,state.technologyPackage,state.technologyMode,state.day);
+  const points = visibleAttestations(technologies.data,state.year,state.technologyPackage,state.technologyMode,state.day,state.technologyCapability);
   if (!points.length) return;
   const bounds = points.reduce((b,a) => b.extend(a.coordinates),new maplibregl.LngLatBounds());
   map.fitBounds(bounds,{maxZoom:4, padding: mapPadding('fit',{timelineHeight:timelineHeight(), detailsOpen: !$('#details').hidden}), duration:reducedMotion ? 0 : 650});
@@ -510,13 +543,15 @@ $('#share').onclick = async () => {
 $('#about-button').onclick = () => $('#about').showModal();
 $('#close-about').onclick = () => $('#about').close();
 window.addEventListener('hashchange', () => {
-  timeline.stop(); state = readState(); $('#polity-toggle').checked = state.polity;
+  const incoming = readState();
+  cancelState();
+  timeline.stop(); state = incoming; $('#polity-toggle').checked = state.polity;
   if(tradeLayer?.selected&&tradeLayer.selected.id!==state.tradeRoute){tradeLayer.clear();$('#details').hidden=true;}
   $('#technology-explorer').open=state.technology&&state.technologyPackage!=='all';
   if (technologies && state.technologyPackage !== 'all' && !technologies.packages.has(state.technologyPackage)) state.technologyPackage = 'all';
   if(migrations&&state.migrationStory!=='all'&&!migrations.data.records.some(r=>r.id===state.migrationStory))state.migrationStory='all';
   $('#clear-focus').hidden = !state.focus;
-  if (map) map.jumpTo({center:state.camera.slice(0,2), zoom:state.camera[2]});
+  if (map) {const camera=[...state.camera];map.setMaxZoom(state.technologyInspection?11:7);map.jumpTo({center:camera.slice(0,2), zoom:camera[2]});}
   update();
 });
 
@@ -533,7 +568,7 @@ async function init() {
   sources = sourceData; entities = entityData; store = new EraStore(manifest);
   if (!entities.some(e => e.id === state.focus)) state.focus = '';
   $('#clear-focus').hidden = !state.focus;
-  map = new maplibregl.Map({container:'map', center:state.camera.slice(0,2), zoom:state.camera[2], minZoom:0.5, maxZoom:7,
+  map = new maplibregl.Map({container:'map', center:state.camera.slice(0,2), zoom:state.camera[2], minZoom:0.5, maxZoom:state.technologyInspection?11:7,
     renderWorldCopies:false, attributionControl:false,
     style:{version:8, sources:{land:{type:'geojson', data:'data/land.geojson'}}, layers:[
       {id:'water', type:'background', paint:{'background-color':'#dce6e4'}},
@@ -547,7 +582,7 @@ async function init() {
     map.once('error', event => reject(event.error));
   });
   makeLayers(map);
-  technologies = new TechnologyLayer(map, technologyData, selectTechnology, () => {selectedTechnology = null;});
+  technologies = new TechnologyLayer(map, technologyData, selectTechnology, () => {selectedTechnology = null;selectedTechnologyReview = null;}, review => {resetSelection();selectedTechnologyReview=review;});
   britain = new BritainLayer(map,britainData,selectBritish,() => {selectedBritish = null;});
   migrations=new MigrationLayer(map,migrationData,selectMigration,()=>{selectedMigration=null;});
   eventLayer=new EventsLayer(map,eventData,(r,jump)=>{

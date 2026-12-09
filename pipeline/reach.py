@@ -1,11 +1,13 @@
 """Explicit exploratory footprints, not calibrated adoption probabilities."""
 from pyproj import CRS,Transformer
 from shapely import transform
-from shapely.geometry import Point,LineString,Polygon,box,mapping
+from shapely.geometry import Point,LineString,Polygon,box,mapping,MultiPoint
 from shapely.affinity import translate
 from shapely.ops import unary_union
 from pipeline.temporal import occurrence
 from pipeline.validate import require
+import json
+from pathlib import Path
 
 RADIUS_KM=100
 
@@ -39,28 +41,49 @@ def footprint(coordinates,land,radius_km=RADIUS_KM):
     return mapping(geometry)
 
 
-def build_reach(technology,land):
+def load_mechanisms():
+    return json.loads((Path(__file__).parent/'curated/technology-mechanisms.json').read_text(encoding='utf-8'))
+
+
+def build_reach(technology,land,rules=None):
+    rules=load_mechanisms() if rules is None else rules
     records={a['id']:a for a in technology['attestations']};claims=[]
-    for a in records.values():
-        area=footprint([a['coordinates']],land)
+    for rule in rules['local']:
+        require(rule['seed'] in records, f"Unknown reach seed {rule['seed']}")
+        a=records[rule['seed']];radius=rule.get('radius_km')
+        if rule.get('scope'):
+            require(rule['scope']['kind']=='market-endpoint-envelope','Unknown contact scope')
+            bounded=MultiPoint(rule['scope']['coordinates']).convex_hull.intersection(land)
+            require(bounded.geom_type in ('Polygon','MultiPolygon') and not bounded.is_empty,'Empty market endpoint envelope')
+            area=mapping(bounded)
+        else:
+            require(0<radius<=100 and rule['mechanism'], 'Invalid local contact rule')
+            area=footprint([a['coordinates']],land,radius)
         if area is None:continue
         claims.append({'id':f'local:{a["id"]}','technology':a['package'],'basis':'local reach scenario',
                        'evidence':a['id'],'effective_from':occurrence(a)['latest_exclusive']-1,
-                       'valid_to':None,'sources':a['sources'],'method':'local-distance-buffer-v1',
-                       'radius_km':RADIUS_KM,'display_geometry':area,
-                       'assumption':'A 100 km local-contact scenario around the evidence anchor, clipped to present-day land. This distance is a model parameter, not a measured historical reach. It does not account for valleys, mountains, borders, resource needs or differences between importing an object and making it.'})
-    for edge in technology['transmissions']:
+                       'valid_to':None,'sources':a['sources'],'method':'curated-contact-buffer-v2',
+                       'capabilities':a.get('capabilities',[]),'mechanism':rule['mechanism'],
+                       'radius_km':radius,'scope':rule.get('scope'),'display_geometry':area,
+                       'assumption':('Original schematic envelope between the cited mill supply regions, not a surveyed distribution boundary or a physical itinerary. No distance radius or transport speed is claimed. ' if rule.get('scope') else f"Selected {radius} km {rule['mechanism']} experiment. The source supports the seed activity, not this radius or uniform nearby adoption. ")+"Clipped to present-day land. Capabilities are restricted to the seed; object circulation never establishes local smelting. Retained history is not continuous use; inferred areas never become new seeds."})
+    edges={e['id']:e for e in technology['transmissions']}
+    for rule in rules['corridors']:
+        require(rule['transmission'] in edges, 'Unknown transmission rule')
+        edge=edges[rule['transmission']]
         # Intellectual endpoints do not establish that a traveller/technology passed between them.
-        if edge['kind']!='documented relocation':continue
+        require(edge['kind']=='documented relocation','Intellectual endpoints cannot seed a physical corridor')
         a,b=records[edge['origin']],records[edge['destination']]
-        area=footprint([a['coordinates'],b['coordinates']],land)
+        radius=rule['radius_km'];require(0<radius<=100,'Invalid corridor width')
+        area=footprint([a['coordinates'],b['coordinates']],land,radius)
         if area is None:continue
         claims.append({'id':f'corridor:{edge["id"]}','technology':edge['package'],'basis':'transmission corridor scenario',
                        'evidence':b['id'],'origin_evidence':a['id'],'transmission':edge['id'],
                        'effective_from':occurrence(b)['latest_exclusive']-1,'valid_to':None,
-                       'sources':edge['sources'],'method':'endpoint-corridor-v1','radius_km':RADIUS_KM,
+                       'sources':edge['sources'],'method':'curated-relocation-corridor-v2','radius_km':radius,
+                       'capabilities':sorted(set(a.get('capabilities',[]))&set(b.get('capabilities',[]))),
+                       'mechanism':rule['mechanism'],
                        'display_geometry':area,
-                       'assumption':'A hypothetical 100 km corridor around a connector between recorded relocation endpoints. The actual itinerary and stops are unknown. This indicates possible exposure in an exploratory scenario, not evidence of local adoption, workshops or permanent use. It appears only once the destination date is reached; no intermediate arrival dates or travel speeds are invented.'})
+                       'assumption':f'A hypothetical {radius} km corridor around a connector between recorded relocation endpoints. The actual itinerary and stops are unknown. This indicates possible exposure in an exploratory scenario, not evidence of local adoption, workshops or permanent use. It appears only once the destination date is reached; no intermediate arrival dates or travel speeds are invented.'})
     return claims
 
 
@@ -69,6 +92,8 @@ def build_trade_reach(technology,land,trades):
     for route in trades['routes']:
         for link in route.get('technology_models',[]):
             a=records[link['seed']];require(a['package']==link['technology'],f"Trade route {route.get('id')} links a seed from another package")
+            capabilities=link.get('capabilities',[])
+            require(capabilities and set(capabilities)<=set(a.get('capabilities',[])), 'Trade scenario must restrict seed capabilities')
             pieces=[footprint(s['coordinates'],land) for s in route['segments']]
             from shapely.geometry import shape
             area=unary_union([shape(g) for g in pieces if g])
@@ -77,6 +102,7 @@ def build_trade_reach(technology,land,trades):
             if start>=route['time']['to_day']:continue
             claims.append({'id':f'trade:{route["id"]}:{a["id"]}','technology':a['package'],
                            'basis':'trade-network scenario','evidence':a['id'],'trade_route':route['id'],
+                           'capabilities':capabilities,'mechanism':'exchange of paper; manufacture not inferred',
                            'effective_from':start,'valid_to':route['time']['to_day'],'radius_km':RADIUS_KM,
                            'sources':a['sources'],'source_refs':[trades['sources'][sid] for sid in route['sources']],
                            'display_geometry':mapping(area),'method':'cited-trade-network-buffer-v1',

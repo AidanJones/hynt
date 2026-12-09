@@ -42,9 +42,9 @@ export function bindTimeline(onYear, onIdle) {
   const speed = document.querySelector('#speed');
   let current = 117, selectedDay=null,calendar='gregorian',running = false, last = 0, accumulated = 0;
   const precision=document.querySelector('#time-precision'),dateInput=document.querySelector('#date-input'),calendarInput=document.querySelector('#date-calendar');
-  function onDay(day) {
+  function onDay(day,source='discrete') {
     const clipped=Math.max(yearBounds(MIN_YEAR)[0],Math.min(yearBounds(MAX_YEAR)[1]-1,day));
-    onYear(dateParts(clipped).year,clipped,calendar,'discrete');
+    onYear(dateParts(clipped).year,clipped,calendar,source);
   }
   precision.onchange=()=>{stop();if(precision.value==='day')onDay(dayNumber(current,1,1,calendar));else onYear(current,null,calendar,'discrete');};
   calendarInput.onchange=()=>{calendar=calendarInput.value;stop();if(selectedDay!==null)onDay(selectedDay);else onYear(current,null,calendar,'discrete');};
@@ -63,9 +63,9 @@ export function bindTimeline(onYear, onIdle) {
     tick.style.left = `${100 * sliderValue(year) / sliderValue(MAX_YEAR)}%`;
     ticks.append(tick);
   }
-  function stop() {
+  function stop({flush=true}={}) {
     running = false; play.textContent = '▶'; play.setAttribute('aria-label', 'Play timeline');
-    if(onIdle)onIdle();
+    if(flush&&onIdle)onIdle();
   }
   function frame(now) {
     if (!running) return;
@@ -73,12 +73,13 @@ export function bindTimeline(onYear, onIdle) {
     last = now;
     if (accumulated >= 1) {
       const delta = Math.floor(accumulated); accumulated -= delta;
-      if(selectedDay!==null)onDay(selectedDay+delta);else onYear(current<-3400 ? stepTimeline(current,delta) : stepYear(current, delta),null,calendar,'play');
+      if(selectedDay!==null)onDay(selectedDay+delta,'play');else onYear(current<-3400 ? stepTimeline(current,delta) : stepYear(current, delta),null,calendar,'play');
       if (selectedDay!==null?selectedDay>=yearBounds(MAX_YEAR)[1]-1:current>=MAX_YEAR) stop();
     }
     if (running) requestAnimationFrame(frame);
   }
-  slider.addEventListener('input', () => {stop(); onYear(sliderYear(slider.value),null,calendar,'scrub');});
+  slider.addEventListener('input', () => {stop({flush:false}); onYear(sliderYear(slider.value),null,calendar,'scrub');});
+  slider.addEventListener('change', () => {if(onIdle)onIdle();});
   input.addEventListener('change', () => {
     const year = parseYear(input.value);
     input.setCustomValidity(year === null ? 'Enter BCE/CE, BP (before 1950 CE), or ya (before 2026 CE), within 300,000 BP–2026 CE. No year zero.' : '');

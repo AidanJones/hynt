@@ -1,0 +1,805 @@
+{
+  "schema_version": 1,
+  "h3_version": "4.5.1",
+  "land_sha256": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
+  "scope": "Regional derived-grid experiment. Synthetic Welsh barrier/pass and illustrative transport costs; no historical spread accuracy or phone-hardware certification.",
+  "membership": "Conservative candidates then positive-area intersection; present-day land mask; source evidence unchanged. H3 candidate API is experimental and pinned.",
+  "geometry": "Both systems sample spherical edges and use the production display simplification of 0.01 degrees and 4-decimal rounding. Reported uncovered slivers measure the remaining geometric approximation.",
+  "cases": [
+    {
+      "id": "wales",
+      "note": "Synthetic north/south divide and pass, NOT imported Welsh terrain. Iron sites are provenance context; the probes are test locations, not new finds."
+    },
+    {
+      "id": "silk",
+      "note": "Aksu to Chuy route vertices, from the curated schematic network. Chinese paper evidence remains outside this window; it is NOT moved to a route stop. Route exposure is not adoption."
+    },
+    {
+      "id": "atlantic",
+      "note": "Harvard-area and London port-region test connection, not a reconstructed voyage. The 1650 boundary and weight are scenario parameters. Two local grids plus one explicit sea link; no full-ocean fine grid."
+    }
+  ],
+  "rows": [
+    {
+      "case": "wales",
+      "system": "s2",
+      "resolution": 6,
+      "cells": 7,
+      "mean_full_cell_km2": 16886.28,
+      "target_km2": 35307.86,
+      "overcoverage_km2": 40189.129,
+      "missing_target_km2": 1.896,
+      "geometry_gzip_bytes": 1388,
+      "members_gzip_bytes": 53,
+      "compact_logical_members": 7,
+      "compact_members_gzip_bytes": 46,
+      "graph_gzip_bytes": 191,
+      "directed_local_edges": 14,
+      "cost_km_equivalent": {
+        "local": 111.4,
+        "barrier": null,
+        "network": null
+      },
+      "query_median_ms": 0.0046,
+      "endpoint_collapsed": false,
+      "missing_probe_cells": 0,
+      "probe_distance_km": 57.985,
+      "source_point_memberships": {
+        "iron-llyn-fawr": true,
+        "iron-llyn-cerrig": true
+      },
+      "build_seconds": 0.0409,
+      "cover_build_seconds": 0.026,
+      "local_graph_build_seconds": 0.0025,
+      "payload": "wales-s2-6.json.gz",
+      "sha256": "475478425fa60f21af67e7eb50d0b071d0dfa97eac2dfe3921da53c77abc0fa2",
+      "corner_neighbour_comparison": {
+        "directed_edges": 8,
+        "graph_gzip_bytes": 138,
+        "cost_km_equivalent": null,
+        "query_median_ms": 0.0079
+      }
+    },
+    {
+      "case": "wales",
+      "system": "s2",
+      "resolution": 7,
+      "cells": 16,
+      "mean_full_cell_km2": 4283.02,
+      "target_km2": 35307.86,
+      "overcoverage_km2": 11678.836,
+      "missing_target_km2": 0.041,
+      "geometry_gzip_bytes": 1616,
+      "members_gzip_bytes": 82,
+      "compact_logical_members": 10,
+      "compact_members_gzip_bytes": 60,
+      "graph_gzip_bytes": 421,
+      "directed_local_edges": 40,
+      "cost_km_equivalent": {
+        "local": 55.954,
+        "barrier": null,
+        "network": null
+      },
+      "query_median_ms": 0.0156,
+      "endpoint_collapsed": false,
+      "missing_probe_cells": 0,
+      "probe_distance_km": 57.985,
+      "source_point_memberships": {
+        "iron-llyn-fawr": true,
+        "iron-llyn-cerrig": true
+      },
+      "build_seconds": 0.0781,
+      "cover_build_seconds": 0.0552,
+      "local_graph_build_seconds": 0.0041,
+      "payload": "wales-s2-7.json.gz",
+      "sha256": "eccfde6eb22bf889a44377c0eb0b73deee0e6820526d58ae08ecf2d9938cf2bd",
+      "corner_neighbour_comparison": {
+        "directed_edges": 52,
+        "graph_gzip_bytes": 515,
+        "cost_km_equivalent": null,
+        "query_median_ms": 0.0442
+      }
+    },
+    {
+      "case": "wales",
+      "system": "s2",
+      "resolution": 8,
+      "cells": 49,
+      "mean_full_cell_km2": 1069.52,
+      "target_km2": 35307.86,
+      "overcoverage_km2": 5434.189,
+      "missing_target_km2": 0.0,
+      "geometry_gzip_bytes": 2500,
+      "members_gzip_bytes": 146,
+      "compact_logical_members": 19,
+      "compact_members_gzip_bytes": 85,
+      "graph_gzip_bytes": 1517,
+      "directed_local_edges": 160,
+      "cost_km_equivalent": {
+        "local": 93.91,
+        "barrier": 170.325,
+        "network": 170.325
+      },
+      "query_median_ms": 0.1462,
+      "endpoint_collapsed": false,
+      "missing_probe_cells": 0,
+      "probe_distance_km": 57.985,
+      "source_point_memberships": {
+        "iron-llyn-fawr": true,
+        "iron-llyn-cerrig": true
+      },
+      "build_seconds": 0.2681,
+      "cover_build_seconds": 0.1603,
+      "local_graph_build_seconds": 0.0233,
+      "payload": "wales-s2-8.json.gz",
+      "sha256": "15445ccee21583a23d791d2ff5e8f060d406769bb145fea6104e9f3adc16513c",
+      "corner_neighbour_comparison": {
+        "directed_edges": 260,
+        "graph_gzip_bytes": 2314,
+        "cost_km_equivalent": 132.5367905603194,
+        "query_median_ms": 0.2398
+      }
+    },
+    {
+      "case": "wales",
+      "system": "s2",
+      "resolution": 9,
+      "cells": 165,
+      "mean_full_cell_km2": 267.11,
+      "target_km2": 35307.86,
+      "overcoverage_km2": 3653.344,
+      "missing_target_km2": 0.0,
+      "geometry_gzip_bytes": 5393,
+      "members_gzip_bytes": 385,
+      "compact_logical_members": 45,
+      "compact_members_gzip_bytes": 135,
+      "graph_gzip_bytes": 5433,
+      "directed_local_edges": 586,
+      "cost_km_equivalent": {
+        "local": 75.128,
+        "barrier": 151.321,
+        "network": 151.321
+      },
+      "query_median_ms": 0.5581,
+      "endpoint_collapsed": false,
+      "missing_probe_cells": 0,
+      "probe_distance_km": 57.985,
+      "source_point_memberships": {
+        "iron-llyn-fawr": true,
+        "iron-llyn-cerrig": true
+      },
+      "build_seconds": 0.8808,
+      "cover_build_seconds": 0.5922,
+      "local_graph_build_seconds": 0.0634,
+      "payload": "wales-s2-9.json.gz",
+      "sha256": "2a44a07601b9c6c0db3747b0a0265dc3b50128f4665265de5230e7db15e0a9e7",
+      "corner_neighbour_comparison": {
+        "directed_edges": 1064,
+        "graph_gzip_bytes": 9420,
+        "cost_km_equivalent": 113.55465430273561,
+        "query_median_ms": 0.7276
+      }
+    },
+    {
+      "case": "wales",
+      "system": "h3",
+      "resolution": 3,
+      "cells": 9,
+      "mean_full_cell_km2": 11498.17,
+      "target_km2": 35307.86,
+      "overcoverage_km2": 27660.418,
+      "missing_target_km2": 2.274,
+      "geometry_gzip_bytes": 1514,
+      "members_gzip_bytes": 67,
+      "compact_logical_members": 9,
+      "compact_members_gzip_bytes": 61,
+      "graph_gzip_bytes": 318,
+      "directed_local_edges": 28,
+      "cost_km_equivalent": {
+        "local": null,
+        "barrier": null,
+        "network": null
+      },
+      "query_median_ms": 0.0009,
+      "endpoint_collapsed": true,
+      "missing_probe_cells": 0,
+      "probe_distance_km": 57.985,
+      "source_point_memberships": {
+        "iron-llyn-fawr": true,
+        "iron-llyn-cerrig": true
+      },
+      "build_seconds": 0.0395,
+      "cover_build_seconds": 0.0234,
+      "local_graph_build_seconds": 0.0021,
+      "payload": "wales-h3-3.json.gz",
+      "sha256": "9b9ef11a09e597e49f7f9fdd666c05851e791dbe0bbca6f1f8695be5a4d66dd8",
+      "centroid_fill_missing_km2": 10987.801
+    },
+    {
+      "case": "wales",
+      "system": "h3",
+      "resolution": 4,
+      "cells": 36,
+      "mean_full_cell_km2": 1634.12,
+      "target_km2": 35307.86,
+      "overcoverage_km2": 10655.161,
+      "missing_target_km2": 0.0,
+      "geometry_gzip_bytes": 2520,
+      "members_gzip_bytes": 136,
+      "compact_logical_members": 30,
+      "compact_members_gzip_bytes": 115,
+      "graph_gzip_bytes": 1456,
+      "directed_local_edges": 152,
+      "cost_km_equivalent": {
+        "local": 84.504,
+        "barrier": 173.129,
+        "network": 173.129
+      },
+      "query_median_ms": 0.0961,
+      "endpoint_collapsed": false,
+      "missing_probe_cells": 0,
+      "probe_distance_km": 57.985,
+      "source_point_memberships": {
+        "iron-llyn-fawr": true,
+        "iron-llyn-cerrig": true
+      },
+      "build_seconds": 0.1516,
+      "cover_build_seconds": 0.0722,
+      "local_graph_build_seconds": 0.013,
+      "payload": "wales-h3-4.json.gz",
+      "sha256": "7b4819c0da275c643b592e8a98bf48f36e0d5860383013b8fb9a83316659bd37",
+      "centroid_fill_missing_km2": 3151.843
+    },
+    {
+      "case": "wales",
+      "system": "h3",
+      "resolution": 5,
+      "cells": 189,
+      "mean_full_cell_km2": 233.47,
+      "target_km2": 35307.86,
+      "overcoverage_km2": 4042.001,
+      "missing_target_km2": 0.0,
+      "geometry_gzip_bytes": 7996,
+      "members_gzip_bytes": 494,
+      "compact_logical_members": 63,
+      "compact_members_gzip_bytes": 188,
+      "graph_gzip_bytes": 9212,
+      "directed_local_edges": 994,
+      "cost_km_equivalent": {
+        "local": 64.521,
+        "barrier": 115.738,
+        "network": 115.738
+      },
+      "query_median_ms": 0.5816,
+      "endpoint_collapsed": false,
+      "missing_probe_cells": 0,
+      "probe_distance_km": 57.985,
+      "source_point_memberships": {
+        "iron-llyn-fawr": true,
+        "iron-llyn-cerrig": true
+      },
+      "build_seconds": 0.8457,
+      "cover_build_seconds": 0.3388,
+      "local_graph_build_seconds": 0.0762,
+      "payload": "wales-h3-5.json.gz",
+      "sha256": "67c52128425185aea8422623a317a802217e12c7a0295c4bb6ccb6339b3bdd74",
+      "centroid_fill_missing_km2": 1943.545
+    },
+    {
+      "case": "silk",
+      "system": "s2",
+      "resolution": 6,
+      "cells": 33,
+      "mean_full_cell_km2": 16534.8,
+      "target_km2": 368023.93,
+      "overcoverage_km2": 177624.344,
+      "missing_target_km2": 0.0,
+      "geometry_gzip_bytes": 1789,
+      "members_gzip_bytes": 110,
+      "compact_logical_members": 3,
+      "compact_members_gzip_bytes": 37,
+      "graph_gzip_bytes": 1015,
+      "directed_local_edges": 106,
+      "cost_km_equivalent": {
+        "local": 755.296,
+        "barrier": 755.296,
+        "network": 126.506
+      },
+      "query_median_ms": 0.0239,
+      "endpoint_collapsed": false,
+      "missing_probe_cells": 0,
+      "probe_distance_km": 506.022,
+      "source_point_memberships": {
+        "paper-china-report": false
+      },
+      "build_seconds": 0.154,
+      "cover_build_seconds": 0.1061,
+      "local_graph_build_seconds": 0.0127,
+      "payload": "silk-s2-6.json.gz",
+      "sha256": "25ae77c82c3065b4eee0cb56d50a33757be3642ff5576626d6cdd9ce43b84f4f",
+      "corner_neighbour_comparison": {
+        "directed_edges": 192,
+        "graph_gzip_bytes": 1664,
+        "cost_km_equivalent": 126.50554898448357,
+        "query_median_ms": 0.0375
+      }
+    },
+    {
+      "case": "silk",
+      "system": "s2",
+      "resolution": 7,
+      "cells": 112,
+      "mean_full_cell_km2": 4152.42,
+      "target_km2": 368023.93,
+      "overcoverage_km2": 97046.851,
+      "missing_target_km2": 0.0,
+      "geometry_gzip_bytes": 3655,
+      "members_gzip_bytes": 266,
+      "compact_logical_members": 34,
+      "compact_members_gzip_bytes": 113,
+      "graph_gzip_bytes": 3662,
+      "directed_local_edges": 400,
+      "cost_km_equivalent": {
+        "local": 757.183,
+        "barrier": 757.183,
+        "network": 126.506
+      },
+      "query_median_ms": 0.046,
+      "endpoint_collapsed": false,
+      "missing_probe_cells": 0,
+      "probe_distance_km": 506.022,
+      "source_point_memberships": {
+        "paper-china-report": false
+      },
+      "build_seconds": 0.6723,
+      "cover_build_seconds": 0.3742,
+      "local_graph_build_seconds": 0.1093,
+      "payload": "silk-s2-7.json.gz",
+      "sha256": "27fddd28d3d7cbdd753e4cd92c9fad0dea8ac6c67e37e6f4470a86afb6a600df",
+      "corner_neighbour_comparison": {
+        "directed_edges": 762,
+        "graph_gzip_bytes": 6585,
+        "cost_km_equivalent": 126.50554898448357,
+        "query_median_ms": 0.1062
+      }
+    },
+    {
+      "case": "silk",
+      "system": "s2",
+      "resolution": 8,
+      "cells": 403,
+      "mean_full_cell_km2": 1035.34,
+      "target_km2": 368023.93,
+      "overcoverage_km2": 49216.672,
+      "missing_target_km2": 0.0,
+      "geometry_gzip_bytes": 10196,
+      "members_gzip_bytes": 865,
+      "compact_logical_members": 88,
+      "compact_members_gzip_bytes": 215,
+      "graph_gzip_bytes": 13911,
+      "directed_local_edges": 1520,
+      "cost_km_equivalent": {
+        "local": 729.108,
+        "barrier": 729.108,
+        "network": 126.506
+      },
+      "query_median_ms": 0.1106,
+      "endpoint_collapsed": false,
+      "missing_probe_cells": 0,
+      "probe_distance_km": 506.022,
+      "source_point_memberships": {
+        "paper-china-report": false
+      },
+      "build_seconds": 2.2946,
+      "cover_build_seconds": 1.6926,
+      "local_graph_build_seconds": 0.2122,
+      "payload": "silk-s2-8.json.gz",
+      "sha256": "b8c12f69d9c89109156e4f7110c8a21399ec202c8c4a42a8959f2bcc761eeb11",
+      "corner_neighbour_comparison": {
+        "directed_edges": 2964,
+        "graph_gzip_bytes": 25810,
+        "cost_km_equivalent": 126.50554898448357,
+        "query_median_ms": 0.2541
+      }
+    },
+    {
+      "case": "silk",
+      "system": "s2",
+      "resolution": 9,
+      "cells": 1517,
+      "mean_full_cell_km2": 259.07,
+      "target_km2": 368023.93,
+      "overcoverage_km2": 24977.79,
+      "missing_target_km2": 0.0,
+      "geometry_gzip_bytes": 34151,
+      "members_gzip_bytes": 3521,
+      "compact_logical_members": 185,
+      "compact_members_gzip_bytes": 428,
+      "graph_gzip_bytes": 53617,
+      "directed_local_edges": 5890,
+      "cost_km_equivalent": {
+        "local": 712.818,
+        "barrier": 712.818,
+        "network": 126.506
+      },
+      "query_median_ms": 0.5697,
+      "endpoint_collapsed": false,
+      "missing_probe_cells": 0,
+      "probe_distance_km": 506.022,
+      "source_point_memberships": {
+        "paper-china-report": false
+      },
+      "build_seconds": 4.3507,
+      "cover_build_seconds": 2.9252,
+      "local_graph_build_seconds": 0.3659,
+      "payload": "silk-s2-9.json.gz",
+      "sha256": "9367f406d4c9d654a5fef2a6db5013b97eb589734008dbccc3e5f4ba5898e4c0",
+      "corner_neighbour_comparison": {
+        "directed_edges": 11628,
+        "graph_gzip_bytes": 103230,
+        "cost_km_equivalent": 126.50554898448357,
+        "query_median_ms": 1.2278
+      }
+    },
+    {
+      "case": "silk",
+      "system": "h3",
+      "resolution": 3,
+      "cells": 37,
+      "mean_full_cell_km2": 14600.42,
+      "target_km2": 368023.93,
+      "overcoverage_km2": 172191.459,
+      "missing_target_km2": 0.0,
+      "geometry_gzip_bytes": 2513,
+      "members_gzip_bytes": 139,
+      "compact_logical_members": 25,
+      "compact_members_gzip_bytes": 108,
+      "graph_gzip_bytes": 1551,
+      "directed_local_edges": 172,
+      "cost_km_equivalent": {
+        "local": 651.413,
+        "barrier": 651.413,
+        "network": 126.506
+      },
+      "query_median_ms": 0.0088,
+      "endpoint_collapsed": false,
+      "missing_probe_cells": 0,
+      "probe_distance_km": 506.022,
+      "source_point_memberships": {
+        "paper-china-report": false
+      },
+      "build_seconds": 0.1014,
+      "cover_build_seconds": 0.0406,
+      "local_graph_build_seconds": 0.0091,
+      "payload": "silk-h3-3.json.gz",
+      "sha256": "d53b037ac631daafe287e459b97456fd014b3e0d32e6238599da1960007fa827",
+      "centroid_fill_missing_km2": 32823.2
+    },
+    {
+      "case": "silk",
+      "system": "h3",
+      "resolution": 4,
+      "cells": 208,
+      "mean_full_cell_km2": 2089.67,
+      "target_km2": 368023.93,
+      "overcoverage_km2": 66628.24,
+      "missing_target_km2": 0.0,
+      "geometry_gzip_bytes": 8992,
+      "members_gzip_bytes": 543,
+      "compact_logical_members": 82,
+      "compact_members_gzip_bytes": 230,
+      "graph_gzip_bytes": 10123,
+      "directed_local_edges": 1132,
+      "cost_km_equivalent": {
+        "local": 541.916,
+        "barrier": 541.916,
+        "network": 126.506
+      },
+      "query_median_ms": 0.057,
+      "endpoint_collapsed": false,
+      "missing_probe_cells": 0,
+      "probe_distance_km": 506.022,
+      "source_point_memberships": {
+        "paper-china-report": false
+      },
+      "build_seconds": 0.4877,
+      "cover_build_seconds": 0.2803,
+      "local_graph_build_seconds": 0.0392,
+      "payload": "silk-h3-4.json.gz",
+      "sha256": "36e4b2f0a3ef03c259abbd4727d9653d35b336fc9230ea92835c95fca3171cc1",
+      "centroid_fill_missing_km2": 9887.977
+    },
+    {
+      "case": "silk",
+      "system": "h3",
+      "resolution": 5,
+      "cells": 1320,
+      "mean_full_cell_km2": 298.49,
+      "target_km2": 368023.93,
+      "overcoverage_km2": 25981.152,
+      "missing_target_km2": 0.0,
+      "geometry_gzip_bytes": 48984,
+      "members_gzip_bytes": 3424,
+      "compact_logical_members": 204,
+      "compact_members_gzip_bytes": 497,
+      "graph_gzip_bytes": 68024,
+      "directed_local_edges": 7606,
+      "cost_km_equivalent": {
+        "local": 577.112,
+        "barrier": 577.112,
+        "network": 126.506
+      },
+      "query_median_ms": 0.7045,
+      "endpoint_collapsed": false,
+      "missing_probe_cells": 0,
+      "probe_distance_km": 506.022,
+      "source_point_memberships": {
+        "paper-china-report": false
+      },
+      "build_seconds": 3.3404,
+      "cover_build_seconds": 1.2714,
+      "local_graph_build_seconds": 0.3134,
+      "payload": "silk-h3-5.json.gz",
+      "sha256": "551ba568e8ef41d1fca1bca3a62de8aba61a04ce03b3bf5f61cf14f82d693b56",
+      "centroid_fill_missing_km2": 5414.695
+    },
+    {
+      "case": "atlantic",
+      "system": "s2",
+      "resolution": 6,
+      "cells": 11,
+      "mean_full_cell_km2": 16455.2,
+      "target_km2": 50175.44,
+      "overcoverage_km2": 63697.16,
+      "missing_target_km2": 1.258,
+      "geometry_gzip_bytes": 1483,
+      "members_gzip_bytes": 68,
+      "compact_logical_members": 8,
+      "compact_members_gzip_bytes": 54,
+      "graph_gzip_bytes": 230,
+      "directed_local_edges": 18,
+      "cost_km_equivalent": {
+        "local": null,
+        "barrier": null,
+        "network": 1320.572
+      },
+      "query_median_ms": 0.0107,
+      "endpoint_collapsed": false,
+      "missing_probe_cells": 0,
+      "probe_distance_km": 5282.288,
+      "source_point_memberships": {
+        "math-harvard-colonial": true
+      },
+      "build_seconds": 0.0506,
+      "cover_build_seconds": 0.0356,
+      "local_graph_build_seconds": 0.0023,
+      "payload": "atlantic-s2-6.json.gz",
+      "sha256": "787a93e19174309844d4d82ae46fa69268dfb733a7c3a5c2f89e7cdc66143d63",
+      "corner_neighbour_comparison": {
+        "directed_edges": 26,
+        "graph_gzip_bytes": 285,
+        "cost_km_equivalent": 1320.5720516919653,
+        "query_median_ms": 0.0181
+      }
+    },
+    {
+      "case": "atlantic",
+      "system": "s2",
+      "resolution": 7,
+      "cells": 27,
+      "mean_full_cell_km2": 4117.51,
+      "target_km2": 50175.44,
+      "overcoverage_km2": 37389.725,
+      "missing_target_km2": 1.714,
+      "geometry_gzip_bytes": 1850,
+      "members_gzip_bytes": 102,
+      "compact_logical_members": 15,
+      "compact_members_gzip_bytes": 77,
+      "graph_gzip_bytes": 660,
+      "directed_local_edges": 68,
+      "cost_km_equivalent": {
+        "local": null,
+        "barrier": null,
+        "network": 1320.572
+      },
+      "query_median_ms": 0.0253,
+      "endpoint_collapsed": false,
+      "missing_probe_cells": 0,
+      "probe_distance_km": 5282.288,
+      "source_point_memberships": {
+        "math-harvard-colonial": true
+      },
+      "build_seconds": 0.1074,
+      "cover_build_seconds": 0.0772,
+      "local_graph_build_seconds": 0.0065,
+      "payload": "atlantic-s2-7.json.gz",
+      "sha256": "0da91ad3dc4793edd508e9c1016a262710a99db54e130bc689e2d377ef635f5d",
+      "corner_neighbour_comparison": {
+        "directed_edges": 118,
+        "graph_gzip_bytes": 1017,
+        "cost_km_equivalent": 1320.5720516919653,
+        "query_median_ms": 0.0369
+      }
+    },
+    {
+      "case": "atlantic",
+      "system": "s2",
+      "resolution": 8,
+      "cells": 79,
+      "mean_full_cell_km2": 1027.72,
+      "target_km2": 50175.44,
+      "overcoverage_km2": 15443.035,
+      "missing_target_km2": 1.807,
+      "geometry_gzip_bytes": 3087,
+      "members_gzip_bytes": 202,
+      "compact_logical_members": 40,
+      "compact_members_gzip_bytes": 122,
+      "graph_gzip_bytes": 2173,
+      "directed_local_edges": 248,
+      "cost_km_equivalent": {
+        "local": null,
+        "barrier": null,
+        "network": 1320.572
+      },
+      "query_median_ms": 0.0893,
+      "endpoint_collapsed": false,
+      "missing_probe_cells": 0,
+      "probe_distance_km": 5282.288,
+      "source_point_memberships": {
+        "math-harvard-colonial": true
+      },
+      "build_seconds": 0.5441,
+      "cover_build_seconds": 0.3994,
+      "local_graph_build_seconds": 0.0502,
+      "payload": "atlantic-s2-8.json.gz",
+      "sha256": "3b6d1fbaab7dfa5b5ee54511f2c284f19b6bc4905c807fee7b8fd6a4d2a8df7b",
+      "corner_neighbour_comparison": {
+        "directed_edges": 456,
+        "graph_gzip_bytes": 3703,
+        "cost_km_equivalent": 1320.5720516919653,
+        "query_median_ms": 0.1328
+      }
+    },
+    {
+      "case": "atlantic",
+      "system": "s2",
+      "resolution": 9,
+      "cells": 254,
+      "mean_full_cell_km2": 255.72,
+      "target_km2": 50175.44,
+      "overcoverage_km2": 6832.595,
+      "missing_target_km2": 0.0,
+      "geometry_gzip_bytes": 7076,
+      "members_gzip_bytes": 564,
+      "compact_logical_members": 89,
+      "compact_members_gzip_bytes": 217,
+      "graph_gzip_bytes": 7498,
+      "directed_local_edges": 894,
+      "cost_km_equivalent": {
+        "local": null,
+        "barrier": null,
+        "network": 1320.572
+      },
+      "query_median_ms": 0.2672,
+      "endpoint_collapsed": false,
+      "missing_probe_cells": 0,
+      "probe_distance_km": 5282.288,
+      "source_point_memberships": {
+        "math-harvard-colonial": true
+      },
+      "build_seconds": 1.1339,
+      "cover_build_seconds": 0.88,
+      "local_graph_build_seconds": 0.0804,
+      "payload": "atlantic-s2-9.json.gz",
+      "sha256": "71fd7ac97bfea3adb694c61923dee5cc114376a617378a44c0c6a98b977e8eaf",
+      "corner_neighbour_comparison": {
+        "directed_edges": 1708,
+        "graph_gzip_bytes": 13673,
+        "cost_km_equivalent": 1320.5720516919653,
+        "query_median_ms": 0.4972
+      }
+    },
+    {
+      "case": "atlantic",
+      "system": "h3",
+      "resolution": 3,
+      "cells": 15,
+      "mean_full_cell_km2": 11678.37,
+      "target_km2": 50175.44,
+      "overcoverage_km2": 51361.338,
+      "missing_target_km2": 0.0,
+      "geometry_gzip_bytes": 1812,
+      "members_gzip_bytes": 88,
+      "compact_logical_members": 15,
+      "compact_members_gzip_bytes": 82,
+      "graph_gzip_bytes": 415,
+      "directed_local_edges": 38,
+      "cost_km_equivalent": {
+        "local": null,
+        "barrier": null,
+        "network": 1320.572
+      },
+      "query_median_ms": 0.0173,
+      "endpoint_collapsed": false,
+      "missing_probe_cells": 0,
+      "probe_distance_km": 5282.288,
+      "source_point_memberships": {
+        "math-harvard-colonial": true
+      },
+      "build_seconds": 0.0523,
+      "cover_build_seconds": 0.0311,
+      "local_graph_build_seconds": 0.0036,
+      "payload": "atlantic-h3-3.json.gz",
+      "sha256": "4a14e6d071541296e868f54a2226add7d9215840cb4671695a090c942dd8b372",
+      "centroid_fill_missing_km2": 14249.515
+    },
+    {
+      "case": "atlantic",
+      "system": "h3",
+      "resolution": 4,
+      "cells": 54,
+      "mean_full_cell_km2": 1681.43,
+      "target_km2": 50175.44,
+      "overcoverage_km2": 18635.759,
+      "missing_target_km2": 0.0,
+      "geometry_gzip_bytes": 3196,
+      "members_gzip_bytes": 178,
+      "compact_logical_members": 36,
+      "compact_members_gzip_bytes": 137,
+      "graph_gzip_bytes": 2145,
+      "directed_local_edges": 228,
+      "cost_km_equivalent": {
+        "local": null,
+        "barrier": null,
+        "network": 1320.572
+      },
+      "query_median_ms": 0.0506,
+      "endpoint_collapsed": false,
+      "missing_probe_cells": 0,
+      "probe_distance_km": 5282.288,
+      "source_point_memberships": {
+        "math-harvard-colonial": true
+      },
+      "build_seconds": 0.1278,
+      "cover_build_seconds": 0.0707,
+      "local_graph_build_seconds": 0.0114,
+      "payload": "atlantic-h3-4.json.gz",
+      "sha256": "67ed242f0d9411afef02d9b2a6cbf2b7d080109f996e2ec766dbafc88a0b1110",
+      "centroid_fill_missing_km2": 6586.416
+    },
+    {
+      "case": "atlantic",
+      "system": "h3",
+      "resolution": 5,
+      "cells": 270,
+      "mean_full_cell_km2": 239.41,
+      "target_km2": 50175.44,
+      "overcoverage_km2": 7222.088,
+      "missing_target_km2": 0.0,
+      "geometry_gzip_bytes": 10714,
+      "members_gzip_bytes": 669,
+      "compact_logical_members": 144,
+      "compact_members_gzip_bytes": 358,
+      "graph_gzip_bytes": 12854,
+      "directed_local_edges": 1400,
+      "cost_km_equivalent": {
+        "local": null,
+        "barrier": null,
+        "network": 1320.572
+      },
+      "query_median_ms": 0.5972,
+      "endpoint_collapsed": false,
+      "missing_probe_cells": 0,
+      "probe_distance_km": 5282.288,
+      "source_point_memberships": {
+        "math-harvard-colonial": true
+      },
+      "build_seconds": 0.9499,
+      "cover_build_seconds": 0.3852,
+      "local_graph_build_seconds": 0.1445,
+      "payload": "atlantic-h3-5.json.gz",
+      "sha256": "46e174cd2420d8197e57a5fe48bd88a5ba936f13a2f89f5e5c4bfa47eb67eb41",
+      "centroid_fill_missing_km2": 2155.544
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 <!-- GENERATED — do not edit -->
 <!-- FIGURES: current as of data revision 5f433377139a6eeaeacbdc894b70f8805b72c8b5; regenerate with `python -m pipeline.report_figures --write` -->
-> **Figures current as of `5f43337`** — Sparse spread claims: 114 · Shared cell sets: 74 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14349116 · Technology packages: 7 · Technology attestations: 35 · Polity entities: 1444 · Polity shapes: 13412
+> **Figures current as of `5f43337`** — Sparse spread claims: 184 · Shared cell sets: 139 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14697189 · Technology packages: 7 · Technology attestations: 62 · Polity entities: 1444 · Polity shapes: 13412
 
 # Build report — milestone 1
 
@@ -53,5 +53,3 @@ Separate curated evidence is documented in [technology-report.md](technology-rep
 - Entity reconciliation uses QID then exact source-name hash; QID aliases and inconsistent identities need review.
 - Contested overlaps and same-entity interval overlaps are preserved; click lists candidates. The sampled spatial/region-by-era audit and searchable review queue are available; exhaustive historical border adjudication remains outstanding. See audit-report.md and source-review-report.md.
 - Performance budgets and expert historical acceptance are not certified by data validation. See verification.md for measured checks.
-
-Identity refresh: 353 records have cited exact-match identity decisions; 1444 entity keys. Geometry and source date ranges are unchanged. See source-review-report.md.

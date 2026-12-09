@@ -83,6 +83,10 @@
       <summary>Explore technology packages</summary>
       <label for="technology-package">Follow a technology package</label>
       <select id="technology-package"><option value="all">All technology packages</option></select>
+      <label for="technology-capability">Show a component</label>
+      <select id="technology-capability"><option value="all">All components</option></select>
+      <label for="technology-journey">Journey dates</label>
+      <select id="technology-journey"><option value="milestones">Evidence and regional milestones</option><option value="evidence">Evidence dates only</option></select>
       <button id="technology-start" class="quiet">Start at first selected evidence ↗</button>
       <p>Follow writing, ironworking, mathematics and more using the evidence-date buttons above the timeline. This is a small sourced selection, not a complete map of invention or adoption. Separate inventions are not automatically connected.</p>
       <label for="technology-mode">Evidence display</label>
@@ -91,19 +95,21 @@
       <select id="technology-coverage"><option value="model">Inferred reach · default</option><option value="polity">Polity assumptions only</option><option value="evidence">Evidence only</option><option value="off">Hide regional coverage</option></select>
       <p id="technology-regional-hint">Choose one package to see its regional coverage.</p>
       <div id="technology-regional-controls" hidden>
-        <p class="technology-key">Green: evidence cells. Blue: regional availability assumptions, including historical maths traditions. Ochre hatching: polity assumptions. Teal: possible nearby reach. Purple: hypothetical relocation corridor. Click for sources and assumptions. Blank means a gap in this selection.</p>
-        <p>Nearby reach uses an illustrative 100 km radius. Corridors connect documented relocation endpoints; their paths and intermediate adoption are hypothetical. These are not calibrated probabilities or valley-aware reconstructions.</p>
-        <p>Map cells use a hierarchical S2 grid, with shared geometry loaded by region. Present-day land is a display mask. Polity overlap can mark a whole cell; this is an explicit hypothesis, not proof of use everywhere.</p>
+        <p class="technology-key">Green: evidence cells. Blue: sourced regional coverage or availability assumptions. Ochre hatching: polity assumptions. Teal: possible contact. Purple: hypothetical relocation corridor. Click for sources, components and assumptions. Blank means a gap in this selection.</p>
+        <p>Contact scenarios use source-specific bounds and parameters. The two catchment pilots follow present-day drainage links; river lines show current geography. Relocation paths and intermediate adoption remain hypotheses. These are not calibrated probabilities or reconstructions of ancient waterways.</p>
+        <p>Map chunks use present-day land as an approximate display mask. Polity overlap can mark a whole chunk; this is an explicit hypothesis, not proof of use everywhere.</p>
         <div id="technology-region-count" role="status"></div>
         <details><summary>Possible reach & supporting evidence</summary><div id="technology-reach-list"></div></details>
         <button id="technology-regional-retry" hidden>Retry regional evidence</button>
-        <details><summary>Map-cell evidence & research gaps</summary>
+        <details id="technology-cell-research"><summary>Map-cell evidence & research gaps</summary>
           <label for="technology-area">Find map cells</label><input id="technology-area" type="search" placeholder="Europe, South Asia, 50°N…">
           <label for="technology-research">Show map cells</label><select id="technology-research"><option value="all">All chunks</option><option value="direct">Selected evidence</option><option value="regional">Regional coverage</option><option value="inferred">Polity assumption only</option><option value="unknown">Research gaps</option></select>
           <div id="technology-region-list"></div><button id="technology-more" class="quiet">Show more map cells</button>
         </details>
       </div>
       <p id="technology-summary"></p><div id="technology-components" class="technology-components"></div>
+      <details id="technology-evidence-reviews" hidden></details>
+      <details id="technology-mechanism-research" hidden><summary>Research behind spread assumptions</summary><div id="technology-mechanism-cases"></div></details>
       <p class="technology-key">Hollow icon: within a date window.<br>Dashed line: cited connection, schematic route.<br>Icons are evidence; optional polity coverage is a separate assumption.</p>
       <div id="technology-count" role="status"></div>
       <button id="technology-fit" class="quiet">Fit recorded places to map ↗</button>
@@ -146,7 +152,7 @@
     </details>
     <button id="clear-focus" class="quiet" hidden>Clear entity focus ×</button>
   </aside>
-  <section class="map-caption" aria-label="Map caveat"><span class="hatch"></span><span id="map-caption-text">Uncoloured land = no data in this layer.<br>Boundaries are approximate. Confidence is not assessed.</span></section>
+  <section class="map-caption" aria-label="Map caveat"><span class="hatch"></span><span id="map-caption-text">Uncoloured land = no data in this layer.<br>Boundaries are approximate. Confidence is not assessed.</span><button id="technology-inspection-exit" class="quiet" hidden>Exit local view</button></section>
   <div id="status" class="status" role="status" aria-live="polite">Loading the historical record…</div><button id="retry" class="retry" hidden>Retry loading</button>
   <aside id="details" class="details card" aria-label="Selected historical evidence" hidden></aside>
   <section class="timeline card" aria-label="Historical timeline">

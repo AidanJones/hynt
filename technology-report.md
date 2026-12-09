@@ -1,15 +1,15 @@
 # Technology and knowledge layer
 
 <!-- FIGURES: current as of data revision 5f433377139a6eeaeacbdc894b70f8805b72c8b5; regenerate with `python -m pipeline.report_figures --write` -->
-> **Figures current as of `5f43337`** — Sparse spread claims: 114 · Shared cell sets: 74 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14349116 · Technology packages: 7 · Technology attestations: 35 · Polity entities: 1444 · Polity shapes: 13412
+> **Figures current as of `5f43337`** — Sparse spread claims: 184 · Shared cell sets: 139 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14697189 · Technology packages: 7 · Technology attestations: 62 · Polity entities: 1444 · Polity shapes: 13412
 
 ## Current implementation
 
 The default is now inferred reach, with evidence available through map clicks and a separate evidence-only mode. [TRADE_ROUTES_AND_REACH.md](TRADE_ROUTES_AND_REACH.md) records local/route assumptions and the independent historical route catalogue.
 
-Updated 23 November 2026: **seven packages, 35 attestations, 38 source references and two cited connections**. Packages are farming/herding, ironworking, mathematics, algebra, printing, writing and paper. [Regional coverage](MAP_CELLS_AND_TIME.md) now uses 8,412 S2 land cells, sparse claims and optional polity assumptions. Local navigation includes **Explore technology spread**, first/previous/next evidence-date buttons, a package-start action, day navigation and download retry. See [usability QA](technology-usability-report.md) and [behaviour scenarios](tests/BEHAVIOURS.md). These changes remain unpublished.
+Updated 8 December 2026: **seven packages, 51 attestations, 52 catalogue source references, 59 regional records and three cited connections**. Packages are farming/herding, ironworking, mathematics, algebra, printing, writing and paper. [Regional coverage](MAP_CELLS_AND_TIME.md) now uses 8,412 S2 land cells, sparse claims and optional polity assumptions. Local navigation includes **Explore technology spread**, combined first/previous/next milestone buttons (with an evidence-only journey option), component filtering, a package-start action, day navigation and download retry. See [usability QA](technology-usability-report.md) and [behaviour scenarios](tests/BEHAVIOURS.md). These changes remain unpublished.
 
-The source inputs are `pipeline/curated/technologies.json`, `technology-expansion.json` and `technology-regional.json`. `python -m pipeline.technologies` merges and validates them. The global timeline now supports optional day navigation with Gregorian/Julian calendar conversion, retaining source precision. The [original proposal](SPREAD_STORAGE_DESIGN.md) and [implementation guide](MAP_CELLS_AND_TIME.md) distinguish the design history from the migrated schema. The sections below describe earlier increments, with their original counts.
+The source inputs are `pipeline/curated/technologies.json`, `technology-expansion.json`, `technology-regional.json`, `technology-americas.json`, `technology-expansion-2026.json` and `technology-research-2026.json`. `python -m pipeline.technologies` merges and validates them. Component assignments, regional coverage, explicit mechanisms and pinned catchments are described in [the roadmap implementation](TECHNOLOGY_ROADMAP_IMPLEMENTATION.md). Day navigation retains source calendar and precision. The [original proposal](SPREAD_STORAGE_DESIGN.md) and [storage guide](MAP_CELLS_AND_TIME.md) distinguish design history from the migrated schema. Earlier increments below retain their original counts.
 
 ## Coverage expansion on 15 November 2026
 
@@ -35,3 +35,7 @@ Added 15 November 2026. The original curated compilation is in `pipeline/curated
 This is a small curated selection, not a global inventory or technology ranking. Africa, the Americas, South Asia and many independent traditions still require expansion. The current selection includes writing, paper, mathematics, farming in New Guinea and Mexico, Welsh iron objects and Meroe production; it does not establish universally earliest invention or adoption dates. Steel is not yet a separate researched package. Guns, Germs, and Steel is inspiration for the feature, not the sole authority for its evidence.
 
 The Britain/Wales evidence layer is now implemented separately, with archaeological sites, metalwork, named rulers and community attestations. Its interpretation rules and starting selection are recorded in `PRE_ROMAN_BRITAIN.md` and Bead `hynt-britain`.
+
+## Subsequent component and source review
+
+[The six follow-up passes](TECHNOLOGY_FOLLOWUP_IMPLEMENTATION.md) add scoped curriculum documentation, African/South Asian/Maya evidence, distinct iron/steel production and woodblock-print use, crop/species and mathematical components, source-limited mechanisms, Welsh river context and terrain sensitivity. Regional institutional evidence is distinct from the legacy global availability fallback; neither is a proficiency survey.

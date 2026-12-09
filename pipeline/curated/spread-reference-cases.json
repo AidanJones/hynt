@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "fort-europe-neolithic",
+      "technology": "farming",
+      "scope": "European Neolithic transition; regional differences, not a universal rate",
+      "status": "published model comparison; not calibrated local contact distance",
+      "source": {"title":"Demic and cultural diffusion propagated the Neolithic transition across different regions of Europe","author":"Joaquim Fort, J. R. Soc. Interface 12 (2015), 20150166 · CC BY 4.0","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC4424695/","locator":"Sections 2.1–2.4. Model ranges compared with a map based on 918 dated sites; not measured speeds for every region or a uniform crop/technology radius."},
+      "comparisons": [
+        {"mechanism":"purely cultural model","min_km_per_year":0.03,"max_km_per_year":0.66},
+        {"mechanism":"purely demic model","min_km_per_year":0.68,"max_km_per_year":1.48},
+        {"mechanism":"demic-cultural model","min_km_per_year":0.68,"max_km_per_year":3.04}
+      ],
+      "use": "comparison-only",
+      "limitation": "These are published model outputs, not a validated arrival predictor for this atlas. No rate is applied to iron, paper, algebra or teaching. Regional archaeological dates and changing sea connections are required before fitting a front."
+    }
+  ]
+}

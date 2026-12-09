@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "meaning": "Original, explicitly selected contact experiments. Distances are uncalibrated scenario parameters, never historical adoption measurements. Absence of a rule means unknown reach.",
+  "local": [
+    {
+      "seed": "farming-kuk",
+      "mechanism": "cultivation contact",
+      "radius_km": 10
+    },
+    {
+      "seed": "farming-balsas",
+      "mechanism": "cultivation contact",
+      "radius_km": 15
+    },
+    {
+      "seed": "iron-hammeh",
+      "mechanism": "production and exchange",
+      "radius_km": 25
+    },
+    {
+      "seed": "iron-beth-shemesh",
+      "mechanism": "workshop contact",
+      "radius_km": 10
+    },
+    {
+      "seed": "iron-meroe",
+      "mechanism": "production and exchange",
+      "radius_km": 25
+    },
+    {
+      "seed": "iron-llyn-fawr",
+      "mechanism": "object circulation",
+      "radius_km": 20
+    },
+    {
+      "seed": "iron-llyn-cerrig",
+      "mechanism": "object circulation",
+      "radius_km": 20
+    },
+    {
+      "seed": "writing-uruk",
+      "mechanism": "administrative contact",
+      "radius_km": 25
+    },
+    {
+      "seed": "writing-knossos",
+      "mechanism": "administrative contact",
+      "radius_km": 20
+    },
+    {
+      "seed": "printing-mainz",
+      "mechanism": "workshop contact",
+      "radius_km": 10
+    },
+    {
+      "seed": "printing-bruges",
+      "mechanism": "workshop contact",
+      "radius_km": 10
+    },
+    {
+      "seed": "printing-westminster",
+      "mechanism": "workshop contact",
+      "radius_km": 10
+    },
+    {
+      "seed": "paper-rittenhouse",
+      "mechanism": "documented mill supply to Germantown/Philadelphia · schematic endpoint envelope",
+      "scope": {
+        "kind": "market-endpoint-envelope",
+        "coordinates": [
+          [
+            -75.2,
+            40.03
+          ],
+          [
+            -75.17,
+            40.04
+          ],
+          [
+            -75.13,
+            39.96
+          ],
+          [
+            -75.17,
+            39.94
+          ]
+        ]
+      }
+    }
+  ],
+  "corridors": [
+    {
+      "transmission": "caxton-move",
+      "mechanism": "documented workshop relocation",
+      "radius_km": 20
+    }
+  ],
+  "reference_cases": "spread-reference-cases.json"
+}

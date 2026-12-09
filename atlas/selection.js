@@ -40,6 +40,7 @@ export function clearSelections(layers, {keep = []} = {}) {
 export function hasOpenDetails({
   selectedID = '',
   selectedTechnology = null,
+  selectedTechnologyReview = null,
   selectedBritish = null,
   selectedMigration = null,
   trade = null,
@@ -48,7 +49,7 @@ export function hasOpenDetails({
   events = null,
   technologyRegions = null,
 } = {}) {
-  if (selectedID || selectedTechnology || selectedBritish || selectedMigration) return true;
+  if (selectedID || selectedTechnology || selectedTechnologyReview || selectedBritish || selectedMigration) return true;
   if (trade?.selected) return true;
   if (cultures?.selected) return true;
   if (religion?.selected) return true;

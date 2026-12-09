@@ -5,7 +5,7 @@ with sync_playwright() as p:
     browser = launch(p)
     for name, size in [('desktop', {'width': 1440, 'height': 1000}), ('mobile', {'width': 390, 'height': 844})]:
         page = open_page(browser, size)
-        page.goto(URL + '#y=262&t=mathematics&l=technology&tc=model', wait_until='networkidle')
+        page.goto(URL + '#y=262&t=mathematics&l=technology&tc=model&journey=evidence', wait_until='networkidle')
         wait_ready(page)
         page.get_by_role('button', name='Next regional date', exact=True).click()
         expect(page.locator('#year-input')).to_have_value('263 CE')
@@ -15,7 +15,7 @@ with sync_playwright() as p:
         wait_ready(page)
         expect(page.locator('#technology-region-count')).to_contain_text('evidence map cells', timeout=60000)
         page.wait_for_function('window.atlas.map.querySourceFeatures("technology-regions").some(f=>f.properties.status==="regional")')
-        assert page.evaluate('window.atlas.map.querySourceFeatures("technology-regions").some(f=>f.properties.status==="unknown")')
+        page.wait_for_function('window.atlas.map.querySourceFeatures("technology-regions").some(f=>f.properties.status==="unknown")')
         page.get_by_role('button', name='Modern coverage · 2026').click()
         expect(page.locator('#year-input')).to_have_value('2,026 CE')
         page.wait_for_function('window.atlas.map.queryRenderedFeatures({layers:["technology-region-fill"]}).some(f=>f.properties.status==="regional")', timeout=60000)
@@ -31,7 +31,9 @@ with sync_playwright() as p:
         page.goto(URL + '#y=2026&t=writing&l=technology&tc=model', wait_until='networkidle')
         expect(page.locator('#technology-region-count')).to_contain_text('0 without coverage', timeout=60000)
         page.goto(URL + '#y=2026&t=mathematics&l=technology&tc=evidence', wait_until='networkidle')
-        expect(page.locator('#technology-region-count')).to_contain_text('0 regional coverage', timeout=60000)
+        expect(page.locator('#technology-region-count')).to_contain_text('regional coverage', timeout=60000)
+        page.wait_for_function('window.atlas.map.querySourceFeatures("technology-reach").length===0')
+        page.wait_for_function('window.atlas.map.querySourceFeatures("technology-regions").some(f=>f.properties.status==="unknown")')
         page.goto(URL + '#y=1771&t=mathematics&l=technology&tc=model&c=-76,38,4', wait_until='networkidle')
         if page.locator('#details').is_visible():
             page.get_by_role('button', name='Close regional technology details', exact=True).click()

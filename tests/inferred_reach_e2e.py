@@ -5,7 +5,7 @@ from harness import (URL, expect, finish, launch, open_context_page, shot, sync_
 
 def map_point(page, layer, field, value):
     """Find a screen point where the given map layer is clickable."""
-    return page.evaluate('''([layer,field,value])=>{const m=window.atlas.map,b=document.querySelector('.timeline').getBoundingClientRect();for(let y=155;y<b.top-15;y+=3)for(let x=innerWidth>650?335:190;x<innerWidth-(innerWidth>650?340:45);x+=3){const f=m.queryRenderedFeatures([x,y],{layers:[layer]});if(f.some(f=>f.properties[field]===value)&&!document.elementFromPoint(x,y)?.closest('button,input,aside,.timeline'))return{x,y};}return null;}''', [layer, field, value])
+    return page.evaluate('''([layer,field,value])=>{const m=window.atlas.map,b=document.querySelector('.timeline').getBoundingClientRect();for(let y=155;y<b.top-15;y+=3)for(let x=innerWidth>650?335:190;x<innerWidth-(innerWidth>650?340:45);x+=3){const f=m.queryRenderedFeatures([x,y],{layers:[layer]});if(f.some(f=>f.properties[field]===value)&&!document.elementFromPoint(x,y)?.closest('button,input,aside,.timeline,.map-caption'))return{x,y};}return null;}''', [layer, field, value])
 
 
 with sync_playwright() as p:
@@ -36,10 +36,10 @@ with sync_playwright() as p:
             page.wait_for_function('window.atlas.map.isSourceLoaded("technology-reach")')
             assert not page.evaluate('window.atlas.map.querySourceFeatures("technology-reach").some(f=>f.properties.basis==="transmission corridor scenario")')
             # Documented relocation permits a visibly hypothetical corridor after arrival.
-            page.goto(URL + '/#y=1475&t=printing&l=technology&tc=model&c=1.5,51.3,4.8', wait_until='networkidle')
+            page.goto(URL + '/#y=1475&t=printing&l=technology&tc=model&c=1.5,50.3,4.8', wait_until='networkidle')
             page.wait_for_function('document.querySelector("#technology-region-count").textContent.includes("possible-reach footprints")')
             assert not page.evaluate('window.atlas.map.querySourceFeatures("technology-reach").some(f=>f.properties.basis==="transmission corridor scenario")')
-            page.goto(URL + '/#y=1476&t=printing&l=technology&tc=model&c=1.5,51.3,4.8', wait_until='networkidle')
+            page.goto(URL + '/#y=1476&t=printing&l=technology&tc=model&c=1.5,50.3,4.8', wait_until='networkidle')
             page.wait_for_function('window.atlas.map.queryRenderedFeatures({layers:["technology-reach-fill"]}).some(f=>f.properties.basis==="transmission corridor scenario")')
             if name == 'mobile' and not page.locator('#map-controls').is_hidden():
                 page.get_by_role('button', name='Hide controls', exact=True).click()

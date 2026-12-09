@@ -1,21 +1,39 @@
 import {element, link, openPanel} from './panel.js';
 import {formatYear} from './timeline.js';
-import {queryDay,possible,uncertain,temporal,formatDate} from './temporal.js';
+import {queryDay,possible,uncertain,temporal,formatDate,yearBounds} from './temporal.js';
+
+export const matchesCapability = (record, capability='all') => !capability || capability==='all' || (record.capabilities||[]).includes(capability);
+
+// A shared specimen is context, never a transmission or an inherited capability.
+export function relatedObjectEvidence(data, record) {
+  const object=(data.objects||[]).find(o=>o.id===record.object_id);
+  return object?{object,records:data.attestations.filter(a=>a.id!==record.id&&a.object_id===object.id)}:null;
+}
+export const evidenceReviews = (data, packageID) => (data.evidence_reviews||[]).filter(r=>r.package===packageID);
 
 // Navigate evidence arrivals, rather than pretending sparse sources form a continuous diffusion model.
-export function evidenceNavigation(data, year, packageID,day=null) {
+export function evidenceNavigation(data, year, packageID,day=null,capability='all') {
   const daily=Number.isSafeInteger(day);if(daily)year=day;
-  const years = [...new Set(data.attestations.filter(a => a.package === packageID).map(a => daily?temporal(a).earliest:a.date_from))].sort((a,b) => a-b);
+  const years = [...new Set(data.attestations.filter(a => a.package === packageID && matchesCapability(a,capability)).map(a => daily?temporal(a).earliest:a.date_from))].sort((a,b) => a-b);
   return {first:years[0] ?? null, previous:years.filter(y => y < year).at(-1) ?? null,
     next:years.find(y => y > year) ?? null, total:years.length,
     reached:years.filter(y => y <= year).length,unit:daily?'day':'year'};
 }
 
+export function journeyNavigation(data,state) {
+  if(state.technologyJourney==='evidence')return evidenceNavigation(data,state.year,state.technologyPackage,state.day,state.technologyCapability);
+  const daily=Number.isSafeInteger(state.day),current=daily?state.day:state.year;
+  const dates=data.attestations.filter(a=>a.package===state.technologyPackage&&matchesCapability(a,state.technologyCapability)).map(a=>daily?temporal(a).earliest:a.date_from);
+  for(const c of data.coverage||[])if(c.package===state.technologyPackage&&matchesCapability(c,state.technologyCapability)&&state.technologyCoverage!=='off'&&(c.basis!=='regional assumption'||state.technologyCoverage==='model'))dates.push(daily?(c.effective_from??yearBounds(c.from_year)[0]):c.from_year);
+  const years=[...new Set(dates)].sort((a,b)=>a-b);
+  return {first:years[0]??null,previous:years.filter(y=>y<current).at(-1)??null,next:years.find(y=>y>current)??null,total:years.length,reached:years.filter(y=>y<=current).length,unit:daily?'day':'year'};
+}
+
 // Evidence accumulates as a historical record; it is never an adoption/ownership map.
-export function visibleAttestations(data, year, packageID = 'all', mode = 'cumulative',day=null) {
+export function visibleAttestations(data, year, packageID = 'all', mode = 'cumulative',day=null,capability='all') {
   const tick=queryDay({year,day});
   return data.attestations.filter(a => (packageID === 'all' || a.package === packageID)
-    && possible(a,tick) && (mode !== 'window' || tick < temporal(a).latest_exclusive));
+    && matchesCapability(a,capability) && possible(a,tick) && (mode !== 'window' || tick < temporal(a).latest_exclusive));
 }
 export function visibleTransmissions(data, attestations, year,day=null) {
   const ids = new Set(attestations.map(a => a.id));
@@ -40,8 +58,9 @@ export function icon(packageID) {
 }
 
 export class TechnologyLayer {
-  constructor(map, data, onSelect, onHide) {
+  constructor(map, data, onSelect, onHide, onReview=()=>{}) {
     this.map = map; this.data = data; this.onSelect = onSelect; this.onHide = onHide; this.markers = [];
+    this.onReview=onReview;
     this.packages = new Map(data.packages.map(p => [p.id, p]));
     map.addSource('technology-links', {type:'geojson', data:{type:'FeatureCollection', features:[]}});
     map.addLayer({id:'technology-links', type:'line', source:'technology-links', paint:{'line-color':['get','colour'], 'line-width':2.5, 'line-dasharray':[3,2], 'line-opacity':0.85}});
@@ -52,22 +71,31 @@ export class TechnologyLayer {
   }
   update(state) {
     this.state = state;
-    const navigation = evidenceNavigation(this.data,state.year,state.technologyPackage,state.day);
+    const definitions=this.data.capability_definitions?.[state.technologyPackage]||[];
+    const select=document.querySelector('#technology-capability');
+    if(select.dataset.package!==state.technologyPackage){select.replaceChildren(element('option','All components'));select.options[0].value='all';for(const c of definitions){const o=element('option',c.name);o.value=c.id;select.append(o);}select.dataset.package=state.technologyPackage;}
+    if(state.technologyCapability!=='all'&&!definitions.some(c=>c.id===state.technologyCapability))state.technologyCapability='all';
+    select.value=state.technologyCapability||'all';
+    document.querySelector('#technology-journey').value=state.technologyJourney||'milestones';
+    const navigation = journeyNavigation(this.data,state);
+    const dateKind=state.technologyJourney==='evidence'?'evidence':'milestone';
+    document.querySelector('#technology-navigation').setAttribute('aria-label',`Technology ${dateKind} dates`);
+    for(const id of ['first','previous','next'])document.querySelector(`#technology-${id}`).textContent=`${id[0].toUpperCase()+id.slice(1)} ${dateKind} date`;
     document.querySelector('#technology-navigation').hidden = !state.technology || !navigation.total;
     for (const [id,target] of [['first',navigation.first],['previous',navigation.previous],['next',navigation.next]]) {
       document.querySelector(`#technology-${id}`).disabled = target === null || target === (navigation.unit==='day'?state.day:state.year);
     }
     const packageName = this.packages.get(state.technologyPackage)?.name || '';
-    const coverage=(this.data.coverage||[]).filter(c=>c.package===state.technologyPackage);
+    const coverage=(this.data.coverage||[]).filter(c=>c.package===state.technologyPackage&&matchesCapability(c,state.technologyCapability));
     const hasModern=coverage.some(c=>c.scope.kind==='world-land');
     document.querySelector('#technology-modern').hidden=!hasModern;
     const regionalButton=document.querySelector('#technology-coverage-next');
-    regionalButton.hidden=!coverage.some(c=>c.scope.kind==='geometry');
+    regionalButton.hidden=state.technologyJourney!=='evidence'||!coverage.some(c=>c.scope.kind==='geometry');
     regionalButton.disabled=!coverage.some(c=>c.from_year>state.year);
     const modernActive=hasModern&&state.technologyCoverage==='model'&&coverage.some(c=>c.scope.kind==='world-land'&&state.year>=c.from_year&&state.year<=c.through_year);
-    document.querySelector('#technology-progress').textContent = `${packageName} · ${navigation.reached}/${navigation.total} selected evidence dates${navigation.next === null ? ' · latest selected date reached; this does not mark completed spread' : ` · next ${navigation.unit==='day'?formatDate(navigation.next,state.calendar):formatYear(navigation.next)}`}${hasModern?modernActive?' · Modern availability assumption shown in blue':' · Modern coverage available separately':''}`;
-    const active = state.technology ? visibleAttestations(this.data, state.year, state.technologyPackage, state.technologyMode,state.day) : [];
-    const key = JSON.stringify([state.technology,state.technologyPackage,state.technologyMode,
+    document.querySelector('#technology-progress').textContent = `${packageName} · ${navigation.reached}/${navigation.total} selected ${dateKind} dates${navigation.next === null ? ' · latest selected date reached; this does not mark completed spread' : ` · next ${navigation.unit==='day'?formatDate(navigation.next,state.calendar):formatYear(navigation.next)}`}${hasModern?modernActive?' · Modern availability assumption shown in blue':' · Modern coverage available separately':''}`;
+    const active = state.technology ? visibleAttestations(this.data, state.year, state.technologyPackage, state.technologyMode,state.day,state.technologyCapability) : [];
+    const key = JSON.stringify([state.technology,state.technologyPackage,state.technologyMode,state.technologyCapability,
       active.map(a=>[a.id,uncertain(a,queryDay(state))]),this.data.attestations.filter(a=>!possible(a,queryDay(state))).map(a=>a.id)]);
     if (key === this.renderKey) return;
     this.renderKey = key;
@@ -97,10 +125,19 @@ export class TechnologyLayer {
     const p = this.packages.get(state.technologyPackage);
     document.querySelector('#technology-summary').textContent = p ? p.description : 'Choose a package to follow its evidence through time. Icons mark selected attestations; lines show cited connections.';
     const components = document.querySelector('#technology-components'); components.replaceChildren();
-    if (p) for (const component of p.components) components.append(element('span', component));
+    const research=(this.data.spread_reference_cases||[]).filter(c=>c.technology===state.technologyPackage);
+    const reviews=evidenceReviews(this.data,state.technologyPackage),reviewList=document.querySelector('#technology-evidence-reviews');
+    reviewList.hidden=!reviews.length;reviewList.replaceChildren();
+    if(reviews.length){reviewList.append(element('summary','Dating and provenance reviews'));for(const r of reviews){const button=element('button',r.title,'technology-stop');button.dataset.review=r.id;button.onclick=()=>this.showReview(r);reviewList.append(button);}}
+    document.querySelector('#technology-mechanism-research').hidden=!research.length;
+    const researchBody=document.querySelector('#technology-mechanism-cases');researchBody.replaceChildren();
+    for(const c of research){researchBody.append(element('p',c.scope),element('p',c.status));for(const r of c.comparisons)researchBody.append(element('p',`${r.mechanism}: ${r.min_km_per_year}–${r.max_km_per_year} km/year`));researchBody.append(element('p',c.limitation),link(c.source.title,c.source.url));}
+    const selected=(this.data.capability_definitions?.[p?.id]||[]).find(c=>c.id===state.technologyCapability);
+    if(selected)components.append(element('span',selected.name));
+    else if (p) for (const component of p.components) components.append(element('span', component));
     const count = document.querySelector('#technology-count');
     count.textContent = `${active.length} records ${state.technologyMode === 'window' ? 'dated to this year' : 'recorded by this year'}`;
-    const all = this.data.attestations.filter(a => state.technologyPackage === 'all' || a.package === state.technologyPackage).sort((a,b) => a.date_from - b.date_from);
+    const all = this.data.attestations.filter(a => (state.technologyPackage === 'all' || a.package === state.technologyPackage)&&matchesCapability(a,state.technologyCapability)).sort((a,b) => a.date_from - b.date_from);
     for (const a of all) {
       const button = element('button', undefined, 'technology-stop');
       button.classList.toggle('future-stop', !possible(a,queryDay(state)));
@@ -122,6 +159,11 @@ export class TechnologyLayer {
     for (const component of a.components) components.append(element('span',component));
     panel.append(components,element('p',a.evidence),element('h3','Reading this marker'),element('p',a.location_note));
     panel.append(element('p','Markers persist as a record of past evidence. They do not establish continuous use, general literacy, or adoption by everyone nearby. No marker means no entry in this small selection.'));
+    const related=relatedObjectEvidence(this.data,a);
+    if(related){
+      panel.append(element('h3','The same object in other technology packages'),element('p',related.object.name),element('p',related.object.summary));
+      for(const record of related.records){const jump=element('button',`View ${this.packages.get(record.package).name}: ${record.name} ↗`);jump.dataset.relatedEvidence=record.id;jump.onclick=()=>this.onSelect(record,true);panel.append(jump);}
+    }
     for (const t of this.data.transmissions.filter(t => t.origin === a.id || t.destination === a.id)) {
       const other = this.data.attestations.find(record => record.id === (t.origin === a.id ? t.destination : t.origin));
       panel.append(element('h3', t.kind), element('p',t.summary));
@@ -134,5 +176,17 @@ export class TechnologyLayer {
       const source = this.data.sources[id];
       panel.append(link(source.title,source.url),element('p',source.author),element('p',source.locator));
     }
+  }
+  showReview(review,notify=true) {
+    if(notify)this.onReview(review);
+    const panel=openPanel({eyebrow:'EVIDENCE DATING REVIEW',title:review.title,onClose:()=>this.onHide(),closeLabel:'Close evidence review'});
+    panel.append(element('span','Research context · excluded from spread map','badge'),element('p','Material ages are not writing dates.'));
+    const table=element('table',undefined,'technology-review-dates'),head=element('thead'),heading=element('tr'),body=element('tbody');
+    for(const label of ['Assessment','Date range']){const th=element('th',label);th.setAttribute('scope','col');heading.append(th);}
+    head.append(heading);
+    const roles={material:'bark formation','superseded-material':'superseded bark estimate','modelled-material-phase':'bark-phase model','textual-assessment':'historical text assessment'};
+    for(const finding of review.findings){const row=element('tr');row.append(element('td',`${finding.label} · ${roles[finding.role]}`),element('td',`${formatYear(finding.from_year)}–${formatYear(finding.to_year)}`));body.append(row);}
+    table.append(head,body);panel.append(table,element('p',review.context),element('p',review.conclusion),element('h3','Sources & evidence'));
+    for(const id of review.sources){const source=this.data.sources[id];panel.append(link(source.title,source.url),element('p',source.author),element('p',source.locator));}
   }
 }

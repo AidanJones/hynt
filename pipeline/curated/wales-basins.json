@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-08",
+  "geometry_file": "wales-basins.geojson",
+  "geometry_sha256": "e592be53e255921b9ec0596b019ae32b4668e23e06bc3a9dcf167f6a47ef3f70",
+  "river_file": "wales-rivers.geojson",
+  "river_sha256": "91f0312db22f87eb432ab750e25238b143011d7346909d2b819cc815ed05cbf5",
+  "selected_huc12": [
+    "GB109057027200",
+    "GB109057027210",
+    "GB110058026380",
+    "GB110058032350",
+    "GB110058032360",
+    "GB110058032400",
+    "GB110058032430"
+  ],
+  "seed": "iron-llyn-fawr",
+  "technology": "iron",
+  "capabilities": [
+    "iron-objects"
+  ],
+  "mechanism": "Iron-object circulation through connected catchments · Welsh pilot",
+  "terrain_label": "NRW WFD Cycle 2",
+  "area_crs": 6933,
+  "s2_level": 12,
+  "cost_budget_km": 10,
+  "sources": [
+    {
+      "title": "NRW WFD River Waterbody Catchments Cycle 2",
+      "author": "Natural Resources Wales / Welsh Government",
+      "url": "https://datamap.gov.wales/layers/geonode:nrw_wfd_river_waterbody_catchments_c2/metadata_detail",
+      "locator": "Published 21 October 2022, native EPSG:27700, WFS output EPSG:4326. Current catchment boundaries, not ancient valley occupation."
+    },
+    {
+      "title": "NRW WFD River Waterbodies Cycle 2",
+      "author": "Natural Resources Wales",
+      "url": "https://datamap.gov.wales/layers/geonode:nrw_wfd_river_waterbodies_c2",
+      "locator": "wb_id joined to catchments and ds_wbid downstream IDs; river geometry retained, no historical navigability assumed."
+    },
+    {
+      "title": "Research Framework for the Archaeology of Wales · key sites",
+      "author": "Welsh archaeological research framework",
+      "url": "https://www.archaeoleg.org.uk/pdf/bronzeandiron/KEY%20SITES%20SE%20WALES%20LATER%20BRONZE%20AGE%20AND%20IRON%20AGE.pdf",
+      "locator": "Llyn Fawr, Rhigos, grid SN 917 035. Approximate 100 m grid centre transforms to -3.56918,51.71973 and shares the current Neath catchment with the existing approximate atlas anchor. Not an exact object findspot."
+    }
+  ],
+  "upstream": {
+    "river_waterbody_catchments": {
+      "sha256": "87828a2be519bfda8ec67a94c9163866e4e7367141a030d9c1424d1bc29e71c1",
+      "query_url": "https://datamap.gov.wales/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Anrw_wfd_river_waterbody_catchments_c2&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-3.9%2C51.45%2C-3.3%2C51.95%2CEPSG%3A4326"
+    },
+    "river_waterbodies": {
+      "sha256": "08990bd05755fad7a3b7d04fdff0fc124071cd67c773542a47d0dfbb49de27c6",
+      "query_url": "https://datamap.gov.wales/geoserver/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=geonode%3Anrw_wfd_river_waterbodies_c2&outputFormat=application%2Fjson&srsName=EPSG%3A4326&bbox=-3.9%2C51.45%2C-3.3%2C51.95%2CEPSG%3A4326"
+    }
+  },
+  "licence": "Open Government Licence v3.0",
+  "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "attribution": "Contains Natural Resources Wales information © Natural Resources Wales and Database Right. All rights Reserved. Contains Ordnance Survey Data. Ordnance Survey Licence number AC0000849444. Crown Copyright and Database Right.",
+  "review": "Source coordinate and archaeological grid checked in current Neath catchment; no forced relocation into Rhondda. Two Rhondda catchments retained as cross-divide controls. Selected upstream ID links only; downstream tidal/missing IDs stop. Rivers are modern WFD linework, including modified channels. Reservoir conversion and industrial modifications mean current hydrology is not a Bronze/Iron Age reconstruction. No sea navigation, passes or smelting inferred."
+}

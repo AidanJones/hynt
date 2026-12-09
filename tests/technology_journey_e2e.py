@@ -11,7 +11,7 @@ from harness import (OUT, URL, click_list_entry, expect, finish, launch, open_co
 
 results = []
 
-# The writing package has eight dated records. The journey must stop at the
+# The writing catalogue grows as research is added. The journey must stop at the
 # last one; the cap turns a stuck button into a failure instead of a hang.
 MAX_EVIDENCE_STEPS = 20
 
@@ -33,7 +33,7 @@ with sync_playwright() as p:
         context.tracing.start(screenshots=True, snapshots=True, sources=True)
         try:
             # A new reader can find the journey without knowing a URL parameter.
-            page.goto(URL + '/', wait_until='networkidle')
+            page.goto(URL + '/#journey=evidence', wait_until='networkidle')
             wait_ready(page)
             page.get_by_role('button', name='Explore technology spread').click()
             year(page, '3,200 BCE')
@@ -63,16 +63,20 @@ with sync_playwright() as p:
                 page.wait_for_function('y => window.atlas.state.year !== y', arg=before)
             else:
                 raise AssertionError('the evidence-date journey never reached its last record')
-            year(page, '43 CE')
-            expect(page.locator('[data-attestation]')).to_have_count(8)
+            last_year=page.locator('#year-input').input_value()
+            expect(page.locator('[data-attestation="writing-bloomberg"]')).to_have_count(1)
+            expect(page.locator('[data-attestation="writing-diamond-sutra"]')).to_have_count(1)
+            expect(page.locator('[data-attestation="writing-rangitawhiro-copybook"]')).to_have_count(1)
             expect(page.locator('#technology-progress')).to_contain_text('latest selected date reached')
             page.wait_for_function('window.atlas.map.queryRenderedFeatures({layers:["technology-region-fill"]}).length>0')
             # Share through the actual copy-link button; reload preserves year/package/coverage.
             page.get_by_role('button', name='Copy view link').click()
             shared = page.evaluate('navigator.clipboard.readText()')
-            assert '#y=43&' in shared and 't=writing' in shared
+            assert 't=writing' in shared
             page.goto(shared, wait_until='networkidle')
-            year(page, '43 CE')
+            page.reload(wait_until='networkidle')
+            wait_ready(page)
+            year(page, last_year)
             expect(page.locator('#technology-package')).to_have_value('writing')
             expect(page.locator('#technology-coverage')).to_have_value('model')
             # Independent packages start at their own sources, with usable touch/keyboard navigation.

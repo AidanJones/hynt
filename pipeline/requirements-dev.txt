@@ -2,3 +2,5 @@
 pytest==9.2.0
 playwright==1.65.2
 ruff==0.17.6
+# Connectivity experiment and its regression tests; not a viewer dependency.
+h3==4.5.1
