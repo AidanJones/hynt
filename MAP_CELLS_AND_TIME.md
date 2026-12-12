@@ -1,13 +1,13 @@
 # Map cells and sparse dated claims
 
 <!-- FIGURES: current as of data revision 5f433377139a6eeaeacbdc894b70f8805b72c8b5; regenerate with `python -m pipeline.report_figures --write` -->
-> **Figures current as of `5f43337`** — Sparse spread claims: 184 · Shared cell sets: 139 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14697189 · Technology packages: 7 · Technology attestations: 62 · Polity entities: 1444 · Polity shapes: 13412
+> **Figures current as of `5f43337`** — Sparse spread claims: 206 · Shared cell sets: 143 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14749537 · Technology packages: 7 · Technology attestations: 78 · Polity entities: 1444 · Polity shapes: 13412
 
 Implemented locally on 22 November 2026. This replaces the technology layer's fixed five-degree coverage ledger. Source polity and culture polygons remain preserved historical evidence; they are not replaced by a grid.
 
 ## Use the viewer
 
-The default inferred view and separate trade-route history catalogue are documented in [TRADE_ROUTES_AND_REACH.md](TRADE_ROUTES_AND_REACH.md). Current model totals include 32 local footprints, one relocation corridor and one curated Silk Roads paper scenario in addition to the original 54 evidence/polity claims.
+The default inferred view and separate trade-route history catalogue are documented in [TRADE_ROUTES_AND_REACH.md](TRADE_ROUTES_AND_REACH.md). The current ledger combines direct observations, regional and optional polity hypotheses, selected local-contact scenarios, a relocation corridor, a curated Silk Roads paper scenario and two real-catchment pilots. See [the follow-up implementation](TECHNOLOGY_FOLLOWUP_IMPLEMENTATION.md) for the latest additions and scope.
 
 Select **Explore technology spread**, choose a package and step through **Next evidence date**. Regional coverage now uses hierarchical S2 map cells. Direct evidence, uncertain dates and optional polity assumptions remain distinct. Cell details retain citations, seed evidence, original polity IDs and method versions.
 

@@ -6,17 +6,17 @@ Use **map cells** in the interface and **hierarchical geographic cells** in the 
 
 The main recommendation is to store sourced observations and dated changes once, indexed by cells. Generate the map for the requested time. A daily-capable clock does not require a stored map for each day.
 
-## Current implementation and measured sizes
+## Pre-migration implementation and measured sizes — 22 November 2026
 
-The current ledger contains 955 land-clipped 5° cells, 32 direct attestations and 22 grouped polity assumptions referencing 324 cell memberships. The cells are stable reporting indices; their east-west size varies with latitude. Small islands missing from the low-resolution land mask remain missing. The source geometry and original coordinates must survive any future indexing change.
+At this baseline, the ledger contained 955 land-clipped 5° cells, 32 direct attestations and 22 grouped polity assumptions referencing 324 cell memberships. The cells are stable reporting indices; their east-west size varies with latitude. Small islands missing from the low-resolution land mask remain missing. The source geometry and original coordinates must survive any future indexing change.
 
-`python -m pipeline.storage_study` reproduces [the measurement file](benchmarks/storage-study-2026-11-22.json) using only the standard library. It reads the current distributed ledger without modifying it.
+`python -m pipeline.storage_study` reproduces [the measurement file](benchmarks/storage-study-2026-11-22.json) using only the standard library. It reproduces the archived v1 ledger for this table and separately reports the current shipped v2 partition sizes, without modifying the viewer.
 
-| Actual current data | Raw bytes | Gzip bytes |
+| Measured baseline data | Raw bytes | Gzip bytes |
 | --- | ---: | ---: |
 | Complete regional ledger | 449,285 | 100,558 |
 | Cell geometry and labels alone | 439,958 | 98,098 |
-| Current claims and memberships without geometry | 9,318 | 2,085 |
+| Baseline claims and memberships without geometry | 9,318 | 2,085 |
 | Experimental index with interned cell references and its ID dictionary | 14,691 | 4,078 |
 
 Geometry dominates. The experimental index round-trips every ledger field, but is **larger** at this scale because its dictionary costs more than it saves. Keep the present grouped representation for now; separating stable geometry becomes useful when several layers or time partitions can reuse it. Compression figures are a reproducible local measurement, not a statement about current HTTP content encoding or future datasets.

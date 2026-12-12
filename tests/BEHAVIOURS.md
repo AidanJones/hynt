@@ -1,5 +1,15 @@
 # Technology exploration behaviours
 
+`institutional_history_e2e.py` now also checks Tāmihana's year-level writing record and the exact source-day gates for Ōtaki teacher testimony, Maketū's teacher account and later Ōtaki assessment on desktop/mobile. It verifies source links, account/proficiency caveats and exclusion from the geometry component. `test_school_access.py` checks independent subjects, no school-opening backdating, bounded vicinity geometry, and unchanged national policy dates.
+
+`test_radiocarbon_check.py` verifies calendar-year alignment, missing-support mass, malformed external probabilities, optional-software/version/source drift and committed-result provenance. It checks both wide-cutoff density agreement and the documented native HPD boundary difference. These ordinary-CI tests require no IOSACal installation. The separate optional research command executes the installed, pinned external implementation; [method and results](../INDEPENDENT_CALIBRATION_CHECK.md).
+
+The production/provenance browser journey also opens the IntCal20 comparison on desktop/mobile, checks four separate D10 ranges and probability shares, and confirms the map year remains unchanged. `test_radiocarbon.py` uses analytic/synthetic distributions to verify combined uncertainty, separated modes, threshold ties, boundary rejection and no civil year zero, plus malformed provenance and interval-set failures. Node checks ensure a comparison cannot introduce an earlier evidence date or change journey navigation. [Model and limits](../CALIBRATION_COMPARISON.md).
+
+`production_provenance_e2e.py` checks Tieshenggou production and source links, Akhsiket versus ore-smelting, the revised Merv interpretation, Dresden Codex links across maths/paper/writing, and separate directly dated maize specimens on desktop/mobile. It follows evidence dates, reads raw AMS and published calibrated bounds, and confirms that the cultivation filter excludes maize-presence-only records. `test_evidence_provenance.py` rejects unsupported dating fields, unknown sources, missing provenance, invalid measurements, mismatched calendar ranges and day-level sharpening.
+
+The object/process journey also follows Jikji from metal-type printing to paper use and Chinese written text, checks that incompatible component filters reset, verifies the BnF catalogue link and distinguishes Coalbrookdale cast-iron production from the Xinzheng cast specimen on desktop/mobile. The offline arrival-validation tests check held-out-date independence, a spatial buffer across block boundaries, duplicate-coordinate grouping, explicit exclusions and source-row provenance. These tests do not validate true arrival times or calibrate the map's terrain rules; see [the benchmark](../ARRIVAL_VALIDATION.md).
+
 `institutional_history_e2e.py` checks French policy activation on the two document dates, source/implementation caveats and Māori teaching/learner evidence before 1878 on desktop/mobile. Unit checks reproduce the historical outline and test excluded territories, source hashes, missing/inactive/empty scopes, independent capabilities and the contact model's latest-day rule. The writing journey reloads its copied link and compares the selected year while allowing the research catalogue to grow.
 
 `technology_context_e2e.py` follows the same scroll across printing, paper and writing on desktop/mobile, checks manufacture exclusions and metal-process filtering, opens the Maya calendar evidence and reads the research-only Bakhshālī comparison without changing the map date. `test_technology_context.py` rejects dangling object/source links, duplicate package members, mismatched year/day envelopes and mapped research reviews; it checks contextual regional dates and material-versus-writing roles.
@@ -33,3 +43,11 @@ Serve `atlas/` over HTTP first. The browser suite runs desktop and phone-size Ch
 | A phone-size viewport | Start and step through a journey | Controls can be hidden; date buttons remain visible, at least 44px high, with no horizontal overflow. |
 
 These tests validate application behaviour and the current curated selection. They do not establish globally earliest invention dates, complete diffusion paths, the historical accuracy of each polygon, or physical-phone performance. Those limits remain visible in the atlas and in the existing follow-up tasks.
+
+### Date-line cameras
+
+`camera.test.js` checks target-policy ordering, responsive world wrapping and canonical longitudes. `institutional_history_e2e.py` verifies source-day-gated Māori teaching/inspection records and capabilities, direct New Zealand cameras, selected-record centring, panning through 180°, share/reload and the wide overview on desktop/mobile.
+
+### Help, legends and keyboard access
+
+`help_e2e.py` verifies Help and Map key at 1440, 390 and 320 pixel widths: reachable header buttons, named native dialogs, focus containment and return, Escape and close buttons, scrolling without overflow, a visible close button at the bottom, the `?` shortcut without intercepting typing, unchanged shared-view state, paused playback, quick-start controls and continued access to About & sources. The map key pairs every visual sample with a text explanation and distinguishes coverage hypotheses from observations. It is registered in the shared browser suite.

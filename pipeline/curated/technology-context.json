@@ -22,7 +22,7 @@
       "title": "Production of Crucible Steel by Co-Fusion",
       "author": "Ann Feuerbach, John F. Merkel and Dafydd R. Griffiths, MRS Proceedings 462 (1996/1997), 105",
       "url": "https://doi.org/10.1557/PROC-462-105",
-      "locator": "Abstract: metallurgical workshop at Merv, ninth-early tenth centuries; crucibles and slag support co-fusion steel production. 800-949 CE is an atlas century envelope, not an exact site date."
+      "locator": "Abstract: metallurgical workshop at Merv, ninth-early tenth centuries; crucibles and slag support co-fusion steel production. 800-949 CE is an atlas century envelope, not an exact site date. This is the earlier co-fusion proposal; the linked 2003 comparative study reports a later process interpretation."
     },
     "han-chen-cast-iron": {
       "title": "Casting iron in ancient China",
@@ -83,6 +83,18 @@
       "author": "New Zealand Department of Conservation",
       "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/northland/places/kerikeri-area/rangihoua-heritage-park/",
       "locator": "Identifies the coastal mission and school-house context. Atlas coordinates are a rounded place anchor, not a surveyed school building or learner residence."
+    },
+    "bnf-jikji-object": {
+      "title": "Jikji, Coreen 109: catalogue record FRBNF44421589",
+      "author": "Bibliotheque nationale de France",
+      "url": "https://catalogue.bnf.fr/ark:/12148/cb44421589b",
+      "locator": "Publication and colophon: Cheongju, Heungdeoksa, 1377; material note: paper, 39 leaves, printed text and hanja. Present collection location is not historical production provenance."
+    },
+    "slub-maya-material": {
+      "title": "The Dresden Maya Codex: collection guide",
+      "author": "SLUB Dresden, English collection guide (2024)",
+      "url": "https://www.slub-dresden.de/fileadmin/groups/slubsite/Sammlungen/PDF_Sammlungen/SLUB-Maya-Codex_EN_20241101_RZ.pdf",
+      "locator": "Brief Notes: 39 bark-bast paper panels, Yucatan provenance, late Post-Classic 1300-1521; calendars and hieroglyphic text. Current collection location is not manufacture provenance."
     }
   },
   "objects": [
@@ -92,6 +104,22 @@
       "summary": "One physical scroll supports distinct observations of woodblock printing, paper use and written recording. These links create no transmission route and confer no additional manufacturing capabilities.",
       "sources": [
         "idp-diamond-object"
+      ]
+    },
+    {
+      "id": "jikji-1377",
+      "name": "Jikji, surviving second volume, Coreen 109",
+      "summary": "One surviving volume supports independent observations of metal-type printing, paper use and Chinese written text. The link establishes neither papermaking nor a transmission route to European printing.",
+      "sources": [
+        "bnf-jikji-object"
+      ]
+    },
+    {
+      "id": "dresden-maya-codex",
+      "name": "Dresden Maya Codex, surviving volume",
+      "summary": "The same volume provides separate observations of paper use, written recording and calendar calculation. No papermaking workshop, printing or Eurasian transmission follows.",
+      "sources": [
+        "slub-maya-material"
       ]
     }
   ],

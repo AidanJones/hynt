@@ -25,6 +25,8 @@ SCRIPTS = [
     'local_inspection_e2e.py',
     'technology_context_e2e.py',
     'institutional_history_e2e.py',
+    'production_provenance_e2e.py',
+    'help_e2e.py',
 ]
 
 failed = []

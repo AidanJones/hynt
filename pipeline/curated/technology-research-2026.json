@@ -80,6 +80,96 @@
       "author": "UNAM, Instituto de Investigaciones Historicas, Historia documental de Mexico, vol. I",
       "url": "https://historicas.unam.mx/publicaciones/publicadigital/libros/historia_documental/v01/593t1c_04_12_epocacolonial.pdf",
       "locator": "Page 601: typographical workshop contract of 12 June 1539, identifying Pablos as a compositor of cast letters. Contract date is not treated as actual workshop opening or arrival day."
+    },
+    "unesco-coalbrookdale": {
+      "title": "Ironbridge Gorge",
+      "author": "UNESCO World Heritage Centre",
+      "url": "https://whc.unesco.org/en/list/371/",
+      "locator": "Criterion (i): Coalbrookdale furnace and Abraham Darby coke smelting in 1709. The innovation date is distinct from the original furnace building and later bridge casting."
+    },
+    "liu-chinese-furnaces-2017": {
+      "title": "Cast iron-smelting furnace materials in imperial China: Macro-observation and microscopic study",
+      "author": "Haifeng Liu et al., Journal of Archaeological Science 86 (2017), 50-59",
+      "url": "https://archaeology.pku.edu.cn/2017Cast-iron-smelting-furnace-materials-in-imperial-China-JASwenzhang.pdf",
+      "locator": "Table 1, row 3: Tieshenggou, first century BCE-first century CE. Furnace construction materials and site context, not an isolated iron specimen. DOI 10.1016/j.jas.2017.09.003."
+    },
+    "rehren-papachristou-2003": {
+      "title": "Similar like White and Black: Steel-Making Crucibles from Central Asia and the Indian Subcontinent",
+      "author": "Thilo Rehren and Olga Papachristou (2003), Mining and Metal Production Through the Ages, 393-404",
+      "url": "https://discovery.ucl.ac.uk/id/eprint/11377/1/Rehren_Similar_like_White_and_Black_a_Compariso.pdf",
+      "locator": "Akhsiket, pp. 395-396; Merv, p. 397: later interpretation is carburisation of bloomery iron, revising the earlier co-fusion proposal. Dates of broad contexts are not individual furnace commissioning dates."
+    },
+    "craddock-lang-2004": {
+      "title": "Crucible Steel - Bright Steel",
+      "author": "P. T. Craddock and J. Lang, Historical Metallurgy 38(1) (2004), 35-46",
+      "url": "https://hmsjournal.org/index.php/home/article/download/252/241",
+      "locator": "Page 37: Akhsiket crucible-fragment production evidence dated to ninth-twelfth centuries. The atlas selects 800-1199 as that broad source envelope."
+    },
+    "akhsiket-place": {
+      "title": "Akhsikath: coordinate location",
+      "author": "Wikidata contributors, Q2495429, CC0 facts",
+      "url": "https://www.wikidata.org/wiki/Q2495429",
+      "locator": "Modern archaeological-place context only; atlas rounds the anchor to 71.45 E, 40.89 N. Not an excavated workshop boundary."
+    },
+    "tieshenggou-place": {
+      "title": "Tieshenggou Iron-Smelting Site: modern place context",
+      "author": "Windmemories, Wikimedia Commons (2025)",
+      "url": "https://commons.wikimedia.org/wiki/File:20250712_Tieshenggou_Iron-Smelting_Site.jpg",
+      "locator": "Camera/place context near the site, rounded to 113.03 E, 34.62 N as an approximate vicinity anchor. No photograph or surveyed furnace geometry imported."
+    },
+    "piperno-flannery-2001": {
+      "title": "The earliest archaeological maize (Zea mays L.) from highland Mexico: New accelerator mass spectrometry dates and their implications",
+      "author": "D. R. Piperno and K. V. Flannery, PNAS 98(4) (2001), 2101-2103",
+      "url": "https://doi.org/10.1073/pnas.98.4.2101",
+      "locator": "Table 1, p. 2102: separate directly dated cobs D10 (Beta-132510) and C9 (Beta-132511); published dendrocalibrated 2-sigma BC ranges. No modern recalibration or first-domestication claim."
+    },
+    "guila-naquitz-place": {
+      "title": "Guila Naquitz Cave: location context",
+      "author": "Wikipedia contributors; factual location index",
+      "url": "https://en.wikipedia.org/wiki/Guil%C3%A1_Naquitz_Cave",
+      "locator": "Approximate cave anchor rounded to 96.31 W, 16.98 N. Exact excavation-square geometry is not available in this atlas."
+    },
+    "intcal20-curve": {
+      "title": "IntCal20 Northern Hemisphere atmospheric calibration curve",
+      "author": "Reimer et al. (2020), Radiocarbon 62(4), 725-757",
+      "url": "https://intcal.org/curves.html",
+      "locator": "Official IntCal20 curve; DOI 10.1017/RDC.2020.41. Pinned download and calculation hashes accompany exploratory comparisons. Not a new source date or arrival model."
+    },
+    "dnzb-tamihana-learning": {
+      "title": "Te Waharoa, Wiremu Tamihana Tarapipipi",
+      "author": "Evelyn Stokes, Dictionary of New Zealand Biography / Te Ara (1990, updated 2006)",
+      "url": "https://teara.govt.nz/en/biographies/1t82/te-waharoa-wiremu-tamihana-tarapipipi",
+      "locator": "April 1835 mission context: within six months Tamihana read and wrote Maori and wrote letters for his father. Year envelope retained; no exact letter-writing day or national literacy rate."
+    },
+    "ajhr-otaki-1858": {
+      "title": "Reports on Native Schools, 1858: Otaki evidence",
+      "author": "New Zealand parliamentary commission; Henare Taratoa testimony, 8 January 1858; Papers Past, National Library of New Zealand",
+      "url": "https://paperspast.natlib.govt.nz/parliamentary/AJHR1858-I.2.1.6.1",
+      "locator": "Page 56, School House, Otaki, 8 January 1858: teacher account of bilingual instruction, resident pupils and irregular day attendance. Testimony date, not school opening."
+    },
+    "ajhr-school-visits-1867": {
+      "title": "Papers Relative to Native Schools, A-03, 1867",
+      "author": "William Rolleston and enclosed school correspondence; Papers Past, National Library of New Zealand",
+      "url": "https://paperspast.natlib.govt.nz/imageserver-parliamentary/AJHR1867-I.2.1.2.5.pdf",
+      "locator": "Printed p. 17, Enclosure 11: Otaki visit 3 June 1867. Printed pp. 18-19, Enclosure 14: Maketu teacher report 28 January 1867 and community committee context. Report publication is not lesson commencement."
+    },
+    "otaki-place-context": {
+      "title": "Otaki, New Zealand: modern place context",
+      "author": "Wikipedia contributors; factual location index",
+      "url": "https://en.wikipedia.org/wiki/%C5%8Ctaki%2C_New_Zealand",
+      "locator": "Town coordinates rounded to 175.14 E, 40.75 S. This is an approximate town index, not a surveyed historical school footprint."
+    },
+    "maketu-place-context": {
+      "title": "Maketu: modern locality index",
+      "author": "GeoNames contributors, record 6236606",
+      "url": "https://www.geonames.org/6236606/maketu.html",
+      "locator": "Bay of Plenty locality, rounded to 176.45 E, 37.76 S. Not a historical classroom coordinate or catchment boundary."
+    },
+    "waharoa-place-context": {
+      "title": "Waharoa: modern locality context for the Matamata district",
+      "author": "Wikipedia contributors; factual location index",
+      "url": "https://en.wikipedia.org/wiki/Waharoa%2C_New_Zealand",
+      "locator": "Rounded 175.77 E, 37.77 S regional index near historic Matamata context. Not an exact pa, classroom or writing location."
     }
   },
   "attestations": [
@@ -175,11 +265,13 @@
         "astronomical tables"
       ],
       "sources": [
-        "slub-maya-codex"
+        "slub-maya-codex",
+        "slub-maya-material"
       ],
       "summary": "The codex contains numerical calendar and astronomical tables. The library dates the surviving object broadly; older base dates in its tables are not its manufacture date. No transfer from Eurasia is inferred.",
       "polity_eligible": false,
-      "location_note": "Approximate source-region anchor; not a precise findspot or a centre from which diffusion is established."
+      "location_note": "Approximate source-region anchor; not a precise findspot or a centre from which diffusion is established.",
+      "object_id": "dresden-maya-codex"
     },
     {
       "id": "farming-engaruka",
@@ -400,9 +492,10 @@
         "crucible steel production"
       ],
       "sources": [
-        "feuerbach-merv-steel"
+        "feuerbach-merv-steel",
+        "rehren-papachristou-2003"
       ],
-      "summary": "Crucibles and slag from a workshop attest co-fusion steelmaking. The selected ninth-early tenth-century envelope is not a first-invention claim.",
+      "summary": "Crucibles and slag attest steel production. Later analysis interprets carburisation of bloomery iron rather than the earlier co-fusion proposal. The selected 800-949 chronology follows the earlier workshop account.",
       "evidence": "cited archaeological or archaeobotanical analysis",
       "location_note": "Approximate site or source-region index, not a surveyed production or adoption footprint. Source and chronology limits apply.",
       "polity_eligible": false
@@ -554,6 +647,539 @@
         "rangihoua-place-context"
       ],
       "location_note": "Approximate source-place anchor, not a surveyed school or distribution footprint. A teaching institution, a learner’s writing, compulsory provision and proficiency are different evidence. No first-arrival or mathematics claim follows.",
+      "polity_eligible": false
+    },
+    {
+      "id": "iron-coalbrookdale-coke",
+      "package": "iron",
+      "name": "Coke-fuelled cast-iron production at Coalbrookdale",
+      "place": "Coalbrookdale, England (approximate facility anchor)",
+      "coordinates": [
+        -2.49,
+        52.64
+      ],
+      "date_from": 1709,
+      "date_to": 1709,
+      "approximate": true,
+      "date_label": "1709 CE - process milestone, year precision",
+      "evidence": "documented furnace production",
+      "components": [
+        "ore smelting",
+        "cast-iron production"
+      ],
+      "sources": [
+        "unesco-coalbrookdale"
+      ],
+      "summary": "Abraham Darby used coke in the Coalbrookdale blast furnace in 1709. This is production evidence, distinct from a surviving cast-iron specimen; it does not attest steelmaking or the date of the later Iron Bridge.",
+      "location_note": "Approximate facility anchor, not a surveyed furnace footprint or distribution area. No global first-invention claim.",
+      "polity_eligible": false
+    },
+    {
+      "id": "paper-jikji",
+      "package": "paper",
+      "name": "Paper used in Jikji",
+      "place": "Cheongju, Korea",
+      "coordinates": [
+        127.49,
+        36.64
+      ],
+      "date_from": 1377,
+      "date_to": 1377,
+      "approximate": false,
+      "date_label": "1377 CE - colophon year",
+      "evidence": "catalogued surviving printed volume",
+      "components": [
+        "paper use"
+      ],
+      "sources": [
+        "bnf-jikji-object"
+      ],
+      "object_id": "jikji-1377",
+      "summary": "The paper volume and its Chinese text support this observation separately from metal-type printing. Paper use does not establish local papermaking; written text does not establish universal literacy.",
+      "location_note": "Cheongju follows the publication colophon. The current Paris collection location is not a historical production site.",
+      "polity_eligible": false
+    },
+    {
+      "id": "writing-jikji",
+      "package": "writing",
+      "name": "Chinese written text in Jikji",
+      "place": "Cheongju, Korea",
+      "coordinates": [
+        127.49,
+        36.64
+      ],
+      "date_from": 1377,
+      "date_to": 1377,
+      "approximate": false,
+      "date_label": "1377 CE - colophon year",
+      "evidence": "catalogued surviving printed volume",
+      "components": [
+        "written recording"
+      ],
+      "sources": [
+        "bnf-jikji-object"
+      ],
+      "object_id": "jikji-1377",
+      "summary": "The paper volume and its Chinese text support this observation separately from metal-type printing. Paper use does not establish local papermaking; written text does not establish universal literacy.",
+      "location_note": "Cheongju follows the publication colophon. The current Paris collection location is not a historical production site.",
+      "polity_eligible": false
+    },
+    {
+      "id": "iron-tieshenggou-cast",
+      "package": "iron",
+      "name": "Cast-iron smelting at Tieshenggou",
+      "place": "Tieshenggou, Gongyi, Henan (approximate vicinity)",
+      "coordinates": [
+        113.03,
+        34.62
+      ],
+      "date_from": -100,
+      "date_to": 100,
+      "approximate": true,
+      "date_label": "100 BCE-100 CE - selected source envelope",
+      "evidence": "archaeological production remains",
+      "components": [
+        "ore smelting",
+        "cast-iron production"
+      ],
+      "sources": [
+        "liu-chinese-furnaces-2017",
+        "tieshenggou-place"
+      ],
+      "summary": "Furnace remains support cast-iron production. The selected first-century BCE to first-century CE envelope is not a first-invention date.",
+      "location_note": "Approximate source-place index, not a furnace coordinate or surveyed production footprint. Continued display records past evidence, not continuous operation.",
+      "polity_eligible": false
+    },
+    {
+      "id": "iron-akhsiket-crucible",
+      "package": "iron",
+      "name": "Crucible steel production at Akhsiket",
+      "place": "Akhsiket, Ferghana Valley (approximate town anchor)",
+      "coordinates": [
+        71.45,
+        40.89
+      ],
+      "date_from": 800,
+      "date_to": 1199,
+      "approximate": true,
+      "date_label": "800 CE-1199 CE - selected source envelope",
+      "evidence": "archaeological production remains",
+      "components": [
+        "crucible steel production"
+      ],
+      "sources": [
+        "craddock-lang-2004",
+        "rehren-papachristou-2003",
+        "akhsiket-place"
+      ],
+      "summary": "Crucible debris supports steel production by carburising iron. It does not establish local ore smelting or a proven transmission from Merv.",
+      "location_note": "Approximate source-place index, not a furnace coordinate or surveyed production footprint. Continued display records past evidence, not continuous operation.",
+      "polity_eligible": false
+    },
+    {
+      "place": "Yucatan · regional provenance",
+      "coordinates": [
+        -89,
+        20.5
+      ],
+      "date_from": 1300,
+      "date_to": 1521,
+      "approximate": true,
+      "date_label": "1300 CE–1521 CE · selected source envelope",
+      "location_note": "Approximate source-region anchor; not a precise findspot or a centre from which diffusion is established.",
+      "polity_eligible": false,
+      "id": "paper-maya-codex",
+      "package": "paper",
+      "name": "Bark-bast paper used in the Dresden Codex",
+      "object_id": "dresden-maya-codex",
+      "evidence": "surviving handwritten volume",
+      "components": [
+        "paper use"
+      ],
+      "sources": [
+        "slub-maya-material"
+      ],
+      "summary": "The surviving volume evidences this practice at a broad regional provenance. Its calendar base dates do not date the object; neither local paper manufacture nor printing is inferred."
+    },
+    {
+      "place": "Yucatan · regional provenance",
+      "coordinates": [
+        -89,
+        20.5
+      ],
+      "date_from": 1300,
+      "date_to": 1521,
+      "approximate": true,
+      "date_label": "1300 CE–1521 CE · selected source envelope",
+      "location_note": "Approximate source-region anchor; not a precise findspot or a centre from which diffusion is established.",
+      "polity_eligible": false,
+      "id": "writing-maya-codex",
+      "package": "writing",
+      "name": "Maya written text in the Dresden Codex",
+      "object_id": "dresden-maya-codex",
+      "evidence": "surviving handwritten volume",
+      "components": [
+        "written recording"
+      ],
+      "sources": [
+        "slub-maya-material"
+      ],
+      "summary": "The surviving volume evidences this practice at a broad regional provenance. Its calendar base dates do not date the object; neither local paper manufacture nor printing is inferred."
+    },
+    {
+      "id": "farming-guila-naquitz-d10",
+      "package": "farming",
+      "name": "Directly dated maize cob from Guila Naquitz D10",
+      "place": "Guila Naquitz Cave, Oaxaca (approximate cave anchor)",
+      "coordinates": [
+        -96.31,
+        16.98
+      ],
+      "date_from": -4340,
+      "date_to": -4220,
+      "approximate": true,
+      "date_label": "4340 BCE-4220 BCE - published calibrated 2-sigma range",
+      "components": [
+        "maize presence"
+      ],
+      "evidence": "direct AMS radiocarbon measurement of a maize cob",
+      "sources": [
+        "piperno-flannery-2001",
+        "guila-naquitz-place",
+        "intcal20-curve"
+      ],
+      "summary": "A directly dated cob establishes maize presence. It does not locate the cultivated field or the origin of domestication.",
+      "location_note": "Approximate cave index, not an excavation-square polygon. A food specimen can have been transported; no local cultivation or persistent regional adoption is inferred.",
+      "polity_eligible": false,
+      "dating": {
+        "method": "AMS radiocarbon",
+        "sample": "D10",
+        "lab_id": "Beta-132510",
+        "material": "maize cob",
+        "uncalibrated_bp": 5410,
+        "uncalibrated_sd": 40,
+        "calibrated_from_year": -4340,
+        "calibrated_to_year": -4220,
+        "interval_label": "2 sigma, as published",
+        "calibration_note": "The calendar range above is the 2001 published result. Raw radiocarbon BP is not a calendar date.",
+        "source": "piperno-flannery-2001",
+        "comparisons": [
+          {
+            "id": "intcal20-unmodelled",
+            "label": "IntCal20 comparison - exploratory",
+            "method": "normal-age-annual-hpd-v1",
+            "curve": "IntCal20",
+            "curve_source": "intcal20-curve",
+            "curve_sha256": "974a66649f2ac8a53e6c99e256b019ac6982f999b12dcf7193162d4c1c09168e",
+            "code_sha256": "2941be262aa201fab534389475a23f5d4f622e4c47fd7e914308efba0ed163c3",
+            "input_age_bp": 5410,
+            "input_sd": 40,
+            "grid_step_years": 1,
+            "requested_probability": 0.954,
+            "achieved_probability": 0.954049948927,
+            "ranges": [
+              {
+                "from_year": -4346,
+                "to_year": -4226,
+                "probability": 0.811766292398
+              },
+              {
+                "from_year": -4197,
+                "to_year": -4166,
+                "probability": 0.090643524134
+              },
+              {
+                "from_year": -4123,
+                "to_year": -4115,
+                "probability": 0.009032273193
+              },
+              {
+                "from_year": -4096,
+                "to_year": -4065,
+                "probability": 0.042607859202
+              }
+            ],
+            "note": "Exploratory unmodelled calculation: Northern Hemisphere terrestrial conventional radiocarbon age, Gaussian lab/curve errors, uniform calendar prior, linear curve interpolation and annual highest-density selection. Assumes conventional ages and one-sigma lab errors. Specimens are calibrated independently. No reservoir offset, phase model or transport lag. These material-age probabilities are not technology-arrival probabilities. Annual grid resolution is numerical, not one-year historical accuracy. The original published calendar envelope still controls the map."
+          }
+        ]
+      }
+    },
+    {
+      "id": "farming-guila-naquitz-c9",
+      "package": "farming",
+      "name": "Directly dated maize cob from Guila Naquitz C9",
+      "place": "Guila Naquitz Cave, Oaxaca (approximate cave anchor)",
+      "coordinates": [
+        -96.31,
+        16.98
+      ],
+      "date_from": -4355,
+      "date_to": -4065,
+      "approximate": true,
+      "date_label": "4355 BCE-4065 BCE - published calibrated 2-sigma range",
+      "components": [
+        "maize presence"
+      ],
+      "evidence": "direct AMS radiocarbon measurement of a maize cob",
+      "sources": [
+        "piperno-flannery-2001",
+        "guila-naquitz-place",
+        "intcal20-curve"
+      ],
+      "summary": "A directly dated cob establishes maize presence. It does not locate the cultivated field or the origin of domestication.",
+      "location_note": "Approximate cave index, not an excavation-square polygon. A food specimen can have been transported; no local cultivation or persistent regional adoption is inferred.",
+      "polity_eligible": false,
+      "dating": {
+        "method": "AMS radiocarbon",
+        "sample": "C9",
+        "lab_id": "Beta-132511",
+        "material": "maize cob",
+        "uncalibrated_bp": 5420,
+        "uncalibrated_sd": 60,
+        "calibrated_from_year": -4355,
+        "calibrated_to_year": -4065,
+        "interval_label": "2 sigma, as published",
+        "calibration_note": "The calendar range above is the 2001 published result. Raw radiocarbon BP is not a calendar date.",
+        "source": "piperno-flannery-2001",
+        "comparisons": [
+          {
+            "id": "intcal20-unmodelled",
+            "label": "IntCal20 comparison - exploratory",
+            "method": "normal-age-annual-hpd-v1",
+            "curve": "IntCal20",
+            "curve_source": "intcal20-curve",
+            "curve_sha256": "974a66649f2ac8a53e6c99e256b019ac6982f999b12dcf7193162d4c1c09168e",
+            "code_sha256": "2941be262aa201fab534389475a23f5d4f622e4c47fd7e914308efba0ed163c3",
+            "input_age_bp": 5420,
+            "input_sd": 60,
+            "grid_step_years": 1,
+            "requested_probability": 0.954,
+            "achieved_probability": 0.954517186497,
+            "ranges": [
+              {
+                "from_year": -4359,
+                "to_year": -4212,
+                "probability": 0.702002541385
+              },
+              {
+                "from_year": -4209,
+                "to_year": -4159,
+                "probability": 0.118235442967
+              },
+              {
+                "from_year": -4136,
+                "to_year": -4054,
+                "probability": 0.134279202145
+              }
+            ],
+            "note": "Exploratory unmodelled calculation: Northern Hemisphere terrestrial conventional radiocarbon age, Gaussian lab/curve errors, uniform calendar prior, linear curve interpolation and annual highest-density selection. Assumes conventional ages and one-sigma lab errors. Specimens are calibrated independently. No reservoir offset, phase model or transport lag. These material-age probabilities are not technology-arrival probabilities. Annual grid resolution is numerical, not one-year historical accuracy. The original published calendar envelope still controls the map."
+          }
+        ]
+      }
+    },
+    {
+      "id": "writing-otaki-teaching-1858",
+      "package": "writing",
+      "name": "Writing at Otaki - teacher testimony 1858",
+      "place": "Otaki, Kapiti Coast (town index)",
+      "coordinates": [
+        175.14,
+        -40.75
+      ],
+      "date_from": 1858,
+      "date_to": 1858,
+      "date_parts": {
+        "year": 1858,
+        "month": 1,
+        "day": 8
+      },
+      "approximate": false,
+      "date_label": "8 January 1858 CE - teacher testimony date",
+      "components": [
+        "written recording"
+      ],
+      "sources": [
+        "ajhr-otaki-1858",
+        "otaki-place-context"
+      ],
+      "summary": "Henare Taratoa described writing and arithmetic instruction, resident pupils and irregular day attendance.",
+      "evidence": "teacher testimony about local learning, not a policy milestone",
+      "location_note": "Approximate town index, not a surveyed historical classroom or school catchment. Accounts concern selected pupils; no representative literacy rate, universal access, first-arrival date or continuous school operation follows.",
+      "polity_eligible": false
+    },
+    {
+      "id": "mathematics-otaki-teaching-1858",
+      "package": "mathematics",
+      "name": "Arithmetic at Otaki - teacher testimony 1858",
+      "place": "Otaki, Kapiti Coast (town index)",
+      "coordinates": [
+        175.14,
+        -40.75
+      ],
+      "date_from": 1858,
+      "date_to": 1858,
+      "date_parts": {
+        "year": 1858,
+        "month": 1,
+        "day": 8
+      },
+      "approximate": false,
+      "date_label": "8 January 1858 CE - teacher testimony date",
+      "components": [
+        "arithmetic calculation"
+      ],
+      "sources": [
+        "ajhr-otaki-1858",
+        "otaki-place-context"
+      ],
+      "summary": "Henare Taratoa described writing and arithmetic instruction, resident pupils and irregular day attendance.",
+      "evidence": "teacher testimony about local learning, not a policy milestone",
+      "location_note": "Approximate town index, not a surveyed historical classroom or school catchment. Accounts concern selected pupils; no representative literacy rate, universal access, first-arrival date or continuous school operation follows.",
+      "polity_eligible": false
+    },
+    {
+      "id": "writing-otaki-assessment-1867",
+      "package": "writing",
+      "name": "Writing at Otaki - contemporary inspection account 1867",
+      "place": "Otaki, Kapiti Coast (town index)",
+      "coordinates": [
+        175.14,
+        -40.75
+      ],
+      "date_from": 1867,
+      "date_to": 1867,
+      "date_parts": {
+        "year": 1867,
+        "month": 6,
+        "day": 3
+      },
+      "approximate": false,
+      "date_label": "3 June 1867 CE - contemporary inspection account date",
+      "components": [
+        "written recording"
+      ],
+      "sources": [
+        "ajhr-school-visits-1867",
+        "otaki-place-context"
+      ],
+      "summary": "Rolleston described writing and arithmetic classwork, with attainment varying between groups.",
+      "evidence": "contemporary inspection account about local learning, not a policy milestone",
+      "location_note": "Approximate town index, not a surveyed historical classroom or school catchment. Accounts concern selected pupils; no representative literacy rate, universal access, first-arrival date or continuous school operation follows.",
+      "polity_eligible": false
+    },
+    {
+      "id": "mathematics-otaki-assessment-1867",
+      "package": "mathematics",
+      "name": "Arithmetic at Otaki - contemporary inspection account 1867",
+      "place": "Otaki, Kapiti Coast (town index)",
+      "coordinates": [
+        175.14,
+        -40.75
+      ],
+      "date_from": 1867,
+      "date_to": 1867,
+      "date_parts": {
+        "year": 1867,
+        "month": 6,
+        "day": 3
+      },
+      "approximate": false,
+      "date_label": "3 June 1867 CE - contemporary inspection account date",
+      "components": [
+        "arithmetic calculation"
+      ],
+      "sources": [
+        "ajhr-school-visits-1867",
+        "otaki-place-context"
+      ],
+      "summary": "Rolleston described writing and arithmetic classwork, with attainment varying between groups.",
+      "evidence": "contemporary inspection account about local learning, not a policy milestone",
+      "location_note": "Approximate town index, not a surveyed historical classroom or school catchment. Accounts concern selected pupils; no representative literacy rate, universal access, first-arrival date or continuous school operation follows.",
+      "polity_eligible": false
+    },
+    {
+      "id": "writing-maketu-teaching-1867",
+      "package": "writing",
+      "name": "Writing at Maketu - teacher report 1867",
+      "place": "Maketu, Bay of Plenty (town index)",
+      "coordinates": [
+        176.45,
+        -37.76
+      ],
+      "date_from": 1867,
+      "date_to": 1867,
+      "date_parts": {
+        "year": 1867,
+        "month": 1,
+        "day": 28
+      },
+      "approximate": false,
+      "date_label": "28 January 1867 CE - teacher report date",
+      "components": [
+        "written recording"
+      ],
+      "sources": [
+        "ajhr-school-visits-1867",
+        "maketu-place-context"
+      ],
+      "summary": "George Firth reported writing and arithmetic work at a Maori-initiated school supported by a local committee.",
+      "evidence": "teacher report about local learning, not a policy milestone",
+      "location_note": "Approximate town index, not a surveyed historical classroom or school catchment. Accounts concern selected pupils; no representative literacy rate, universal access, first-arrival date or continuous school operation follows.",
+      "polity_eligible": false
+    },
+    {
+      "id": "mathematics-maketu-teaching-1867",
+      "package": "mathematics",
+      "name": "Arithmetic at Maketu - teacher report 1867",
+      "place": "Maketu, Bay of Plenty (town index)",
+      "coordinates": [
+        176.45,
+        -37.76
+      ],
+      "date_from": 1867,
+      "date_to": 1867,
+      "date_parts": {
+        "year": 1867,
+        "month": 1,
+        "day": 28
+      },
+      "approximate": false,
+      "date_label": "28 January 1867 CE - teacher report date",
+      "components": [
+        "arithmetic calculation"
+      ],
+      "sources": [
+        "ajhr-school-visits-1867",
+        "maketu-place-context"
+      ],
+      "summary": "George Firth reported writing and arithmetic work at a Maori-initiated school supported by a local committee.",
+      "evidence": "teacher report about local learning, not a policy milestone",
+      "location_note": "Approximate town index, not a surveyed historical classroom or school catchment. Accounts concern selected pupils; no representative literacy rate, universal access, first-arrival date or continuous school operation follows.",
+      "polity_eligible": false
+    },
+    {
+      "id": "writing-tamihana-letters-1835",
+      "package": "writing",
+      "name": "Tamihana writing letters in Maori",
+      "place": "Matamata district near Waharoa, Waikato (regional index)",
+      "coordinates": [
+        175.77,
+        -37.77
+      ],
+      "date_from": 1835,
+      "date_to": 1835,
+      "approximate": true,
+      "date_label": "1835 CE - biographical year context",
+      "components": [
+        "written recording"
+      ],
+      "sources": [
+        "dnzb-tamihana-learning",
+        "waharoa-place-context"
+      ],
+      "summary": "The biography records Tamihana learning Maori writing and preparing letters for his father within 1835.",
+      "evidence": "named writer in a sourced biographical account",
+      "location_note": "Regional index near modern Waharoa, not a precise historic pa or letter-writing location. This writing record establishes neither arithmetic nor the beginning of Maori knowledge.",
       "polity_eligible": false
     }
   ]

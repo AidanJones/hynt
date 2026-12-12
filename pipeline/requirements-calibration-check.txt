@@ -1,0 +1,16 @@
+# Optional standalone research check; not installed by the viewer or normal CI.
+# IOSACal is GPL-3.0-or-later; see pipeline/LICENCES.md.
+iosacal==0.7.0
+numpy==2.5.4
+scipy==1.18.1
+matplotlib==3.11.2
+click==8.5.1
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+packaging==26.3
+pillow==13.0.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+tzdata==2026.6

@@ -2,11 +2,61 @@
 import json
 import math
 from pathlib import Path
-from pipeline.chronology import bp_to_civil
+from pipeline.chronology import bp_to_civil, civil_ordinal
 from pipeline.temporal import occurrence,year_bounds
 from pipeline.validate import require
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def validate_calibration_comparisons(dating, source_ids, aid):
+    comparisons = dating.get('comparisons', [])
+    require(isinstance(comparisons, list) and ('comparisons' not in dating or comparisons),
+            f'{aid}: calibration comparisons must be a nonempty list')
+    identifiers = set()
+    for result in comparisons:
+        fields = {'id', 'label', 'method', 'curve', 'curve_source', 'curve_sha256', 'code_sha256',
+                  'grid_step_years', 'requested_probability', 'achieved_probability', 'ranges', 'note',
+                  'input_age_bp', 'input_sd'}
+        require(isinstance(result, dict) and result.keys() == fields, f'{aid}: unsupported calibration comparison')
+        require(all(isinstance(result[k], str) and result[k].strip() for k in ('id', 'label', 'note')),
+                f'{aid}: missing calibration description')
+        require(result['id'] and result['id'] not in identifiers, f'{aid}: duplicate calibration comparison')
+        identifiers.add(result['id'])
+        require(result['curve'] == 'IntCal20' and result['method'] == 'normal-age-annual-hpd-v1'
+                and type(result['grid_step_years']) is int and result['grid_step_years'] == 1,
+                f'{aid}: unsupported calibration method or grid')
+        require(result['curve_source'] in source_ids and result['label'] and result['note'],
+                f'{aid}: calibration comparison lacks a source or explanation')
+        require(all(type(result[key]) in (int, float) and result[key] == dating[parent]
+                    for key, parent in [('input_age_bp', 'uncalibrated_bp'), ('input_sd', 'uncalibrated_sd')]),
+                f'{aid}: calibration comparison has stale measurement inputs')
+        for key in ('curve_sha256', 'code_sha256'):
+            value = result[key]
+            require(isinstance(value, str) and len(value) == 64 and all(c in '0123456789abcdef' for c in value),
+                    f'{aid}: invalid calibration provenance hash')
+        for key in ('requested_probability', 'achieved_probability'):
+            value = result[key]
+            require(type(value) in (int, float) and math.isfinite(value) and 0 < value <= 1,
+                    f'{aid}: invalid calibration probability')
+        require(result['requested_probability'] < 1 and
+                result['achieved_probability'] >= result['requested_probability'], f'{aid}: insufficient retained probability')
+        require(isinstance(result['ranges'], list) and result['ranges'], f'{aid}: missing calibrated ranges')
+        previous, mass = None, 0
+        for interval in result['ranges']:
+            require(isinstance(interval, dict) and interval.keys() == {'from_year', 'to_year', 'probability'},
+                    f'{aid}: invalid calibration interval fields')
+            lo, hi, probability = interval['from_year'], interval['to_year'], interval['probability']
+            require(type(lo) is int and type(hi) is int and lo != 0 and hi != 0 and -100000 <= lo <= hi <= 2026,
+                    f'{aid}: invalid calibration civil years')
+            require(previous is None or civil_ordinal(lo) > civil_ordinal(previous)+1,
+                    f'{aid}: calibration ranges overlap, are unordered or should be merged')
+            require(type(probability) in (int, float) and math.isfinite(probability) and 0 < probability <= 1,
+                    f'{aid}: invalid interval probability')
+            previous = hi
+            mass += probability
+        require(math.isclose(mass, result['achieved_probability'], abs_tol=1e-9, rel_tol=0),
+                f'{aid}: interval masses disagree with retained probability')
 
 def load_curated():
     data = json.loads((ROOT / 'pipeline/curated/technologies.json').read_text(encoding='utf-8'))
@@ -107,6 +157,26 @@ def validate(data):
         require(a['sources'] and all(s in data['sources'] for s in a['sources']),
                 f"{aid}: missing or unknown source citation")
         temporal[aid] = occurrence(a)
+        if 'dating' in a:
+            dating = a['dating']
+            fields = {'method', 'sample', 'lab_id', 'material', 'uncalibrated_bp', 'uncalibrated_sd',
+                      'calibrated_from_year', 'calibrated_to_year', 'interval_label', 'calibration_note', 'source'}
+            require(isinstance(dating, dict) and fields <= dating.keys() and dating.keys() <= fields | {'comparisons'},
+                    f'{aid}: incomplete or unsupported dating provenance')
+            require(dating['method'] == 'AMS radiocarbon' and dating['source'] in a['sources'],
+                    f'{aid}: invalid dating method or source')
+            require(all(isinstance(dating[k], str) and dating[k].strip()
+                        for k in ('sample', 'lab_id', 'material', 'interval_label', 'calibration_note')),
+                    f'{aid}: missing sample or calibration description')
+            require(all(type(dating[k]) in (int, float) and math.isfinite(dating[k]) and dating[k] > 0
+                        for k in ('uncalibrated_bp', 'uncalibrated_sd')), f'{aid}: invalid raw radiocarbon measurement')
+            require(all(type(dating[k]) is int for k in ('calibrated_from_year', 'calibrated_to_year'))
+                    and (dating['calibrated_from_year'], dating['calibrated_to_year']) == (a['date_from'], a['date_to']),
+                    f'{aid}: map bounds must match the reported calibrated interval')
+            require((temporal[aid]['earliest'], temporal[aid]['latest_exclusive']) ==
+                    (year_bounds(a['date_from'])[0], year_bounds(a['date_to'])[1]),
+                    f'{aid}: selecting a day cannot sharpen a calibrated interval')
+            validate_calibration_comparisons(dating, a['sources'], aid)
         if 'source_date' in a:
             date = a['source_date']
             require(date['system'] == 'cal BP', f"{aid}: source_date must use the calibrated BP system")

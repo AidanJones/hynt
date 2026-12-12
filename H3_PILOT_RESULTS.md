@@ -52,14 +52,14 @@ Browser measurements use the production gzip/checksum decoder and actual map wor
 
 Timing and heap readings are exploratory: a phone-sized Chromium viewport uses the desktop GPU; local route fulfilment is not internet transport; observed JavaScript heap samples exclude GPU/native allocations. The browser report records platform, sample counts, load/render time, frame intervals and representative source-click results.
 
-All 36 browser configurations passed their source click, with three decode/worker/render samples each (108 timing samples). The browser report was refreshed on 9 December 2026 against the updated viewer; the spatial comparison above retains its original fixtures. Medians of the per-configuration load medians were:
+All 36 browser configurations passed their source click, with three decode/worker/render samples each (108 timing samples). The browser report was refreshed in the latest sequential regression run on 12 December 2026 against the updated viewer; the spatial comparison above retains its original fixtures. Medians of the per-configuration load medians were:
 
 | Viewport | S2 | H3 |
 | --- | ---: | ---: |
-| Desktop | 333.1 ms | 345.7 ms |
-| Phone-sized desktop browser | 328.5 ms | 341.7 ms |
+| Desktop | 345.6 ms | 332.5 ms |
+| Phone-sized desktop browser | 348.3 ms | 332.7 ms |
 
-Median reported p95 frame intervals were about 17.9–18.0 ms for both systems. The coarse observed heap high-water readings were the same across the two grid groups (about 157 MB desktop and 167 MB phone-sized); they do not isolate grid-specific memory or certify physical-device performance. There is no consistent rendering or memory advantage demonstrated by this experiment.
+Median reported p95 frame intervals were about 17.9–18.1 ms for both systems. The coarse observed heap high-water readings were the same across the two grid groups (about 167 MB for both viewport sizes); they do not isolate grid-specific memory or certify physical-device performance. H3 has lower aggregate load medians in this run; these uncontrolled, unequal-work desktop measurements do not establish a rendering advantage or justify migration. No grid-specific memory advantage is demonstrated.
 
 These aggregate timings mix several resolutions and different numbers of cells. Use the individual matched-scale rows in the JSON report for a specific comparison; the aggregates describe this experiment, not equal-work microbenchmarks or a production network speed claim.
 

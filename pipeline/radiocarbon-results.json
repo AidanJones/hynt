@@ -1,0 +1,94 @@
+{
+  "curve_url": "https://intcal.org/curves/intcal20.14c",
+  "results": [
+    {
+      "attestation": "farming-guila-naquitz-d10",
+      "lab_id": "Beta-132510",
+      "uncalibrated_bp": 5410,
+      "uncalibrated_sd": 40,
+      "published_range": [
+        -4340,
+        -4220
+      ],
+      "comparison": {
+        "id": "intcal20-unmodelled",
+        "label": "IntCal20 comparison - exploratory",
+        "method": "normal-age-annual-hpd-v1",
+        "curve": "IntCal20",
+        "curve_source": "intcal20-curve",
+        "curve_sha256": "974a66649f2ac8a53e6c99e256b019ac6982f999b12dcf7193162d4c1c09168e",
+        "code_sha256": "2941be262aa201fab534389475a23f5d4f622e4c47fd7e914308efba0ed163c3",
+        "input_age_bp": 5410,
+        "input_sd": 40,
+        "grid_step_years": 1,
+        "requested_probability": 0.954,
+        "achieved_probability": 0.954049948927,
+        "ranges": [
+          {
+            "from_year": -4346,
+            "to_year": -4226,
+            "probability": 0.811766292398
+          },
+          {
+            "from_year": -4197,
+            "to_year": -4166,
+            "probability": 0.090643524134
+          },
+          {
+            "from_year": -4123,
+            "to_year": -4115,
+            "probability": 0.009032273193
+          },
+          {
+            "from_year": -4096,
+            "to_year": -4065,
+            "probability": 0.042607859202
+          }
+        ],
+        "note": "Exploratory unmodelled calculation: Northern Hemisphere terrestrial conventional radiocarbon age, Gaussian lab/curve errors, uniform calendar prior, linear curve interpolation and annual highest-density selection. Assumes conventional ages and one-sigma lab errors. Specimens are calibrated independently. No reservoir offset, phase model or transport lag. These material-age probabilities are not technology-arrival probabilities. Annual grid resolution is numerical, not one-year historical accuracy. The original published calendar envelope still controls the map."
+      }
+    },
+    {
+      "attestation": "farming-guila-naquitz-c9",
+      "lab_id": "Beta-132511",
+      "uncalibrated_bp": 5420,
+      "uncalibrated_sd": 60,
+      "published_range": [
+        -4355,
+        -4065
+      ],
+      "comparison": {
+        "id": "intcal20-unmodelled",
+        "label": "IntCal20 comparison - exploratory",
+        "method": "normal-age-annual-hpd-v1",
+        "curve": "IntCal20",
+        "curve_source": "intcal20-curve",
+        "curve_sha256": "974a66649f2ac8a53e6c99e256b019ac6982f999b12dcf7193162d4c1c09168e",
+        "code_sha256": "2941be262aa201fab534389475a23f5d4f622e4c47fd7e914308efba0ed163c3",
+        "input_age_bp": 5420,
+        "input_sd": 60,
+        "grid_step_years": 1,
+        "requested_probability": 0.954,
+        "achieved_probability": 0.954517186497,
+        "ranges": [
+          {
+            "from_year": -4359,
+            "to_year": -4212,
+            "probability": 0.702002541385
+          },
+          {
+            "from_year": -4209,
+            "to_year": -4159,
+            "probability": 0.118235442967
+          },
+          {
+            "from_year": -4136,
+            "to_year": -4054,
+            "probability": 0.134279202145
+          }
+        ],
+        "note": "Exploratory unmodelled calculation: Northern Hemisphere terrestrial conventional radiocarbon age, Gaussian lab/curve errors, uniform calendar prior, linear curve interpolation and annual highest-density selection. Assumes conventional ages and one-sigma lab errors. Specimens are calibrated independently. No reservoir offset, phase model or transport lag. These material-age probabilities are not technology-arrival probabilities. Annual grid resolution is numerical, not one-year historical accuracy. The original published calendar envelope still controls the map."
+      }
+    }
+  ]
+}

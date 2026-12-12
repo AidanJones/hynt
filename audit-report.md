@@ -1,6 +1,6 @@
 <!-- GENERATED — do not edit -->
 <!-- FIGURES: current as of data revision 5f433377139a6eeaeacbdc894b70f8805b72c8b5; regenerate with `python -m pipeline.report_figures --write` -->
-> **Figures current as of `5f43337`** — Sparse spread claims: 184 · Shared cell sets: 139 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14697189 · Technology packages: 7 · Technology attestations: 62 · Polity entities: 1444 · Polity shapes: 13412
+> **Figures current as of `5f43337`** — Sparse spread claims: 206 · Shared cell sets: 143 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14749537 · Technology packages: 7 · Technology attestations: 78 · Polity entities: 1444 · Polity shapes: 13412
 
 # Polity data audit
 

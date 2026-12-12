@@ -12248,10 +12248,11 @@
         "crucible steel production"
       ],
       "meaning": "Possible workshop-vicinity access to the documented process; not countrywide manufacture.",
-      "summary": "Crucibles and slag from a workshop attest co-fusion steelmaking. The selected ninth-early tenth-century envelope is not a first-invention claim.",
+      "summary": "Crucibles and slag attest steel production. Later analysis interprets carburisation of bloomery iron rather than the earlier co-fusion proposal. The selected 800-949 chronology follows the earlier workshop account.",
       "assumption": "Original schematic facility-vicinity envelope, not an excavation boundary or surveyed supply area. Retained history does not assert uninterrupted production. Steelmaking from iron is not evidence of local ore smelting.",
       "sources": [
-        "feuerbach-merv-steel"
+        "feuerbach-merv-steel",
+        "rehren-papachristou-2003"
       ],
       "scope": {
         "kind": "geometry",
@@ -13654,6 +13655,358 @@
               [
                 174.2,
                 -35.3
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "industrial-iron-coalbrookdale",
+      "package": "iron",
+      "name": "Coalbrookdale furnace - vicinity hypothesis",
+      "basis": "regional assumption",
+      "seed": "iron-coalbrookdale-coke",
+      "from_year": 1709,
+      "through_year": 2026,
+      "date_label": "After the latest day of the documented process year",
+      "components": [
+        "ore smelting",
+        "cast-iron production"
+      ],
+      "meaning": "Possible access near a documented furnace; not countrywide production.",
+      "summary": "The 1709 coke-fuelled furnace milestone supports a local production scenario.",
+      "assumption": "Original schematic facility-vicinity envelope, not an excavation boundary or surveyed supply area. Retained history does not assert uninterrupted furnace operation. No steelmaking or blast-furnace adoption elsewhere is inferred.",
+      "sources": [
+        "unesco-coalbrookdale"
+      ],
+      "scope": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -2.52,
+                52.61
+              ],
+              [
+                -2.46,
+                52.61
+              ],
+              [
+                -2.46,
+                52.67
+              ],
+              [
+                -2.52,
+                52.67
+              ],
+              [
+                -2.52,
+                52.61
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "industrial-tieshenggou-cast",
+      "package": "iron",
+      "name": "Cast-iron smelting at Tieshenggou - vicinity hypothesis",
+      "basis": "regional assumption",
+      "seed": "iron-tieshenggou-cast",
+      "from_year": 100,
+      "through_year": 2026,
+      "date_label": "After the latest day of the selected source envelope",
+      "components": [
+        "ore smelting",
+        "cast-iron production"
+      ],
+      "meaning": "Possible process access in a schematic site vicinity, not countrywide manufacture.",
+      "summary": "Furnace remains support cast-iron production. The selected first-century BCE to first-century CE envelope is not a first-invention date.",
+      "assumption": "Original schematic envelope around an approximate source-place anchor, not an excavation boundary or measured supply area. Retention does not assert uninterrupted production. No mechanism or itinerary between sites is inferred.",
+      "sources": [
+        "liu-chinese-furnaces-2017",
+        "tieshenggou-place"
+      ],
+      "scope": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                113.0,
+                34.589999999999996
+              ],
+              [
+                113.06,
+                34.589999999999996
+              ],
+              [
+                113.06,
+                34.65
+              ],
+              [
+                113.0,
+                34.65
+              ],
+              [
+                113.0,
+                34.589999999999996
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "industrial-akhsiket-crucible",
+      "package": "iron",
+      "name": "Crucible steel production at Akhsiket - vicinity hypothesis",
+      "basis": "regional assumption",
+      "seed": "iron-akhsiket-crucible",
+      "from_year": 1199,
+      "through_year": 2026,
+      "date_label": "After the latest day of the selected source envelope",
+      "components": [
+        "crucible steel production"
+      ],
+      "meaning": "Possible process access in a schematic site vicinity, not countrywide manufacture.",
+      "summary": "Crucible debris supports steel production by carburising iron. It does not establish local ore smelting or a proven transmission from Merv.",
+      "assumption": "Original schematic envelope around an approximate source-place anchor, not an excavation boundary or measured supply area. Retention does not assert uninterrupted production. No mechanism or itinerary between sites is inferred.",
+      "sources": [
+        "craddock-lang-2004",
+        "rehren-papachristou-2003",
+        "akhsiket-place"
+      ],
+      "scope": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                71.42,
+                40.86
+              ],
+              [
+                71.48,
+                40.86
+              ],
+              [
+                71.48,
+                40.92
+              ],
+              [
+                71.42,
+                40.92
+              ],
+              [
+                71.42,
+                40.86
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "regional-otaki-writing-access",
+      "package": "writing",
+      "name": "Otaki school access - selected vicinity",
+      "basis": "regional assumption",
+      "seed": "writing-otaki-teaching-1858",
+      "from_year": 1858,
+      "through_year": 2026,
+      "date_label": "After the dated teacher account; retained contact history",
+      "components": [
+        "written recording"
+      ],
+      "meaning": "Possible access near a documented teaching context, not uniform proficiency.",
+      "summary": "A local learning account motivates a bounded vicinity hypothesis.",
+      "assumption": "Original schematic town-vicinity envelope around an approximate index, not an attendance catchment or surveyed campus. It does not establish access for everyone, representative attainment, continuous teaching or the origin of Maori knowledge.",
+      "sources": [
+        "ajhr-otaki-1858",
+        "otaki-place-context"
+      ],
+      "scope": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                175.1,
+                -40.79
+              ],
+              [
+                175.18,
+                -40.79
+              ],
+              [
+                175.18,
+                -40.71
+              ],
+              [
+                175.1,
+                -40.71
+              ],
+              [
+                175.1,
+                -40.79
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "regional-otaki-mathematics-access",
+      "package": "mathematics",
+      "name": "Otaki school access - selected vicinity",
+      "basis": "regional assumption",
+      "seed": "mathematics-otaki-teaching-1858",
+      "from_year": 1858,
+      "through_year": 2026,
+      "date_label": "After the dated teacher account; retained contact history",
+      "components": [
+        "arithmetic calculation"
+      ],
+      "meaning": "Possible access near a documented teaching context, not uniform proficiency.",
+      "summary": "A local learning account motivates a bounded vicinity hypothesis.",
+      "assumption": "Original schematic town-vicinity envelope around an approximate index, not an attendance catchment or surveyed campus. It does not establish access for everyone, representative attainment, continuous teaching or the origin of Maori knowledge.",
+      "sources": [
+        "ajhr-otaki-1858",
+        "otaki-place-context"
+      ],
+      "scope": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                175.1,
+                -40.79
+              ],
+              [
+                175.18,
+                -40.79
+              ],
+              [
+                175.18,
+                -40.71
+              ],
+              [
+                175.1,
+                -40.71
+              ],
+              [
+                175.1,
+                -40.79
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "regional-maketu-writing-access",
+      "package": "writing",
+      "name": "Maketu school access - selected vicinity",
+      "basis": "regional assumption",
+      "seed": "writing-maketu-teaching-1867",
+      "from_year": 1867,
+      "through_year": 2026,
+      "date_label": "After the dated teacher account; retained contact history",
+      "components": [
+        "written recording"
+      ],
+      "meaning": "Possible access near a documented teaching context, not uniform proficiency.",
+      "summary": "A local learning account motivates a bounded vicinity hypothesis.",
+      "assumption": "Original schematic town-vicinity envelope around an approximate index, not an attendance catchment or surveyed campus. It does not establish access for everyone, representative attainment, continuous teaching or the origin of Maori knowledge.",
+      "sources": [
+        "ajhr-school-visits-1867",
+        "maketu-place-context"
+      ],
+      "scope": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                176.41,
+                -37.8
+              ],
+              [
+                176.49,
+                -37.8
+              ],
+              [
+                176.49,
+                -37.72
+              ],
+              [
+                176.41,
+                -37.72
+              ],
+              [
+                176.41,
+                -37.8
+              ]
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "regional-maketu-mathematics-access",
+      "package": "mathematics",
+      "name": "Maketu school access - selected vicinity",
+      "basis": "regional assumption",
+      "seed": "mathematics-maketu-teaching-1867",
+      "from_year": 1867,
+      "through_year": 2026,
+      "date_label": "After the dated teacher account; retained contact history",
+      "components": [
+        "arithmetic calculation"
+      ],
+      "meaning": "Possible access near a documented teaching context, not uniform proficiency.",
+      "summary": "A local learning account motivates a bounded vicinity hypothesis.",
+      "assumption": "Original schematic town-vicinity envelope around an approximate index, not an attendance catchment or surveyed campus. It does not establish access for everyone, representative attainment, continuous teaching or the origin of Maori knowledge.",
+      "sources": [
+        "ajhr-school-visits-1867",
+        "maketu-place-context"
+      ],
+      "scope": {
+        "kind": "geometry",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                176.41,
+                -37.8
+              ],
+              [
+                176.49,
+                -37.8
+              ],
+              [
+                176.49,
+                -37.72
+              ],
+              [
+                176.41,
+                -37.72
+              ],
+              [
+                176.41,
+                -37.8
               ]
             ]
           ]

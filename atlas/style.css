@@ -56,6 +56,7 @@ a {
 }
 .masthead {
   position: absolute;
+  z-index: 5;
   left: 30px;
   right: 30px;
   top: 22px;
@@ -90,6 +91,138 @@ a {
 }
 .masthead .quiet {
   background: #f9f7f0e8;
+}
+.guide-actions {
+  display: flex;
+  gap: 6px;
+}
+.guide-actions button {
+  min-height: 44px;
+}
+.guide-dialog {
+  width: min(680px, calc(100vw - 32px));
+  max-width: 680px;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.guide-heading {
+  position: sticky;
+  top: -32px;
+  z-index: 1;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--paper);
+  padding: 16px 0 8px;
+}
+.guide-heading h2 {
+  margin: 8px 0 12px;
+}
+.guide-heading .close {
+  position: static;
+  flex: 0 0 44px;
+  min-height: 44px;
+}
+.guide-dialog p,
+.guide-dialog li,
+.guide-dialog dd {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.help-steps {
+  padding-left: 22px;
+}
+.help-steps li {
+  margin-bottom: 12px;
+}
+.legend-list > div,
+.keyboard-guide > div {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.legend-list dt,
+.keyboard-guide dt {
+  font-size: 14px;
+  font-weight: 600;
+}
+.legend-list dd,
+.keyboard-guide dd {
+  margin: 6px 0 0;
+}
+.legend-symbol {
+  display: inline-block;
+  width: 26px;
+  height: 17px;
+  border: 1px solid #315e4f;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.legend-symbol.evidence {
+  background: #427b68;
+}
+.legend-symbol.regional {
+  background: #5279b5;
+}
+.legend-symbol.polity {
+  background: repeating-linear-gradient(45deg, #bf9147 0 3px, #f9f7f0 3px 6px);
+}
+.legend-symbol.contact {
+  background: #52949a;
+}
+.legend-symbol.relocation {
+  background: #8367a0;
+}
+.legend-symbol.network {
+  background: #6a77aa;
+}
+.legend-symbol.marker {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #315e4f;
+  border-radius: 50%;
+  margin-right: 18px;
+}
+.legend-symbol.route {
+  height: 0;
+  border: 0;
+  border-top: 2px dashed #664d84;
+}
+.legend-symbol.territory {
+  background: linear-gradient(90deg, #b89568 50%, #9aaf8c 50%);
+}
+.legend-symbol.blank {
+  background: #eeeade;
+}
+.guide-dialog kbd {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 1px 4px;
+  font: inherit;
+}
+@media (max-width: 650px) {
+  .masthead .brand span {
+    display: none;
+  }
+  .guide-actions {
+    gap: 2px;
+  }
+  .guide-actions button {
+    padding: 6px 8px;
+  }
+  .guide-dialog {
+    padding: 20px;
+    max-height: 90dvh;
+  }
+  .guide-heading {
+    top: -20px;
+  }
+}
+@media (max-width: 380px) {
+  .about-extra {
+    display: none;
+  }
 }
 .card {
   background: #f9f7f0f5;

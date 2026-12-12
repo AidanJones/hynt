@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "software": {
+    "name": "IOSACal",
+    "version": "0.7.0",
+    "url": "https://pypi.org/project/iosacal/0.7.0/",
+    "doi": "10.5281/zenodo.630455",
+    "wheel_sha256": "c2c03f1ef0d9c8b662e189ade7d07daac71540887a7623e615b203b07471c78e",
+    "source_sha256": {
+      "iosacal/core.py": "4dd7226cb65a4a028dfd11154a1e56246ea19c00c8e25a3b98b2a108cf564d16",
+      "iosacal/hpd.py": "87e8dfb20affe197d6bfddefbb636c8fa8ca0d7acaa369d188be7e3703b95c87"
+    },
+    "dependencies": {
+      "iosacal": "0.7.0",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "click": "8.5.1",
+      "contourpy": "1.4.0",
+      "cycler": "0.12.1",
+      "fonttools": "4.69.1",
+      "kiwisolver": "1.5.1",
+      "packaging": "26.3",
+      "pillow": "13.0.0",
+      "pyparsing": "3.3.3",
+      "python-dateutil": "4.0.0",
+      "tzdata": "2026.6"
+    }
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "curve_sha256": "974a66649f2ac8a53e6c99e256b019ac6982f999b12dcf7193162d4c1c09168e",
+  "atlas_code_sha256": "2941be262aa201fab534389475a23f5d4f622e4c47fd7e914308efba0ed163c3",
+  "adapter_code_sha256": "e0bc2231f707623b6b5d89f51f044874b9ae9532f4ed2db27f9bf2a36eb7b763",
+  "settings": {
+    "curve_file": "pipeline/raw/intcal20.14c",
+    "calendar_grid_years": 1,
+    "normalized": true,
+    "native_hpd_target": 0.954,
+    "cutoff_lab_sigmas": [
+      5,
+      8,
+      12
+    ],
+    "density_tolerance_at_cutoff_12": 1e-12
+  },
+  "interpretation": "Independent normal-age density check; native threshold and calendar-label conventions differ. No independent validation of laboratory/sample assumptions or a new mapped chronology.",
+  "results": [
+    {
+      "attestation": "farming-guila-naquitz-d10",
+      "lab_id": "Beta-132510",
+      "input_age_bp": 5410,
+      "input_sd": 40,
+      "mapped_range": [
+        -4340,
+        -4220
+      ],
+      "atlas_ranges": [
+        {
+          "from_year": -4346,
+          "to_year": -4226,
+          "probability": 0.811766292398
+        },
+        {
+          "from_year": -4197,
+          "to_year": -4166,
+          "probability": 0.090643524134
+        },
+        {
+          "from_year": -4123,
+          "to_year": -4115,
+          "probability": 0.009032273193
+        },
+        {
+          "from_year": -4096,
+          "to_year": -4065,
+          "probability": 0.042607859202
+        }
+      ],
+      "atlas_retained_probability": 0.954049948927,
+      "scenarios": [
+        {
+          "cutoff_lab_sigmas": 5,
+          "points": 459,
+          "density_metrics": {
+            "total_variation": 1.4481671669196862e-06,
+            "max_probability_difference": 2.4584361846604164e-07,
+            "reference_mass_outside_independent_support": 1.448167166979141e-06
+          },
+          "native_hpd_ranges": [
+            {
+              "oldest_cal_bp": 6295,
+              "youngest_cal_bp": 6176,
+              "from_year": -4346,
+              "to_year": -4227,
+              "probability": 0.8108544302903598,
+              "native_ce_label": "BCE 4345 - BCE 4226 (81.1%)"
+            },
+            {
+              "oldest_cal_bp": 6146,
+              "youngest_cal_bp": 6115,
+              "from_year": -4197,
+              "to_year": -4166,
+              "probability": 0.09064365540080946,
+              "native_ce_label": "BCE 4196 - BCE 4165 (9.1%)"
+            },
+            {
+              "oldest_cal_bp": 6072,
+              "youngest_cal_bp": 6064,
+              "from_year": -4123,
+              "to_year": -4115,
+              "probability": 0.009032286273418268,
+              "native_ce_label": "BCE 4122 - BCE 4114 (0.9%)"
+            },
+            {
+              "oldest_cal_bp": 6045,
+              "youngest_cal_bp": 6014,
+              "from_year": -4096,
+              "to_year": -4065,
+              "probability": 0.04260792090522366,
+              "native_ce_label": "BCE 4095 - BCE 4064 (4.3%)"
+            }
+          ],
+          "native_retained_probability": 0.9531382928698111,
+          "atlas_only_selected_cal_bp": [
+            6175
+          ],
+          "iosacal_only_selected_cal_bp": [],
+          "aligned_selection_matches_atlas": false
+        },
+        {
+          "cutoff_lab_sigmas": 8,
+          "points": 599,
+          "density_metrics": {
+            "total_variation": 5.258825030514243e-13,
+            "max_probability_difference": 5.887483149419826e-14,
+            "reference_mass_outside_independent_support": 5.258812583287653e-13
+          },
+          "native_hpd_ranges": [
+            {
+              "oldest_cal_bp": 6295,
+              "youngest_cal_bp": 6176,
+              "from_year": -4346,
+              "to_year": -4227,
+              "probability": 0.810853256038023,
+              "native_ce_label": "BCE 4345 - BCE 4226 (81.1%)"
+            },
+            {
+              "oldest_cal_bp": 6146,
+              "youngest_cal_bp": 6115,
+              "from_year": -4197,
+              "to_year": -4166,
+              "probability": 0.09064352413369148,
+              "native_ce_label": "BCE 4196 - BCE 4165 (9.1%)"
+            },
+            {
+              "oldest_cal_bp": 6072,
+              "youngest_cal_bp": 6064,
+              "from_year": -4123,
+              "to_year": -4115,
+              "probability": 0.009032273193162596,
+              "native_ce_label": "BCE 4122 - BCE 4114 (0.9%)"
+            },
+            {
+              "oldest_cal_bp": 6045,
+              "youngest_cal_bp": 6014,
+              "from_year": -4096,
+              "to_year": -4065,
+              "probability": 0.04260785920185396,
+              "native_ce_label": "BCE 4095 - BCE 4064 (4.3%)"
+            }
+          ],
+          "native_retained_probability": 0.953136912566731,
+          "atlas_only_selected_cal_bp": [
+            6175
+          ],
+          "iosacal_only_selected_cal_bp": [],
+          "aligned_selection_matches_atlas": true
+        },
+        {
+          "cutoff_lab_sigmas": 12,
+          "points": 1124,
+          "density_metrics": {
+            "total_variation": 1.1148585147415278e-16,
+            "max_probability_difference": 3.469446951953614e-18,
+            "reference_mass_outside_independent_support": 7.614737923725951e-27
+          },
+          "native_hpd_ranges": [
+            {
+              "oldest_cal_bp": 6295,
+              "youngest_cal_bp": 6176,
+              "from_year": -4346,
+              "to_year": -4227,
+              "probability": 0.8108532560375967,
+              "native_ce_label": "BCE 4345 - BCE 4226 (81.1%)"
+            },
+            {
+              "oldest_cal_bp": 6146,
+              "youngest_cal_bp": 6115,
+              "from_year": -4197,
+              "to_year": -4166,
+              "probability": 0.09064352413364381,
+              "native_ce_label": "BCE 4196 - BCE 4165 (9.1%)"
+            },
+            {
+              "oldest_cal_bp": 6072,
+              "youngest_cal_bp": 6064,
+              "from_year": -4123,
+              "to_year": -4115,
+              "probability": 0.009032273193157846,
+              "native_ce_label": "BCE 4122 - BCE 4114 (0.9%)"
+            },
+            {
+              "oldest_cal_bp": 6045,
+              "youngest_cal_bp": 6014,
+              "from_year": -4096,
+              "to_year": -4065,
+              "probability": 0.04260785920183156,
+              "native_ce_label": "BCE 4095 - BCE 4064 (4.3%)"
+            }
+          ],
+          "native_retained_probability": 0.9531369125662299,
+          "atlas_only_selected_cal_bp": [
+            6175
+          ],
+          "iosacal_only_selected_cal_bp": [],
+          "aligned_selection_matches_atlas": true
+        }
+      ]
+    },
+    {
+      "attestation": "farming-guila-naquitz-c9",
+      "lab_id": "Beta-132511",
+      "input_age_bp": 5420,
+      "input_sd": 60,
+      "mapped_range": [
+        -4355,
+        -4065
+      ],
+      "atlas_ranges": [
+        {
+          "from_year": -4359,
+          "to_year": -4212,
+          "probability": 0.702002541385
+        },
+        {
+          "from_year": -4209,
+          "to_year": -4159,
+          "probability": 0.118235442967
+        },
+        {
+          "from_year": -4136,
+          "to_year": -4054,
+          "probability": 0.134279202145
+        }
+      ],
+      "atlas_retained_probability": 0.954517186497,
+      "scenarios": [
+        {
+          "cutoff_lab_sigmas": 5,
+          "points": 588,
+          "density_metrics": {
+            "total_variation": 1.2922425463827999e-06,
+            "max_probability_difference": 7.381116567024465e-08,
+            "reference_mass_outside_independent_support": 1.2922425463922595e-06
+          },
+          "native_hpd_ranges": [
+            {
+              "oldest_cal_bp": 6308,
+              "youngest_cal_bp": 6162,
+              "from_year": -4359,
+              "to_year": -4213,
+              "probability": 0.7012825354338421,
+              "native_ce_label": "BCE 4358 - BCE 4212 (70.1%)"
+            },
+            {
+              "oldest_cal_bp": 6158,
+              "youngest_cal_bp": 6108,
+              "from_year": -4209,
+              "to_year": -4159,
+              "probability": 0.1182355957565254,
+              "native_ce_label": "BCE 4208 - BCE 4158 (11.8%)"
+            },
+            {
+              "oldest_cal_bp": 6085,
+              "youngest_cal_bp": 6003,
+              "from_year": -4136,
+              "to_year": -4054,
+              "probability": 0.13427937566661705,
+              "native_ce_label": "BCE 4135 - BCE 4053 (13.4%)"
+            }
+          ],
+          "native_retained_probability": 0.9537975068569846,
+          "atlas_only_selected_cal_bp": [
+            6161
+          ],
+          "iosacal_only_selected_cal_bp": [],
+          "aligned_selection_matches_atlas": false
+        },
+        {
+          "cutoff_lab_sigmas": 8,
+          "points": 1127,
+          "density_metrics": {
+            "total_variation": 1.0813811959306352e-14,
+            "max_probability_difference": 2.8977551667022866e-15,
+            "reference_mass_outside_independent_support": 1.0820982747337952e-14
+          },
+          "native_hpd_ranges": [
+            {
+              "oldest_cal_bp": 6308,
+              "youngest_cal_bp": 6162,
+              "from_year": -4359,
+              "to_year": -4213,
+              "probability": 0.7012816292067202,
+              "native_ce_label": "BCE 4358 - BCE 4212 (70.1%)"
+            },
+            {
+              "oldest_cal_bp": 6158,
+              "youngest_cal_bp": 6108,
+              "from_year": -4209,
+              "to_year": -4159,
+              "probability": 0.11823544296745932,
+              "native_ce_label": "BCE 4208 - BCE 4158 (11.8%)"
+            },
+            {
+              "oldest_cal_bp": 6085,
+              "youngest_cal_bp": 6003,
+              "from_year": -4136,
+              "to_year": -4054,
+              "probability": 0.13427920214509614,
+              "native_ce_label": "BCE 4135 - BCE 4053 (13.4%)"
+            }
+          ],
+          "native_retained_probability": 0.9537962743192757,
+          "atlas_only_selected_cal_bp": [
+            6161
+          ],
+          "iosacal_only_selected_cal_bp": [],
+          "aligned_selection_matches_atlas": true
+        },
+        {
+          "cutoff_lab_sigmas": 12,
+          "points": 1813,
+          "density_metrics": {
+            "total_variation": 1.5017707980883476e-16,
+            "max_probability_difference": 5.204170427930421e-18,
+            "reference_mass_outside_independent_support": 1.495137509077652e-30
+          },
+          "native_hpd_ranges": [
+            {
+              "oldest_cal_bp": 6308,
+              "youngest_cal_bp": 6162,
+              "from_year": -4359,
+              "to_year": -4213,
+              "probability": 0.7012816292067128,
+              "native_ce_label": "BCE 4358 - BCE 4212 (70.1%)"
+            },
+            {
+              "oldest_cal_bp": 6158,
+              "youngest_cal_bp": 6108,
+              "from_year": -4209,
+              "to_year": -4159,
+              "probability": 0.11823544296745807,
+              "native_ce_label": "BCE 4208 - BCE 4158 (11.8%)"
+            },
+            {
+              "oldest_cal_bp": 6085,
+              "youngest_cal_bp": 6003,
+              "from_year": -4136,
+              "to_year": -4054,
+              "probability": 0.13427920214509473,
+              "native_ce_label": "BCE 4135 - BCE 4053 (13.4%)"
+            }
+          ],
+          "native_retained_probability": 0.9537962743192656,
+          "atlas_only_selected_cal_bp": [
+            6161
+          ],
+          "iosacal_only_selected_cal_bp": [],
+          "aligned_selection_matches_atlas": true
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

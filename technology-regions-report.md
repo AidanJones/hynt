@@ -1,9 +1,9 @@
 # Regional technology coverage — 15 November 2026
 
-**Current implementation, 8 December 2026:** 51 observations, 59 regional records and 165 sparse claims share the existing S2 geometry. Component filtering and combined milestone navigation are implemented. Explicit mechanism rules replace automatic distance circles; real USGS/NRW catchment pilots restrict paper supply near Philadelphia and iron-object contact in Wales. See [implementation, sources and follow-ups](TECHNOLOGY_ROADMAP_IMPLEMENTATION.md). Earlier counts and proposals below are historical baselines.
+**Current implementation, 12 December 2026:** 78 observations, 74 regional records and 206 sparse claims share the existing S2 geometry. Component filtering and combined milestone navigation are implemented. Explicit mechanism rules replace automatic distance circles; real USGS/NRW catchment pilots restrict paper supply near Philadelphia and iron-object contact in Wales. See [implementation, sources and follow-ups](TECHNOLOGY_FOLLOWUP_IMPLEMENTATION.md). Earlier counts and proposals below are historical baselines.
 
 <!-- FIGURES: current as of data revision 5f433377139a6eeaeacbdc894b70f8805b72c8b5; regenerate with `python -m pipeline.report_figures --write` -->
-> **Figures current as of `5f43337`** — Sparse spread claims: 184 · Shared cell sets: 139 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14697189 · Technology packages: 7 · Technology attestations: 62 · Polity entities: 1444 · Polity shapes: 13412
+> **Figures current as of `5f43337`** — Sparse spread claims: 206 · Shared cell sets: 143 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14749537 · Technology packages: 7 · Technology attestations: 78 · Polity entities: 1444 · Polity shapes: 13412
 
 **Implemented migration, 22 November:** the fixed 955-cell v1 ledger described below has been replaced by 8,412 hierarchical S2 land cells, shared viewport geometry and 54 sparse source-linked claims. See [MAP_CELLS_AND_TIME.md](MAP_CELLS_AND_TIME.md) for the current schema, day navigation, size measurements and limitations. All v1 counts and proposed-work language below are historical.
 

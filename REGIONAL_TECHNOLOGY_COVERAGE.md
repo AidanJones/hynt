@@ -1,7 +1,7 @@
 # Regional technology coverage — first increment
 
 <!-- FIGURES: current as of data revision 5f433377139a6eeaeacbdc894b70f8805b72c8b5; regenerate with `python -m pipeline.report_figures --write` -->
-> **Figures current as of `5f43337`** — Sparse spread claims: 184 · Shared cell sets: 139 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14697189 · Technology packages: 7 · Technology attestations: 62 · Polity entities: 1444 · Polity shapes: 13412
+> **Figures current as of `5f43337`** — Sparse spread claims: 206 · Shared cell sets: 143 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14749537 · Technology packages: 7 · Technology attestations: 78 · Polity entities: 1444 · Polity shapes: 13412
 
 Implemented locally on 23 November 2026; not published.
 
@@ -11,7 +11,7 @@ The 1771 North American gap was missing research, not historical absence. Added 
 
 Three additional regional hypotheses cover New England from a chosen mid-century 1650 milestone, selected Atlantic colonial connections from 1750, and selected Andean numerical-accounting regions from 1500. The existing independent Maya footprint remains. These boundaries are schematic; neither navigators' skills nor European arrival establishes maths in every American locality. The regional models indicate access to selected practices and retain that availability forward as a hypothesis, without claiming unchanged institutions or universal education.
 
-The current dataset has 62 observations, 67 regional records, **184 sparse claims and 139 shared cell sets**. Seeded regional hypotheses wait for their specific evidence and retain its component limits. The earlier paper/printing expansion and later institutional/workshop additions are documented separately. See [the implementation](TECHNOLOGY_ROADMAP_IMPLEMENTATION.md). Historical coverage outside this catalogue remains partial.
+The current dataset has 78 observations, 74 regional records, **206 sparse claims and 143 shared cell sets**. Seeded regional hypotheses wait for their specific evidence and retain its component limits. The earlier paper/printing expansion and later institutional/workshop additions are documented separately. See [the implementation](TECHNOLOGY_ROADMAP_IMPLEMENTATION.md). Historical coverage outside this catalogue remains partial.
 
 ## Correction: historical regional milestones
 
@@ -44,7 +44,7 @@ The first two records are explicitly **regional availability assumptions**, disp
 
 `pipeline/curated/technology-coverage.json` contains independent regional records with technology, components, meaning, sources, date limits and either a world-land scope or original Polygon/MultiPolygon geometry. `pipeline.technologies` validates and publishes them alongside the selected observations. `pipeline.spread` intersects regional geometry with existing S2 cells and shares the resulting cell memberships. It emits finite half-open validity intervals and distinct coverage IDs, without creating artificial point attestations or recursive seeds. Global coverage shares one target set across both packages.
 
-The atlas now contains 184 sparse claims and 139 shared cell sets, including regional hypotheses, explicit mechanism scenarios and the bounded real-catchment pilot. Geometry remains shared. There are no daily world snapshots. Package revision hashes include curated coverage and its source metadata. No new schema version is required: the v2 sparse ledger now has regional claim bases and coverage references alongside direct, polity and reach claims. Consumers must classify by basis/reference rather than requiring every claim to have point evidence.
+The atlas now contains 206 sparse claims and 143 shared cell sets, including regional hypotheses, explicit mechanism scenarios and the bounded real-catchment pilot. Geometry remains shared. There are no daily world snapshots. Package revision hashes include curated coverage and its source metadata. No new schema version is required: the v2 sparse ledger now has regional claim bases and coverage references alongside direct, polity and reach claims. Consumers must classify by basis/reference rather than requiring every claim to have point evidence.
 
 Rebuild with `python -m pipeline.technologies` followed by `python -m pipeline.spread`, or use the normal full pipeline. A geometry/cell-grid change still requires rebuilding map cells first.
 

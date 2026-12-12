@@ -60,3 +60,18 @@ def test_contextual_african_and_maya_dates_do_not_import_unreviewed_capabilities
     iron=records['iron-rwanda-burundi-sixth-century']
     assert (iron['date_from'],iron['date_to'])==(500,599)
     assert all(not r['polity_eligible'] for r in (millet,calendar,iron))
+
+
+def test_second_shared_object_and_cast_production_have_independent_scope():
+    data = enrich(validate(load_curated()))
+    records = {a['id']: a for a in data['attestations']}
+    members = [a for a in records.values() if a.get('object_id') == 'jikji-1377']
+    assert {a['package'] for a in members} == {'printing', 'paper', 'writing'}
+    assert all(a['date_from'] == a['date_to'] == 1377 for a in members)
+    assert all(not a['polity_eligible'] for a in members)
+    assert records['paper-jikji']['capabilities'] == ['paper-use']
+    assert records['iron-coalbrookdale-coke']['capabilities'] == ['iron-smelting', 'iron-cast-production']
+    assert 'iron-cast-production' not in records['iron-xinzheng-cast']['capabilities']
+    coverage = next(c for c in data['coverage'] if c.get('seed') == 'iron-coalbrookdale-coke')
+    assert coverage['effective_from'] == day_number(1709, 12, 31)
+    assert not any(t['origin'] in {a['id'] for a in members} for t in data['transmissions'])

@@ -30,7 +30,7 @@
   <div id="comparison-map" aria-label="Synchronized religion comparison map" hidden></div>
   <div id="compare-labels" hidden><span>Polity claims / control</span><span id="religion-mode-label">Official religion proxy</span></div>
   <button id="controls-toggle" aria-controls="map-controls" aria-expanded="true">Hide controls</button>
-  <header class="masthead"><a class="brand" href="./" aria-label="Hynt home">hynt<span>THE HUMAN HISTORY ATLAS</span></a><button id="about-button" class="quiet">About & sources ↗</button></header>
+  <header class="masthead"><a class="brand" href="./" aria-label="Hynt home">hynt<span>THE HUMAN HISTORY ATLAS</span></a><nav class="guide-actions" aria-label="Help and information"><button id="help-button" class="quiet" data-open-guide="help" aria-controls="help" aria-haspopup="dialog" aria-keyshortcuts="?">Help <span aria-hidden="true">?</span></button><button id="map-key-button" class="quiet" data-open-guide="map-key" aria-controls="map-key" aria-haspopup="dialog">Map key</button><button id="about-button" class="quiet" aria-haspopup="dialog" aria-controls="about" aria-label="About & sources ↗">About <span class="about-extra">& sources ↗</span></button></nav></header>
   <aside id="map-controls" class="controls card" aria-label="Map controls">
     <div class="eyebrow">A WORLD IN MOTION</div><h1>Follow technology<br>through time.</h1>
     <p class="intro">Explore inferred reach across the world. Click a shaded area to inspect its evidence, sources and assumptions.</p>
@@ -163,6 +163,49 @@
     <div class="track"><label class="sr-only" for="year-slider">Year</label><input id="year-slider" type="range" min="0" max="5425" value="3516" step="1"><div class="ticks" aria-hidden="true"><span>3400 BCE</span><span>2000 BCE</span><span>1000 BCE</span><span>1 CE</span><span>1000 CE</span><span>2026 CE</span></div></div>
     <div class="timeline-bottom"><div class="playback"><button id="previous" aria-label="Previous year">‹</button><button id="play" class="play" aria-label="Play timeline">▶</button><button id="next" aria-label="Next year">›</button><label class="sr-only" for="speed">Playback speed</label><select id="speed"><option value="1">1 year / sec</option><option value="10" selected>10 years / sec</option><option value="100">100 years / sec</option></select></div><span id="feature-count">Preparing data</span><button id="share" class="quiet">Copy view link ↗</button></div>
   </section>
+  <dialog id="help" class="guide-dialog" aria-labelledby="help-title">
+    <div class="guide-heading"><div><div class="eyebrow">GETTING STARTED</div><h2 id="help-title">Follow an idea through time.</h2></div><button class="close" data-close-guide aria-label="Close help" autofocus>×</button></div>
+    <p>Hynt combines selected historical evidence with explicit assumptions about where technology may have reached. It is a sourced exploration, not a complete record of adoption.</p>
+    <ol class="help-steps">
+      <li><strong>Choose a technology.</strong> Open the controls, then “Explore technology packages”. Pick writing, mathematics, ironworking or another package. “Show a component” narrows it to a particular skill.</li>
+      <li><strong>Move through time.</strong> Use the year slider, type a year such as <strong>1771 CE</strong> or <strong>700 BCE</strong>, or use the evidence-date buttons above the timeline. “First milestone date” and “Next milestone date” follow the selected journey; “Modern coverage” jumps to the present-day assumptions when available.</li>
+      <li><strong>Ask why a place is shaded.</strong> Click an icon or shaded area for its dates, source links, components and assumptions. Open “Inspect this contact area” where offered to examine the contact scenario; use “Exit local view” to return.</li>
+    </ol>
+    <button id="help-start" class="technology-entry" disabled>Explore technology spread ↗</button>
+    <h3>Evidence and inferred reach</h3>
+    <p>“Inferred reach” is the default. It includes labelled regional, polity and contact assumptions alongside evidence. Switch “Regional coverage” to “Evidence only” to compare with observations, or hide it to see the markers. The <strong>Map key</strong> button explains every colour and line style.</p>
+    <p>A point locates selected evidence; it does not say that only that point had the skill. A shaded map cell is a display area, not a surveyed border. Valleys, trade contacts and routes can suggest possible reach, but they do not prove intermediate adoption. Colours and opacity are not probability scores.</p>
+    <h3>What the dates mean</h3>
+    <p>“Recorded by this year” retains earlier evidence; it does not prove continuous or universal use. “Dated to this year” selects overlapping date windows. “Exact day” refines navigation, not the precision of a source. There is no civil year zero. BP counts back from 1950 CE; ya counts back from 2026 CE.</p>
+    <h3>Find, compare and share</h3>
+    <p>Search for a polity or evidence record, choose a region, or drag and zoom the map. Hide controls to make room. Turn layers on or off to compare them. Trade-route history can show all catalogue periods together; muted routes are inactive at the selected date. “Copy view link” preserves the date, layers, filters and map position for another visit.</p>
+    <h3>Keyboard and touch</h3>
+    <dl class="keyboard-guide"><div><dt><kbd>?</kbd></dt><dd>Open Help while outside text fields and menus.</dd></div><div><dt><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></dt><dd>Move between controls. Use Enter or Space to activate buttons.</dd></div><div><dt>Arrow keys</dt><dd>Adjust the focused year slider, or pan when the map is focused. The map also accepts + and − to zoom.</dd></div><div><dt><kbd>Esc</kbd></dt><dd>Close this popup and return to the control that opened it.</dd></div></dl>
+    <p>On touchscreens, drag to pan and pinch to zoom. The + and − map buttons offer another way to zoom.</p>
+    <h3>Read gaps carefully</h3>
+    <p>Blank land means a gap in this selected dataset or filter, not absence of people or knowledge. Boundaries are approximate, and coastlines and terrain are present-day. “About & sources” explains attribution and data limits; each selected record links to its own evidence.</p>
+  </dialog>
+  <dialog id="map-key" class="guide-dialog" aria-labelledby="map-key-title">
+    <div class="guide-heading"><div><div class="eyebrow">READING THE MAP</div><h2 id="map-key-title">Map key</h2></div><button class="close" data-close-guide aria-label="Close map key" autofocus>×</button></div>
+    <p>Only enabled layers and the selected technology are shown. Click map features for their evidence and limits. These colours identify the kind of claim, not its certainty.</p>
+    <h3>Technology coverage</h3>
+    <dl class="legend-list">
+      <div><dt><span class="legend-symbol evidence" aria-hidden="true"></span>Green · evidence cell</dt><dd>Selected dated evidence in a display cell. Lighter green marks a date window; it does not imply every place in the cell used the technology.</dd></div>
+      <div><dt><span class="legend-symbol regional" aria-hidden="true"></span>Blue · regional coverage</dt><dd>A sourced regional scope or availability assumption. Read the selected area's date, capabilities and limits.</dd></div>
+      <div><dt><span class="legend-symbol polity" aria-hidden="true"></span>Ochre hatching · polity assumption</dt><dd>Coverage inferred from a dated polity overlap, not proof of use across the whole polity or map cell.</dd></div>
+      <div><dt><span class="legend-symbol contact" aria-hidden="true"></span>Teal · possible contact</dt><dd>A bounded local, valley or catchment scenario. Contact and adoption are hypotheses; terrain is present-day.</dd></div>
+      <div><dt><span class="legend-symbol relocation" aria-hidden="true"></span>Purple · relocation corridor</dt><dd>A hypothetical corridor between linked observations, not confirmed use at every intermediate place.</dd></div>
+      <div><dt><span class="legend-symbol network" aria-hidden="true"></span>Blue-violet · trade-network reach</dt><dd>Possible reach using selected dated route contacts. A trade connection does not establish adoption.</dd></div>
+    </dl>
+    <h3>Markers, routes and other layers</h3>
+    <dl class="legend-list">
+      <div><dt><span class="legend-symbol marker" aria-hidden="true"></span>Evidence icons</dt><dd>A selected observation, object, place or account. A hollow icon indicates a date window; marker colours distinguish technologies, not confidence.</dd></div>
+      <div><dt><span class="legend-symbol route" aria-hidden="true"></span>Dashed connections</dt><dd>Schematic technology, migration or trade connections. They are not surveyed paths. Trade-route details distinguish active dates, inactive history and proposed links.</dd></div>
+      <div><dt><span class="legend-symbol territory" aria-hidden="true"></span>Coloured territories</dt><dd>With the polity layer enabled, colours distinguish approximate claims or control. Culture and religion layers have their own source-specific meanings; none defines a single ethnicity or language.</dd></div>
+      <div><dt><span class="legend-symbol blank" aria-hidden="true"></span>Blank land</dt><dd>No matching record in this selection. It is not evidence of absence. Overlapping layers can mix colours; hide a layer to compare.</dd></div>
+    </dl>
+    <p><strong>Not every technology spread from one origin.</strong> Independent inventions stay separate unless a cited connection supports linking them. Modern coverage is an availability assumption, not universal proficiency.</p>
+  </dialog>
   <dialog id="about" aria-labelledby="about-title"><button id="close-about" class="close" aria-label="Close about">×</button><div class="eyebrow">ABOUT THIS ATLAS</div><h2 id="about-title">The map is a question,<br>not the final word.</h2><p>Hynt traces changing political landscapes. These polygons represent approximate claimed or controlled territory. They do not describe a single ethnicity, language or belief.</p><h3>Evidence & coverage</h3><p>This first release includes Cliopatria polity data from 3400 BCE to 2024 CE. Blank regions are gaps in this dataset, never evidence of empty land. Confidence is not assessed by the source. Land and coastlines are present-day Natural Earth geography.</p><h3>Sources & licences</h3><p><a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener noreferrer">Cliopatria · Seshat Global History Databank</a> — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Geometries repaired, simplified and rounded; dates normalized. Original areas retained. The exact revision and transformation notes are available in each polity's citation.</p><p><a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener noreferrer">Natural Earth</a> — public domain. MapLibre GL JS 5.6.2 — BSD-3-Clause. Application code — MIT.</p><p>Migration models and dated site evidence are available into prehistory. Events, dated campaigns, religion proxies and territorial rankings are available as selected sourced layers. Scrub with the slider, use its arrow keys, or enter a civil year. There is no year zero.</p><a href="https://github.com/AidanJones/hynt/issues" target="_blank" rel="noopener noreferrer">Suggest a correction ↗</a></dialog>
   <noscript>This atlas requires JavaScript. Its cited source data is available in the data directory.</noscript>
 </body>

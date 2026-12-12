@@ -291,8 +291,11 @@
       "summary": "The surviving Jikji volume records movable-metal-type printing at Heungdeok-sa. It is evidence of Korean printing, not of a known route to Gutenberg.",
       "location_note": "City-level anchor for the historical printing site.",
       "sources": [
-        "bnf-jikji"
-      ]
+        "bnf-jikji",
+        "bnf-jikji-object"
+      ],
+      "object_id": "jikji-1377",
+      "polity_eligible": false
     },
     {
       "id": "printing-mainz",

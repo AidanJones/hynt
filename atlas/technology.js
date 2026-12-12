@@ -154,6 +154,23 @@ export class TechnologyLayer {
     panel.append(element('p',`${a.place} · ${a.date_label}`));
     panel.append(element('p',`Source date precision: ${temporal(a).precision}. Calendar/indexing: ${temporal(a).calendar||'Gregorian year envelope'}. Selecting a day does not sharpen this evidence.`));
     panel.append(element('span', !possible(a,queryDay({year,day})) ? 'Not yet within this evidence date' : uncertain(a,queryDay({year,day})) ? 'Within the cited date window' : a.approximate ? 'Evidence at an approximate date' : 'Dated attestation', 'badge'));
+    if(a.dating){
+      const d=a.dating,section=element('section');section.dataset.evidenceDating=a.id;
+      section.append(element('h3','How this evidence was dated'),element('p',`${d.material} · sample ${d.sample} · ${d.lab_id}`),
+        element('p',`${d.method}: ${d.uncalibrated_bp} ± ${d.uncalibrated_sd} radiocarbon years BP (uncalibrated).`),
+        element('p',`Reported calendar range: ${formatYear(d.calibrated_from_year)}–${formatYear(d.calibrated_to_year)} · ${d.interval_label}.`),element('p',d.calibration_note));
+      for(const result of d.comparisons||[]){
+        const details=element('details');details.dataset.calibrationComparison=result.id;
+        details.append(element('summary','Compare IntCal20 material dates'),element('p',result.label),
+          element('p',`Separate ranges below together retain ${(100*result.achieved_probability).toFixed(2)}% of this model's probability. Gaps are not included in that set; their probability is not zero.`));
+        const table=element('table',undefined,'technology-review-dates'),head=element('thead'),row=element('tr'),body=element('tbody');
+        for(const label of ['Modelled material dates','Probability share']){const th=element('th',label);th.setAttribute('scope','col');row.append(th);}
+        head.append(row);
+        for(const range of result.ranges){const tr=element('tr');tr.append(element('td',`${formatYear(range.from_year)}–${formatYear(range.to_year)}`),element('td',`${(100*range.probability).toFixed(2)}%`));body.append(tr);}
+        table.append(head,body);details.append(table,element('p',result.note));section.append(details);
+      }
+      panel.append(section);
+    }
     panel.append(element('p',a.summary), element('h3','What is evidenced here'));
     const components = element('div',undefined,'technology-components');
     for (const component of a.components) components.append(element('span',component));

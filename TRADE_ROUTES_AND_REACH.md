@@ -8,7 +8,7 @@ Green cells and small pins index observations. Other shading represents model as
 
 **Inferred reach** combines these models. **Polity assumptions only** retains just the dated-polity model; **Evidence only** removes the hypothesis footprints. The chosen mode survives a copied view link and reload.
 
-The current model contains 184 claims: 62 observations, 38 polity hypotheses, 67 regional records, 13 selected local-contact scenarios, one relocation connector, one paper trade-network scenario and two real-catchment experiments. No hypothesis creates additional seed evidence or recursively spreads to neighbours. See [implementation scope](TECHNOLOGY_ROADMAP_IMPLEMENTATION.md) and [subsequent additions](TECHNOLOGY_FOLLOWUP_IMPLEMENTATION.md).
+The current model contains 206 claims: 78 observations, 37 polity hypotheses, 74 regional records, 13 selected local-contact scenarios, one relocation connector, one paper trade-network scenario and two real-catchment experiments. No hypothesis creates additional seed evidence or recursively spreads to neighbours. See [implementation scope](TECHNOLOGY_ROADMAP_IMPLEMENTATION.md) and [subsequent additions](TECHNOLOGY_FOLLOWUP_IMPLEMENTATION.md).
 
 ## Current model assumptions
 

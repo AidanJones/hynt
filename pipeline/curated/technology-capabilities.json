@@ -48,6 +48,10 @@
         "id": "farming-pearl-millet",
         "name": "Pearl millet cultivation",
         "parent": "farming-cultivation"
+      },
+      {
+        "id": "farming-maize-use",
+        "name": "Maize use / presence"
       }
     ],
     "iron": [
@@ -81,6 +85,10 @@
         "id": "iron-cast-objects",
         "name": "Cast-iron objects",
         "parent": "iron-objects"
+      },
+      {
+        "id": "iron-cast-production",
+        "name": "Cast-iron production"
       }
     ],
     "algebra": [
@@ -371,6 +379,57 @@
     ],
     "writing-rangitawhiro-copybook": [
       "writing-recording"
+    ],
+    "iron-coalbrookdale-coke": [
+      "iron-smelting",
+      "iron-cast-production"
+    ],
+    "paper-jikji": [
+      "paper-use"
+    ],
+    "writing-jikji": [
+      "writing-recording"
+    ],
+    "iron-tieshenggou-cast": [
+      "iron-smelting",
+      "iron-cast-production"
+    ],
+    "iron-akhsiket-crucible": [
+      "iron-steelmaking",
+      "iron-crucible-steel"
+    ],
+    "paper-maya-codex": [
+      "paper-use"
+    ],
+    "writing-maya-codex": [
+      "writing-recording"
+    ],
+    "farming-guila-naquitz-d10": [
+      "farming-maize-use"
+    ],
+    "farming-guila-naquitz-c9": [
+      "farming-maize-use"
+    ],
+    "writing-otaki-teaching-1858": [
+      "writing-recording"
+    ],
+    "mathematics-otaki-teaching-1858": [
+      "mathematics-calculation"
+    ],
+    "writing-otaki-assessment-1867": [
+      "writing-recording"
+    ],
+    "mathematics-otaki-assessment-1867": [
+      "mathematics-calculation"
+    ],
+    "writing-maketu-teaching-1867": [
+      "writing-recording"
+    ],
+    "mathematics-maketu-teaching-1867": [
+      "mathematics-calculation"
+    ],
+    "writing-tamihana-letters-1835": [
+      "writing-recording"
     ]
   },
   "coverage": {
@@ -608,6 +667,30 @@
     ],
     "regional-rangihoua-writing-contact": [
       "writing-recording"
+    ],
+    "industrial-iron-coalbrookdale": [
+      "iron-smelting",
+      "iron-cast-production"
+    ],
+    "industrial-tieshenggou-cast": [
+      "iron-smelting",
+      "iron-cast-production"
+    ],
+    "industrial-akhsiket-crucible": [
+      "iron-steelmaking",
+      "iron-crucible-steel"
+    ],
+    "regional-otaki-writing-access": [
+      "writing-recording"
+    ],
+    "regional-otaki-mathematics-access": [
+      "mathematics-calculation"
+    ],
+    "regional-maketu-writing-access": [
+      "writing-recording"
+    ],
+    "regional-maketu-mathematics-access": [
+      "mathematics-calculation"
     ]
   }
 }
