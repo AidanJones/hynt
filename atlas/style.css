@@ -340,6 +340,7 @@ input[type="search"] {
   font-size: 9px;
 }
 .map-caption {
+  pointer-events: none;
   position: absolute;
   bottom: 220px;
   left: 32px;
@@ -498,6 +499,9 @@ input[type="search"] {
   margin-left: 8px;
   font-size: 10px;
   padding: 5px;
+}
+#details {
+  z-index: 6;
 }
 .details {
   position: absolute;

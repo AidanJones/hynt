@@ -1,11 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {visibleAttestations,journeyNavigation,relatedObjectEvidence,evidenceReviews} from '../atlas/technology.js';
 import {readState,serializeState} from '../atlas/state.js';
 import {coverageRows} from '../atlas/technology-regions.js';
-import {spreadFixture} from './spread-fixture.js';
-const data=JSON.parse(readFileSync(new URL('../atlas/data/technologies.json',import.meta.url)));
+import {spreadFixture,technologyFixture} from './spread-fixture.js';
+const data=technologyFixture();
 test('iron finds cannot establish smelting; paper use cannot establish manufacture',()=>{
   const iron=visibleAttestations(data,2026,'iron','cumulative',null,'iron-smelting');
   assert.ok(iron.some(a=>a.id==='iron-rwanda-burundi-sixth-century'));

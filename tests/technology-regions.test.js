@@ -1,12 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {coverageRows,bandSignature,rowsEqual,sameCellIds,TechnologyRegions} from '../atlas/technology-regions.js';
 import {readState,serializeState} from '../atlas/state.js';
-import {spreadFixture} from './spread-fixture.js';
+import {spreadFixture,technologyFixture} from './spread-fixture.js';
 import {dayNumber} from '../atlas/temporal.js';
 const data=spreadFixture();
-const tech=JSON.parse(readFileSync(new URL('../atlas/data/technologies.json',import.meta.url)));
+const tech=technologyFixture();
 
 test('modern coverage is a finite assumption, never backdated or presented as direct evidence',()=>{
   for(const packageID of ['mathematics','writing']) {

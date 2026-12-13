@@ -1,10 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {evidenceNavigation,visibleAttestations,visibleTransmissions} from '../atlas/technology.js';
 import {coverageRows} from '../atlas/technology-regions.js';
-import {spreadFixture} from './spread-fixture.js';
-const tech=JSON.parse(readFileSync(new URL('../atlas/data/technologies.json',import.meta.url)));
+import {spreadFixture,technologyFixture} from './spread-fixture.js';
+const tech=technologyFixture();
 const regions=spreadFixture();
 
 test('a reader follows writing evidence forward and back without adding invented transfer routes',()=>{
@@ -24,7 +23,9 @@ test('switching from iron to mathematics or algebra has its own chronology and f
   assert.equal(evidenceNavigation(tech,117,'algebra').first,628);
   assert.equal(evidenceNavigation(tech,628,'algebra').next,820);
   assert.equal(evidenceNavigation(tech,820,'algebra').next,1145);
-  assert.equal(evidenceNavigation(tech,1145,'algebra').next,null);
+  assert.equal(evidenceNavigation(tech,1145,'algebra').next,1247);
+  assert.equal(evidenceNavigation(tech,1247,'algebra').next,1545);
+  assert.equal(evidenceNavigation(tech,1545,'algebra').next,null);
   assert.equal(visibleTransmissions(tech,visibleAttestations(tech,820,'algebra'),820).length,0);
   assert.equal(visibleTransmissions(tech,visibleAttestations(tech,1145,'algebra'),1145).length,1);
   assert.equal(evidenceNavigation(tech,117,'not-a-package').first,null);

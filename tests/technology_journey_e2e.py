@@ -94,6 +94,12 @@ with sync_playwright() as p:
             year(page, '820 CE')
             page.get_by_role('button', name='Next evidence date', exact=True).click()
             year(page, '1,145 CE')
+            page.get_by_role('button', name='Next evidence date', exact=True).click()
+            year(page, '1,247 CE')
+            expect(page.locator('[data-attestation="algebra-qin-1247"]')).to_have_count(1)
+            page.get_by_role('button', name='Next evidence date', exact=True).click()
+            year(page, '1,545 CE')
+            expect(page.locator('[data-attestation="algebra-cardano-1545"]')).to_have_count(1)
             expect(page.locator('#technology-next')).to_be_disabled()
             page.wait_for_function('window.atlas.map.queryRenderedFeatures({layers:["technology-links"]}).length>0')
             if name == 'mobile':

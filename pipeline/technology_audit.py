@@ -18,6 +18,7 @@ def read_part(data, part):
 def audit(technology, metadata, packages, targets, years=YEARS):
     regions = Counter(c['region'] for c in metadata)
     cell_regions = {c['id']: c['region'] for c in metadata}
+    ordered_cells=sorted(cell_regions)
     rows = []
     for package in technology['packages']:
         observations = [a for a in technology['attestations'] if a['package'] == package['id']]
@@ -25,7 +26,7 @@ def audit(technology, metadata, packages, targets, years=YEARS):
         for year in years:
             tick = year_bounds(year)[1] - 1
             by_region = {name: {'observations': 0, 'uncertain_observations': 0,
-                               'direct': set(), 'regional': set(), 'polity': set()} for name in regions}
+                               'direct': set(), 'regional': set(), 'polity': set(), 'diffusion':set()} for name in regions}
             for a in observations:
                 if a['date_from'] > year:
                     continue
@@ -36,6 +37,12 @@ def audit(technology, metadata, packages, targets, years=YEARS):
             for claim in claims:
                 if claim['effective_from'] > tick or (claim['valid_to'] is not None and tick >= claim['valid_to']):
                     continue
+                if claim['basis']=='connected spread scenario':
+                    for i,offset in claim['arrivals']:
+                        if claim['effective_from']+offset<=tick:
+                            cell=ordered_cells[i]
+                            by_region[cell_regions[cell]]['diffusion'].add(cell)
+                    continue
                 kind = {'direct': 'direct', 'polity assumption': 'polity',
                         'regional assumption': 'regional', 'regional evidence': 'regional'}.get(claim['basis'])
                 if kind is None:
@@ -44,12 +51,12 @@ def audit(technology, metadata, packages, targets, years=YEARS):
                     if cell in cell_regions:
                         by_region[cell_regions[cell]][kind].add(cell)
             for name, values in by_region.items():
-                covered = values['direct'] | values['regional'] | values['polity']
+                covered = values['direct'] | values['regional'] | values['polity'] | values['diffusion']
                 rows.append({'package': package['id'], 'region': name, 'year': year,
                              'land_cells': regions[name], 'observations': values['observations'],
                              'uncertain_observations': values['uncertain_observations'],
                              'direct_cells': len(values['direct']), 'regional_cells': len(values['regional']),
-                             'polity_cells': len(values['polity']), 'uncovered_cells': regions[name] - len(covered)})
+                             'polity_cells': len(values['polity']), 'diffusion_cells':len(values['diffusion']), 'uncovered_cells': regions[name] - len(covered)})
     return {'schema_version': 1, 'years': years, 'rows': rows,
             'meaning': 'Selected source coverage and separate hypotheses, not historical absence, prevalence, population coverage or proof of uniform regional use. Counts are overlapping S2 land cells, not equal-area shares.'}
 
@@ -57,7 +64,8 @@ def audit(technology, metadata, packages, targets, years=YEARS):
 def main():
     data = ROOT / 'atlas/data'
     index = json.loads((data / 'technology-regions.json').read_text(encoding='utf-8'))
-    technology = json.loads((data / 'technologies.json').read_text(encoding='utf-8'))
+    from pipeline.technologies import read_published
+    technology = read_published(data/'technologies.json')
     result = audit(technology, read_part(data, index['grid']['index']),
                    {p['id']: read_part(data, p) for p in index['packages']}, read_part(data, index['cell_sets']))
     (data / 'technology-audit.json').write_text(json.dumps(result, separators=(',', ':')), encoding='utf-8')

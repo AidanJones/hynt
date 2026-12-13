@@ -44,3 +44,14 @@ The S2 grid and sparse subyear prototype have been implemented and integrated. S
 - [ ] `hynt-oqy`: reduce spread-partition requests for wrapped/date-line views while retaining correct source clicks.
 
 - [x] `hynt-f4x`: accessible Help popup, visual/text Map key, keyboard guide and small-phone header.
+
+- [x] `hynt-ywy`: separate historical reach, uncertain observation dates, annual reporting activity and sourced cessation; preserve closed-process markers and shareable activity views.
+- [x] `hynt-jbn`: first crop/animal evidence expansion, four crop and five broad livestock annual histories, limited horse context, source/territory omissions and compact country activity phases.
+- [x] `hynt-urt`: additional evidence for every remaining technology package and process-specific steel histories.
+- [ ] `hynt-2ed`: 41 dated potato/chicken regional availability hypotheses implemented, including the 1746 potato review; continue African potato adoption, American chicken dispersal and additional Andean/Asian coverage. Preserve the distinction between introductions, regional availability, staple adoption and annual activity.
+- [ ] `hynt-1yl`: full horse, camelid and additional territory/species reporting.
+- [ ] `hynt-72p`: finer farm geography and more dated industrial opening/closure and process-replacement evidence.
+
+- [x] `hynt-rvu` (`hynt-rvu.1`, `hynt-rvu.2`, `hynt-rvu.3`): general evidence-rooted spread across dates and packages, sparse arrivals, source/assumption inspection and nine further crop/animal contexts. [Methods and limits](GENERAL_SPREAD_MODEL.md).
+- [ ] `hynt-mqs`: replace coarse crop/introduction guards with sourced suitability and geographic constraints; test boundary sensitivity.
+- [ ] `hynt-8n4`: research missing regional capability roots and unresolved coastal/island context locations flagged by the general model.

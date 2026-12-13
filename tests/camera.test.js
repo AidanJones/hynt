@@ -21,6 +21,7 @@ test('enable wrapping before applying target cameras, including fitted bounds', 
     cameraForBounds:()=>({zoom:4})};
   for(const method of ['jumpTo','flyTo','fitBounds'])map[method]=()=>calls.push(method);
   const controls=cameraControls(map);
+  assert.equal(cameraControls(map),controls);
   controls.flyTo({center:[176.45,-37.76],zoom:4});
   controls.jumpTo({center:[0,0],zoom:.5});
   controls.fitBounds([[174,-40],[178,-35]],{maxZoom:4});

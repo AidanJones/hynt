@@ -11,15 +11,17 @@ export async function loadCompressed(part) {
 export function intersects(a,b) {return a[0]<=b[2]&&b[0]<=a[2]&&a[1]<=b[3]&&b[1]<=a[3];}
 export function materialize(index,metadata,geometry,packageData) {
   const geometries=new Map(geometry.map(f=>[f.id,f.geometry]));
-  const direct=[],inferred=[],reach=[],regional=[];
+  const direct=[],inferred=[],reach=[],regional=[],diffusion=[];
+  const cellIDs=metadata.map(c=>c.id).sort();
   for(const c of packageData.claims) {
     const ids=c.target?packageData.cell_sets[c.target]:[];
     if(c.basis==='direct')for(const id of ids)direct.push({cell:id,attestation:c.evidence,claim:c});
     else if(c.basis==='polity assumption')inferred.push({...c,attestation:c.evidence,cells:ids,year:c.index_year??c.source_year});
     else if(c.coverage_id)regional.push({...c,cells:ids});
+    else if(c.basis==='connected spread scenario')diffusion.push({...c,arrivals:c.arrivals.map(([i,offset])=>[cellIDs[i],c.effective_from+offset])});
     else reach.push(c);
   }
-  return {schema_version:2,grid:index.grid,polity_revision:index.polity_revision,direct,inferred,reach,regional,
+  return {schema_version:2,grid:index.grid,polity_revision:index.polity_revision,diffusion_rules:index.diffusion,direct,inferred,reach,regional,diffusion,
     cells:{type:'FeatureCollection',features:metadata.map(p=>({type:'Feature',id:p.id,properties:p,geometry:geometries.get(p.id)||null}))}};
 }
 export class SpreadStore {

@@ -122,6 +122,16 @@ def main():
                         page.evaluate('''bounds=>{window.atlas.map.fitBounds([[bounds[0],bounds[1]],[bounds[2],bounds[3]]],{padding:{left:25,right:25,top:150,bottom:document.querySelector('.timeline').offsetHeight+25},maxZoom:7,duration:0});}''', list(geometry.bounds))
                         page.wait_for_function('!window.atlas.map.isMoving()')
                         page.wait_for_function('window.atlas.map.isSourceLoaded("pilot-cells")')
+                        # At max zoom a representative point can still sit under
+                        # the caveat/timeline. Pan it into the uncovered map area,
+                        # then verify and click the same geographic source cell.
+                        page.evaluate('''p=>{const m=window.atlas.map,point=m.project(p);
+                          const hit=document.elementFromPoint(point.x,point.y);
+                          if(hit!==m.getCanvas()){
+                            const bottom=document.querySelector('.map-caption').getBoundingClientRect().top;
+                            m.panBy([0,point.y-(150+bottom)/2],{duration:0});
+                          }}''', [point.x, point.y])
+                        page.wait_for_function('!window.atlas.map.isMoving()')
                         position = page.evaluate('p=>window.atlas.map.project(p)', [point.x, point.y])
                         page.wait_for_function('arg=>window.atlas.map.queryRenderedFeatures(arg.point,{layers:["pilot-fill"]}).some(f=>f.properties.id===arg.id)', arg={'point':position,'id':selected['id']})
                         page.mouse.click(position['x'], position['y'])

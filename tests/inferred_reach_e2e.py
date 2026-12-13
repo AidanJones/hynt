@@ -24,23 +24,48 @@ with sync_playwright() as p:
             point = map_point(page, 'technology-region-fill', 'status', 'inferred')
             assert point, 'An inferred map area should be clickable'
             page.mouse.click(**point)
-            expect(page.locator('#details')).to_contain_text('Optional polity assumption')
-            expect(page.locator('#details')).to_contain_text('Seed:')
-            seed = page.get_by_role('button', name='Read the seed evidence & sources')
+            page.wait_for_function('''()=>{const p=document.querySelector('#details');return !p.hidden&&(p.textContent.includes('Evolving inferred access')||p.textContent.includes('Optional polity assumption'));}''')
+            # The default map now includes evolving source-rooted access as well
+            # as polity assumptions; both must drill down into real evidence.
+            if 'Evolving inferred access' in page.locator('#details').text_content():
+                expect(page.locator('#details')).to_contain_text('not measured historical speeds or probabilities')
+                seed = page.get_by_role('button', name='Read the source evidence & citations')
+            else:
+                expect(page.locator('#details')).to_contain_text('Optional polity assumption')
+                expect(page.locator('#details')).to_contain_text('Seed:')
+                seed = page.get_by_role('button', name='Read the seed evidence & sources')
             assert seed.count() >= 1, 'the inferred area names no seed evidence'
             seed.nth(0).click()
             expect(page.locator('#details')).to_contain_text('Sources & evidence')
             page.get_by_role('button', name='Close technology details').click()
+            # Keep a separate strict check of the original polity-only mode.
+            page.goto(URL+f'/?polity-check={name}#y=117&t=writing&l=technology&tc=polity&c=-2,52,4.8',wait_until='networkidle')
+            wait_ready(page)
+            if name=='mobile' and not page.locator('#map-controls').is_hidden():
+                page.get_by_role('button',name='Hide controls',exact=True).click()
+            page.wait_for_function('window.atlas.map.queryRenderedFeatures({layers:["technology-region-fill"]}).some(f=>f.properties.status==="inferred")')
+            point=map_point(page,'technology-region-fill','status','inferred')
+            assert point,'A polity-only area should remain clickable'
+            page.mouse.click(**point)
+            expect(page.locator('#details')).to_contain_text('Optional polity assumption')
+            expect(page.locator('#details')).to_contain_text('Seed:')
+            expect(page.locator('#details')).not_to_contain_text('Evolving inferred access')
+            page.get_by_role('button',name='Read the seed evidence & sources').first.click()
+            expect(page.locator('#details')).to_contain_text('Sources & evidence')
+            page.get_by_role('button',name='Close technology details').click()
             # Intellectual endpoints do not create a route corridor.
-            page.goto(URL + '/#y=1145&t=algebra&l=technology&tc=model', wait_until='networkidle')
-            page.wait_for_function('window.atlas.map.isSourceLoaded("technology-reach")')
+            page.goto(URL + f'/?route-check={name}-1145#y=1145&t=algebra&l=technology&tc=model', wait_until='networkidle')
+            wait_ready(page)
+            page.wait_for_function('window.atlas.map.getSource("technology-reach")&&window.atlas.map.isSourceLoaded("technology-reach")')
             assert not page.evaluate('window.atlas.map.querySourceFeatures("technology-reach").some(f=>f.properties.basis==="transmission corridor scenario")')
             # Documented relocation permits a visibly hypothetical corridor after arrival.
-            page.goto(URL + '/#y=1475&t=printing&l=technology&tc=model&c=1.5,50.3,4.8', wait_until='networkidle')
+            page.goto(URL + f'/?route-check={name}-1475#y=1475&t=printing&l=technology&tc=model&c=1.5,50.3,4.8', wait_until='networkidle')
+            wait_ready(page)
             page.wait_for_function('document.querySelector("#technology-region-count").textContent.includes("possible-reach footprints")')
             assert not page.evaluate('window.atlas.map.querySourceFeatures("technology-reach").some(f=>f.properties.basis==="transmission corridor scenario")')
-            page.goto(URL + '/#y=1476&t=printing&l=technology&tc=model&c=1.5,50.3,4.8', wait_until='networkidle')
-            page.wait_for_function('window.atlas.map.queryRenderedFeatures({layers:["technology-reach-fill"]}).some(f=>f.properties.basis==="transmission corridor scenario")')
+            page.goto(URL + f'/?route-check={name}-1476#y=1476&t=printing&l=technology&tc=model&c=1.5,50.3,4.8', wait_until='networkidle')
+            wait_ready(page)
+            page.wait_for_function('window.atlas.map.getLayer("technology-reach-fill")&&window.atlas.map.queryRenderedFeatures({layers:["technology-reach-fill"]}).some(f=>f.properties.basis==="transmission corridor scenario")')
             if name == 'mobile' and not page.locator('#map-controls').is_hidden():
                 page.get_by_role('button', name='Hide controls', exact=True).click()
             point = map_point(page, 'technology-reach-fill', 'basis', 'transmission corridor scenario')

@@ -1,5 +1,11 @@
 # Geographic cells and subyear spread storage
 
+The current [general spread implementation](GENERAL_SPREAD_MODEL.md) also stores
+bounded source-rooted fronts as sparse cell indices and day offsets. It reuses
+the S2 geometry, retains per-capability provenance and publishes historical
+regional metadata in a checksummed compressed sidecar alongside the annual
+production sidecar. It does not create annual or daily geometry snapshots.
+
 Original research: 22 November 2026. The design below is retained as the decision record. Its S2/sparse-claim/day-navigation core has now been implemented; [MAP_CELLS_AND_TIME.md](MAP_CELLS_AND_TIME.md) records the actual level-6 grid, measured tradeoffs, schema, compatibility and remaining limits. The level-7 recommendation and v1 sizes below describe the proposal/baseline, not current production choices.
 
 Use **map cells** in the interface and **hierarchical geographic cells** in the implementation. The broader established term is **discrete global grid system (DGGS)**. “Superpixel” usually suggests grouping neighbouring image pixels by appearance, which is a different problem. OGC describes global grid hierarchies with stable zone identifiers and spatial query operations. Using S2 or H3 does not itself establish compliance with every OGC DGGS requirement. [OGC terminology](https://ogcapi.ogc.org/dggs/).
@@ -95,3 +101,7 @@ Keep the static viewer and gzip JSON initially. Partition evidence by technology
 For an expanded research pipeline, SQLite is a reasonable queryable authoring store; its R-tree can accelerate spatial/time candidate queries, followed by exact checks. Parquet/GeoParquet suits larger analytical exports, rather than introducing a large browser dependency now. PMTiles can package geometry tiles for range requests; it does not supply historical evidence semantics or time indexing by itself. [SQLite R-tree](https://www.sqlite.org/rtree.html), [GeoParquet geometry encoding](https://geoparquet.org/releases/v1.1.0/), [Protomaps delivery model](https://docs.protomaps.com/).
 
 Next, pilot S2 levels 6–9 against the existing cells on real evidence and polity boundaries. Measure membership counts, coastal error, gzip transfer size, index/query time and phone rendering cost. Then define and test a versioned subyear claim schema, including uncertain dates, calendar conversion, source revision and URL round trips. Migrate only after those comparisons pass; keep an adapter for existing cell IDs and annual links. No grid library, database, tile service or viewer migration is introduced by this research increment.
+
+## Implemented production-history extension — 12 December 2026
+
+This pass demonstrates a further sparse representation: 87,250 numerical country/year values are retained in dictionary-encoded offline series, while the viewer ships 321 positive-presence phases (14,299 bytes compressed). Consecutive years share a phase only when the positive capability/source set is unchanged; missing and zero years break activity. Country geometry and S2 memberships are shared, and historical presence is independent of activity endpoints. Explicit local process cessation remains inspectable without treating an expired report as a closure. This avoids per-species/per-year world geometry and daily snapshots. [Implementation, provenance and limitations](CROPS_LIVESTOCK_AND_ACTIVITY.md).

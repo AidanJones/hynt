@@ -55,7 +55,7 @@ with sync_playwright() as p:
             for text in ['Green · evidence cell', 'Blue · regional coverage', 'Ochre hatching',
                          'Teal · possible contact', 'Purple · relocation corridor', 'Blue-violet', 'Blank land']:
                 expect(key).to_contain_text(text)
-            assert key.locator('.legend-symbol').count() == 10
+            assert key.locator('.legend-symbol').count() == 11
             assert key.evaluate('(e)=>e.scrollWidth<=e.clientWidth')
             shot(page, 'map-key-'+name+'.png')
             key.evaluate('(e)=>e.scrollTop=e.scrollHeight')

@@ -1,10 +1,14 @@
 """Validate and package original curated technology evidence, without fetching sources."""
 import json
+import gzip
+import hashlib
 import math
+from functools import lru_cache
 from pathlib import Path
 from pipeline.chronology import bp_to_civil, civil_ordinal
 from pipeline.temporal import occurrence,year_bounds
 from pipeline.validate import require
+from pipeline.activity import activity_window
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -60,7 +64,7 @@ def validate_calibration_comparisons(dating, source_ids, aid):
 
 def load_curated():
     data = json.loads((ROOT / 'pipeline/curated/technologies.json').read_text(encoding='utf-8'))
-    for filename in ['technology-expansion.json', 'technology-regional.json', 'technology-americas.json', 'technology-expansion-2026.json', 'technology-research-2026.json']:
+    for filename in ['technology-expansion.json', 'technology-regional.json', 'technology-americas.json', 'technology-expansion-2026.json', 'technology-research-2026.json', 'technology-dispersal.json']:
         extension = json.loads((ROOT / 'pipeline/curated' / filename).read_text(encoding='utf-8'))
         for key in ['packages','attestations','transmissions']:
             data[key].extend(extension[key])
@@ -83,6 +87,10 @@ def load_curated():
         for record in data[key]:
             require(record['id'] in capability[key], f"Missing explicit capabilities for {record['id']}")
             record['capabilities'] = capability[key][record['id']]
+    production=json.loads((ROOT/'pipeline/curated/production-snapshot.json').read_text(encoding='utf-8'))
+    require(not data['sources'].keys() & production['sources'].keys(), 'Duplicate production source IDs')
+    data['sources'].update(production['sources'])
+    data['coverage'].extend(production['coverage'])
     data['spread_reference_cases']=json.loads((ROOT/'pipeline/curated/spread-reference-cases.json').read_text(encoding='utf-8'))['cases']
     return data
 
@@ -112,6 +120,9 @@ def validate(data):
     require(len(records) == len(data['attestations']), 'Duplicate evidence IDs')
     objects = {o['id']:o for o in data.get('objects', [])}
     require(len(objects) == len(data.get('objects', [])), 'Duplicate shared object IDs')
+    for record in [*records.values(), *data.get('coverage', [])]:
+        if 'activity' in record:
+            activity_window(record['activity'], data['sources'])
     for record in records.values():
         if record.get('object_id'):
             require(record['object_id'] in objects, f"{record['id']}: unknown shared object")
@@ -196,12 +207,14 @@ def validate(data):
         require(all(type(c[k]) is int and c[k] != 0 for k in ('from_year', 'through_year')),
                 f"{c['id']}: coverage years must be non-zero integers")
         require(-10000 <= c['from_year'] <= c['through_year'] <= 2026, f"{c['id']}: coverage years out of bounds")
-        require(c['scope']['kind'] in ('world-land', 'geometry'), f"{c['id']}: unknown coverage scope")
+        require(c['scope']['kind'] in ('world-land', 'geometry', 'modern-country'), f"{c['id']}: unknown coverage scope")
         if c['scope']['kind'] == 'geometry':
             from shapely.geometry import shape
             area = shape(c['scope']['geometry'])
             require(area.geom_type in ('Polygon', 'MultiPolygon') and area.is_valid and not area.is_empty,
                     f"{c['id']}: coverage geometry must be a valid, non-empty polygon")
+        if c['scope']['kind'] == 'modern-country':
+            require(c['scope']['code'] in country_scopes(), f"{c['id']}: unknown country scope")
         require(c['name'] and c['components'] and c['meaning'] and c['summary'] and c['assumption'] and c['date_label'],
                 f"{c['id']}: missing a required text field")
         require(c['sources'] and all(s in data['sources'] for s in c['sources']),
@@ -235,10 +248,25 @@ def enrich(data):
     """
     enriched = dict(data)
     enriched['schema_version'] = 2
-    enriched['attestations'] = [dict(a, temporal=occurrence(a)) for a in data['attestations']]
+    enriched['attestations'] = [dict(a, temporal=occurrence(a), **({'activity':activity_window(a['activity'],data['sources'])} if a.get('activity') else {})) for a in data['attestations']]
     records={a['id']:a for a in data['attestations']}
-    enriched['coverage'] = [dict(c,effective_from=coverage_start(c,records)) for c in data.get('coverage',[])]
+    enriched['coverage'] = [dict(c,scope=published_scope(c['scope']),effective_from=coverage_start(c,records), **({'activity':activity_window(c['activity'],data['sources'])} if c.get('activity') else {})) for c in data.get('coverage',[])]
     return enriched
+
+
+def published_scope(scope):
+    """Retain authoritative polygons with compact bounds and a provenance hash."""
+    if scope['kind'] != 'geometry':
+        return scope
+    from shapely.geometry import shape
+    raw=json.dumps(scope['geometry'],sort_keys=True,separators=(',',':')).encode()
+    return {**scope,'bounds':list(shape(scope['geometry']).bounds),
+            'geometry_sha256':hashlib.sha256(raw).hexdigest()}
+
+
+@lru_cache(maxsize=1)
+def country_scopes():
+    return json.loads((ROOT/'pipeline/curated/production-country-scopes.json').read_text(encoding='utf-8'))['countries']
 
 
 def coverage_start(record,attestations):
@@ -250,8 +278,36 @@ def coverage_start(record,attestations):
     return start
 
 
+def read_published(path=None):
+    path=path or ROOT/'atlas/data/technologies.json'
+    data=json.loads(path.read_text(encoding='utf-8'))
+    for key in ('regional_snapshot','production_snapshot'):
+        if not data.get(key):continue
+        ref=data.pop(key)
+        raw=(path.parent/ref['url'].removeprefix('data/')).read_bytes()
+        require(len(raw)==ref['bytes'] and hashlib.sha256(raw).hexdigest()==ref['sha256'], 'Coverage snapshot checksum mismatch')
+        coverage=json.loads(gzip.decompress(raw))['coverage']
+        require(len(coverage)==ref['records'], 'Coverage snapshot count mismatch')
+        data['coverage'].extend(coverage)
+    require(len({c['id'] for c in data['coverage']})==len(data['coverage']), 'Duplicate hydrated coverage')
+    return data
+
+
 def main():
+    from pipeline.production import main as build_production
+    build_production()
+    from pipeline.package import deterministic_gzip
     data = enrich(validate(load_curated()))
+    production_ids={c['id'] for c in json.loads((ROOT/'pipeline/curated/production-snapshot.json').read_text(encoding='utf-8'))['coverage']}
+    rows=[c for c in data['coverage'] if c['id'] in production_ids]
+    data['coverage']=[c for c in data['coverage'] if c['id'] not in production_ids]
+    packed=deterministic_gzip(json.dumps({'coverage':rows},ensure_ascii=False,separators=(',',':')).encode())
+    (ROOT/'atlas/data/production-snapshot.json.gz').write_bytes(packed)
+    data['production_snapshot']={'url':'data/production-snapshot.json.gz','bytes':len(packed),'sha256':hashlib.sha256(packed).hexdigest(),'records':len(rows)}
+    regional=deterministic_gzip(json.dumps({'coverage':data['coverage']},ensure_ascii=False,separators=(',',':')).encode())
+    (ROOT/'atlas/data/regional-coverage.json.gz').write_bytes(regional)
+    data['regional_snapshot']={'url':'data/regional-coverage.json.gz','bytes':len(regional),'sha256':hashlib.sha256(regional).hexdigest(),'records':len(data['coverage'])}
+    data['coverage']=[]
     (ROOT / 'atlas/data/technologies.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(f"Packaged {len(data['packages'])} technology packages, {len(data['attestations'])} attestations, {len(data['transmissions'])} evidenced links")
 

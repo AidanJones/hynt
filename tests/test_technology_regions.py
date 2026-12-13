@@ -57,6 +57,10 @@ def test_actual_ledger_references_real_facts_cells_and_preserves_sources():
                 assert claim['source_year']==records[claim['evidence']]['date_to']
                 assert claim['polity']['from']<=claim['source_year']<claim['polity']['to']
                 assert claim['source']=='cliopatria'
+            elif claim['basis']=='connected spread scenario':
+                assert claim['method']=='connected-land-access-v1'
+                assert set(claim['capabilities'])<=set(records[claim['evidence']]['capabilities'])
+                assert claim['arrivals'] and all(0<=i<len(cells) and type(offset) is int and offset>0 for i,offset in claim['arrivals'])
             else:
                 assert shape(claim['display_geometry']).is_valid
                 if claim['basis']=='catchment contact scenario':

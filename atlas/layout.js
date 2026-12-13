@@ -71,7 +71,7 @@ export function mapPadding(preset = 'standard', {width = viewportWidth(), timeli
  */
 export const CAPTIONS = {
   tradeHistory: 'All catalogue periods together; muted routes are inactive at this date. Paths are schematic. Click a line for its history and sources.',
-  technologyModel: 'Green: evidence. Blue: regional coverage assumptions. Other shading: reach hypotheses. Click for sources and limits. Trade lines are schematic.',
+  technologyModel: 'Green: evidence. Blue: regional assumptions. Hatched: inferred access, including spread that evolves with time. Click for sources and assumptions; shading does not mean uniform farming or production.',
   trade: 'Dashed trade lines connect selected places schematically. Catalogue gaps and broad date windows remain; click a line for its history.',
   default: 'Uncoloured land = no data in this layer. Boundaries are approximate. Confidence is not assessed.',
 };
@@ -80,6 +80,7 @@ export const CAPTIONS = {
 export function mapCaption(state = {}) {
   if(state.technology&&state.technologyInspection)return 'Local contact scenario · present-day terrain. Zoom does not improve historical precision. Click for evidence and assumptions.';
   if (state.trade && state.tradeMode === 'history') return CAPTIONS.tradeHistory;
+  if (state.technology && state.technologyMode === 'active') return 'Documented activity. Blue: reporting areas, not farm or factory locations. Grey crossed markers: named activity ceased. Blank or expired reports mean unknown activity.';
   if (state.technology && state.technologyCoverage === 'model') return CAPTIONS.technologyModel;
   if (state.trade) return CAPTIONS.trade;
   return CAPTIONS.default;

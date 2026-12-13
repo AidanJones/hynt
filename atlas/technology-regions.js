@@ -1,8 +1,10 @@
+import {activeAt, activityDescription} from './activity.js';
+import {cameraControls} from './camera.js';
 import {element, link, openPanel} from './panel.js';
 import {matchesCapability} from './technology.js';
 import {formatYear} from './timeline.js';
 import {SpreadStore} from './spread-store.js';
-import {queryDay,possible,uncertain,temporal} from './temporal.js';
+import {queryDay,possible,uncertain,temporal,dateParts} from './temporal.js';
 import {mapPadding} from './layout.js';
 
 /**
@@ -90,31 +92,43 @@ export function rowsEqual(a, b) {
     if (x.assumptions.length !== y.assumptions.length) return false;
     if (x.regions.length !== y.regions.length) return false;
     for (let j = 0; j < x.regions.length; j++) if (x.regions[j].id !== y.regions[j].id) return false;
+    if ((x.diffusion?.length||0) !== (y.diffusion?.length||0)) return false;
+    for(let j=0;j<(x.diffusion?.length||0);j++)if(x.diffusion[j].id!==y.diffusion[j].id)return false;
   }
   return true;
 }
 
 // Chunk membership is an index of evidence/model provenance, never a literacy rate.
-export function coverageRows(data, technologies, year, packageID, mode='evidence',day=null,capability='all') {
+export function coverageRows(data, technologies, year, packageID, mode='evidence',day=null,capability='all',activityMode='cumulative') {
   const tick=queryDay({year,day});
   const records=new Map(technologies.attestations.filter(a=>a.package===packageID&&matchesCapability(a,capability)).map(a=>[a.id,a]));
-  const direct=new Map(), inferred=new Map(), regional=new Map();
+  const direct=new Map(), inferred=new Map(), regional=new Map(),diffused=new Map();
+  const countryReports=new Map();
+  for(const claim of data.regional||[]){
+    if(claim.technology!==packageID||!matchesCapability(claim,capability)||tick<claim.effective_from||tick>=claim.valid_to)continue;
+    const record=technologies.coverage?.find(c=>c.id===claim.coverage_id);
+    if(record?.scope.kind!=='modern-country'||(activityMode==='active'&&!activeAt(record,tick)))continue;
+    const key=record.scope.code,old=countryReports.get(key);
+    if(!old||record.activity.valid_to>old.activity.valid_to)countryReports.set(key,record);
+  }
+
   for(const claim of data.regional||[]) {
     if(mode==='off')continue;
     if(claim.technology!==packageID||!matchesCapability(claim,capability)||tick<claim.effective_from||tick>=claim.valid_to)continue;
     if(claim.basis==='regional assumption'&&mode!=='model')continue;
-    const record=technologies.coverage?.find(c=>c.id===claim.coverage_id);if(!record)continue;
+    const record=technologies.coverage?.find(c=>c.id===claim.coverage_id);if(!record||(activityMode==='active'&&!activeAt(record,tick)))continue;
+    if(record.scope.kind==='modern-country'&&countryReports.get(record.scope.code)?.id!==record.id)continue;
     for(const id of claim.cells){if(!regional.has(id))regional.set(id,[]);regional.get(id).push({...claim,record});}
   }
   for(const item of data.direct) {
     if(item.claim?.valid_to!==null&&item.claim?.valid_to!==undefined&&tick>=item.claim.valid_to)continue;
     const a=records.get(item.attestation);
-    if(a&&possible(a,tick)) {
+    if(a&&possible(a,tick)&&(activityMode!=='active'||activeAt(a,tick))) {
       if(!direct.has(item.cell))direct.set(item.cell,[]);
       direct.get(item.cell).push(a);
     }
   }
-  if(['polity','model'].includes(mode))for(const item of data.inferred) {
+  if(activityMode!=='active'&&['polity','model'].includes(mode))for(const item of data.inferred) {
     if(item.valid_to!==null&&item.valid_to!==undefined&&tick>=item.valid_to)continue;
     if(!records.has(item.attestation)||(item.effective_from!==undefined?item.effective_from>tick:item.year>year))continue;
     for(const id of item.cells) {
@@ -122,18 +136,27 @@ export function coverageRows(data, technologies, year, packageID, mode='evidence
       inferred.get(id).push(item);
     }
   }
+  if(mode==='model'&&activityMode!=='active')for(const claim of data.diffusion||[]){
+    if(claim.technology!==packageID||!matchesCapability(claim,capability)||tick<claim.effective_from||(claim.valid_to!==null&&tick>=claim.valid_to))continue;
+    for(const [id,arrival] of claim.arrivals)if(arrival<=tick){
+      if(!diffused.has(id))diffused.set(id,[]);
+      diffused.get(id).push({...claim,arrival_day:arrival});
+    }
+  }
   return data.cells.features.map(cell=>{
     const evidence=(direct.get(cell.id)||[]).sort((a,b)=>temporal(a).earliest-temporal(b).earliest||temporal(a).latest_exclusive-temporal(b).latest_exclusive||a.id.localeCompare(b.id));
     const assumptions=(inferred.get(cell.id)||[]).sort((a,b)=>(a.effective_from??queryDay({year:a.year}))-(b.effective_from??queryDay({year:b.year}))||a.attestation.localeCompare(b.attestation)||a.polity.id.localeCompare(b.polity.id));
     const first=evidence[0], model=assumptions[0];
     const regions=(regional.get(cell.id)||[]).sort((a,b)=>(b.record.priority||0)-(a.record.priority||0));
-    return {cell,evidence,assumptions,first,model,regions,
-      status:first?(uncertain(first,tick)?'window':'direct'):regions.length?'regional':model?'inferred':'unknown'};
+    const diffusion=(diffused.get(cell.id)||[]).sort((a,b)=>a.arrival_day-b.arrival_day||a.id.localeCompare(b.id));
+    return {cell,evidence,assumptions,first,model,regions,diffusion,
+      status:first?(uncertain(first,tick)?'window':'direct'):regions.length?'regional':model||diffusion.length?'inferred':'unknown'};
   });
 }
 
 export class TechnologyRegions {
   constructor(map,data,technologies,onEvidence,onSelect,onRoute=()=>{},status=null,onInspect=()=>{}) {
+    this.camera=cameraControls(map);
     this.map=map;this.data=data;this.technologies=technologies;this.onEvidence=onEvidence;this.onSelect=onSelect;
     this.onRoute=onRoute;
     this.onInspect=onInspect;
@@ -183,7 +206,7 @@ export class TechnologyRegions {
       if(this.selected||this.selectedReach)document.querySelector('#details').hidden=true;
       this.selected=null;this.rowsData=null;return;
     }
-    const scope=JSON.stringify([state.technologyPackage,state.technologyCoverage,state.technologyCapability,state.technologyInspection]);
+    const scope=JSON.stringify([state.technologyPackage,state.technologyCoverage,state.technologyCapability,state.technologyInspection,state.technologyMode]);
     for(const id of ['technology-region-fill','technology-region-line','technology-region-inference'])if(this.map.getLayer?.(id))this.map.setLayoutProperty(id,'visibility',state.technologyInspection?'none':'visible');
     if(this.scope!==scope){
       this.scope=scope;this.pushedRows=null;this.rowsData=null;
@@ -211,7 +234,7 @@ export class TechnologyRegions {
     }
     // Most day ticks do not cross an evidence boundary. Reuse the 8k-cell result.
     const tick=queryDay(state);
-    this.activeReach=state.technologyCoverage==='model'?(this.data.reach||[]).filter(c=>matchesCapability(c,state.technologyCapability)&&c.effective_from<=tick&&(c.valid_to===null||tick<c.valid_to)):[];
+    this.activeReach=state.technologyCoverage==='model'&&state.technologyMode!=='active'?(this.data.reach||[]).filter(c=>matchesCapability(c,state.technologyCapability)&&c.effective_from<=tick&&(c.valid_to===null||tick<c.valid_to)):[];
     if(state.technologyInspection){
       const selected=this.activeReach.find(c=>c.id===state.technologyInspection&&c.basis==='catchment contact scenario');
       if(!selected){this.onInspect(null);return;}
@@ -223,10 +246,10 @@ export class TechnologyRegions {
       this.map.getSource('technology-reach').setData({type:'FeatureCollection',features:this.activeReach.flatMap(c=>[{type:'Feature',id:c.id,properties:{id:c.id,basis:c.basis},geometry:c.display_geometry},...(c.network_geometry?[{type:'Feature',id:c.id+':river',properties:{id:c.id,basis:c.basis,context:'Present-day rivers; not a historical itinerary'},geometry:c.network_geometry}]:[])])});
     }
     if(this.selectedReach&&!this.activeReach.some(c=>c.id===this.selectedReach)){this.selectedReach=null;document.querySelector('#details').hidden=true;}
-    const band=bandSignature({package:state.technologyPackage,coverage:state.technologyCoverage+':'+(state.technologyCapability||'all')+':'+(state.technologyInspection||''),tick,revision:this.revision||0});
+    const band=bandSignature({package:state.technologyPackage,coverage:state.technologyCoverage+':'+(state.technologyCapability||'all')+':'+(state.technologyInspection||'')+':'+state.technologyMode,tick,revision:this.revision||0});
     if(this.rowsData===this.data&&this.band===band){if(this.selectedReach)this.showReachDetails(this.selectedReach);else if(this.selected)this.showDetails(this.selected);return;}
     this.rowsData=this.data;this.band=band;
-    this.rows=coverageRows(this.data,this.technologies,state.year,state.technologyPackage,state.technologyCoverage,state.day,state.technologyCapability);
+    this.rows=coverageRows(this.data,this.technologies,state.year,state.technologyPackage,state.technologyCoverage,state.day,state.technologyCapability,state.technologyMode);
     const rowsChanged=!rowsEqual(this.pushedRows,this.rows);
     if(rowsChanged) {
       this.pushedRows=this.rows;
@@ -253,12 +276,12 @@ export class TechnologyRegions {
     for(const c of this.activeReach||[]){const a=this.technologies.attestations.find(a=>a.id===c.evidence),button=element('button',`${c.trade_route?'Trade network':c.basis==='catchment contact scenario'?'Catchment contact':c.basis==='local reach scenario'?'Nearby reach':'Possible corridor'} · ${a.name}`,'technology-region-stop');button.dataset.reach=c.id;button.onclick=()=>{this.onSelect();this.showReachDetails(c.id);};reaches.append(button);}
     for(const row of rows.slice(0,this.limit)) {
       const button=element('button',undefined,'technology-region-stop');button.dataset.cell=row.cell.id;
-      const label=row.first?`Earliest selected evidence: ${row.first.date_label}`:row.regions.length?row.regions[0].record.date_label:row.model?`Modelled from ${formatYear(this.technologies.attestations.find(a=>a.id===row.model.attestation).date_to)}`:'No evidence entered by this date';
+      const label=row.first?`Earliest selected evidence: ${row.first.date_label}`:row.regions.length?row.regions[0].record.date_label:row.model?`Modelled from ${formatYear(this.technologies.attestations.find(a=>a.id===row.model.attestation).date_to)}`:row.diffusion.length?`Modelled access · source evidence and assumptions available`:'No evidence entered by this date';
       button.append(element('span',row.cell.properties.name),element('small',label));
       button.onclick=()=>{
         this.onSelect();this.showDetails(row.cell.id);
         const [w,s,e,n]=row.cell.properties.bounds;
-        this.map.fitBounds([[w,s],[e,n]],{padding:mapPadding('cell'),maxZoom:5,duration:0});
+        this.camera.fitBounds([[w,s],[e,n]],{padding:mapPadding('cell'),maxZoom:5,duration:0});
       };
       list.append(button);
     }
@@ -277,6 +300,7 @@ export class TechnologyRegions {
     if(!row.regions.length)panel.append(element('p',`Hierarchical S2 map cell, clipped to present-day land for display (${this.data.grid?.version||'legacy grid'}). A cell containing evidence is not a claim of uniform use. Earliest means earliest in this researched selection. Source points and polity geometry are preserved; map outlines are approximate.`));
     for(const c of row.regions) {
       const r=c.record;
+      if(r.activity)panel.append(element('p',activityDescription(r,this.state)));
       panel.append(element('h3',r.name),element('span',c.basis==='regional assumption'?'Regional availability assumption':'Sourced regional coverage','badge'),element('p',r.date_label),element('p',r.meaning),element('p',r.summary),element('p',r.assumption));
       panel.append(element('h4','Components covered'),element('p',r.components.join(', ')),element('h4','Sources and scope'));
       for(const sid of r.sources){const s=this.technologies.sources[sid];panel.append(link(s.title,s.url),element('p',s.locator));}
@@ -298,6 +322,19 @@ export class TechnologyRegions {
         const button=element('button','Read the seed evidence & sources ↗');button.onclick=()=>{this.clear();this.onEvidence(a);};panel.append(button);
       }
       panel.append(link('Polity geometry · Cliopatria / Seshat · CC BY 4.0',`https://github.com/Seshat-Global-History-Databank/cliopatria/tree/${this.data.polity_revision}`));
+    }
+    if(row.diffusion?.length){
+      panel.append(element('h3','Evolving inferred access'),element('p','This area is reached by a time-dependent scenario from dated evidence. It is not a new observation, proof of local manufacture, cultivated acreage or production at this date. Only connected land is followed; inferred cells do not become new independent sources.'));
+      for(const claim of row.diffusion.slice(0,3)){
+        const a=this.technologies.attestations.find(a=>a.id===claim.evidence);
+        const profile=this.data.diffusion_rules.profiles[claim.profile];
+        panel.append(element('h4',a.name),element('p',`Evidence: ${a.date_label}. Scenario reaches this cell around ${formatYear(dateParts(claim.arrival_day).year)}; this is a model date, not archaeological dating precision.`),element('p',profile.meaning),element('p',`Selected scenario assumptions: ${profile.km_per_year} km/year${profile.after_1500_km_per_year?`, changing to ${profile.after_1500_km_per_year} km/year after 1500 CE`:''}; maximum land-path reach ${profile.max_km} km from this evidence. These are uncalibrated assumptions, not measured historical speeds or probabilities.`));
+        panel.append(element('p',`Components: ${claim.capabilities.map(id=>this.technologies.capability_definitions[a.package].find(c=>c.id===id)?.name||id).join(', ')}.`));
+        const button=element('button','Read the source evidence & citations ↗');button.onclick=()=>{this.clear();this.onEvidence(a);};panel.append(button);
+        for(const sid of claim.sources){const s=this.technologies.sources[sid];panel.append(link(s.title,s.url));}
+      }
+      if(row.diffusion.length>3)panel.append(element('p',`${row.diffusion.length-3} additional source scenarios overlap this cell. The three earliest model arrivals are shown.`));
+      panel.append(element('p',this.data.diffusion_rules.geography.limits));
     }
     panel.append(element('h3','Research this chunk'),element('p','Search results are research leads. Check dates, object provenance and whether the claim concerns use, manufacture or invention before adding evidence. A modelled chunk can still benefit from direct research.'));
     const terms=`${p.name} earliest evidence ${row.cell.properties.region}`;

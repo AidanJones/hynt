@@ -896,3 +896,38 @@ body:has(#technology-navigation:not([hidden])) .details {
 .technology-review-dates th:first-child {
   width: 58%;
 }
+
+/* Former production remains inspectable without claiming activity continues. */
+.technology-marker.former-activity {
+  border-style: dashed;
+  opacity: 0.85;
+}
+.ceased-mark {
+  position: absolute;
+  right: -5px;
+  top: -7px;
+  border-radius: 50%;
+  background: #f9f7f0;
+  color: #37483e;
+  font: bold 16px/18px sans-serif;
+  width: 18px;
+  height: 18px;
+}
+
+.technology-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.technology-examples button {
+  min-height: 44px;
+  font-size: 11px;
+  padding: 5px 9px;
+}
+.legend-symbol.ceased {
+  color: #66736b;
+  border: 2px dashed #66736b;
+  text-align: center;
+  font: bold 17px/17px sans-serif;
+}

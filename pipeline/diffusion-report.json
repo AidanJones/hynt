@@ -1,0 +1,191 @@
+{
+  "method": "connected-land-access-v1",
+  "meaning": "Exploratory availability and knowledge reach from independently dated evidence. Parameters are selected scenario assumptions, not measured adoption speeds or probabilities. No inferred cell becomes an independent root.",
+  "profiles": {
+    "knowledge": {
+      "km_per_year": 10,
+      "max_km": 2500,
+      "meaning": "Possible access to recorded knowledge, not literacy or individual proficiency."
+    },
+    "craft": {
+      "km_per_year": 5,
+      "max_km": 2000,
+      "meaning": "Possible circulation of materials or craft knowledge, not a surveyed workshop distribution."
+    },
+    "industrial": {
+      "km_per_year": 2,
+      "max_km": 750,
+      "meaning": "Possible access to process knowledge; no local furnace, plant, production capacity or operating interval is inferred."
+    },
+    "crop": {
+      "km_per_year": 0.8,
+      "max_km": 1800,
+      "after_1500_km_per_year": 5,
+      "meaning": "Possible access to a named crop through connected cultivation/exchange contexts, not planted acreage or environmental suitability."
+    },
+    "animal": {
+      "km_per_year": 3,
+      "max_km": 2500,
+      "after_1500_km_per_year": 8,
+      "meaning": "Possible access to a named domestic animal, not a uniform breeding population."
+    },
+    "horse": {
+      "km_per_year": 8,
+      "max_km": 3500,
+      "meaning": "Possible reach of the evidenced domestic horse lineage, not all equids or evidence of mounted riding."
+    },
+    "object": {
+      "km_per_year": 3,
+      "max_km": 500,
+      "meaning": "Possible access to objects; their manufacture is not inferred."
+    },
+    "exchange": {
+      "km_per_year": 10,
+      "max_km": 2000,
+      "meaning": "Possible circulation/access to goods, without inferring their manufacture."
+    },
+    "press": {
+      "km_per_year": 40,
+      "max_km": 3000,
+      "meaning": "Possible access to printing craft knowledge; no particular printing shop or operating press is invented."
+    }
+  },
+  "claims": 135,
+  "arrival_entries": 30895,
+  "land_edges": 15137,
+  "isolated_cells": 28,
+  "by_package": {
+    "algebra": 5,
+    "farming": 38,
+    "iron": 19,
+    "mathematics": 19,
+    "paper": 24,
+    "printing": 12,
+    "writing": 18
+  },
+  "by_capability": {
+    "algebra-equations": 5,
+    "farming-maize": 8,
+    "farming-squash": 1,
+    "farming-pearl-millet": 1,
+    "farming-cultivation": 4,
+    "farming-cattle": 3,
+    "farming-chickens": 3,
+    "farming-goats": 2,
+    "farming-maize-use": 2,
+    "farming-horses": 3,
+    "farming-sheep": 1,
+    "farming-pigs": 2,
+    "farming-wheat-barley": 1,
+    "farming-potatoes": 5,
+    "farming-african-rice": 1,
+    "farming-rice": 1,
+    "iron-crucible-steel": 2,
+    "iron-smithing": 1,
+    "iron-smelting": 5,
+    "iron-cast-production": 2,
+    "iron-bessemer": 2,
+    "iron-bloomery": 1,
+    "iron-steelmaking": 2,
+    "iron-objects": 2,
+    "iron-blast-furnace": 1,
+    "iron-cast-objects": 1,
+    "mathematics-calculation": 10,
+    "mathematics-surveying": 3,
+    "mathematics-accounting": 1,
+    "mathematics-calendar": 2,
+    "mathematics-geometry": 2,
+    "mathematics-altar-geometry": 1,
+    "paper-making": 10,
+    "paper-use": 14,
+    "printing-ceramic-type": 1,
+    "printing-press": 6,
+    "printing-metal-type": 3,
+    "printing-woodblock": 1,
+    "printing-impressed-text": 1,
+    "writing-recording": 18
+  },
+  "skipped": [
+    {
+      "id": "farming-mediterranean",
+      "reason": "Outside authoritative clipped land cell; no mainland snapping."
+    },
+    {
+      "id": "farming-skara-brae-stock",
+      "reason": "Outside authoritative clipped land cell; no mainland snapping."
+    },
+    {
+      "id": "farming-stock-la-gomera",
+      "reason": "A loading/voyage context does not establish local breeding or a mainland introduction."
+    },
+    {
+      "id": "writing-rangihoua-school",
+      "reason": "Outside authoritative clipped land cell; no mainland snapping."
+    },
+    {
+      "id": "writing-rangitawhiro-copybook",
+      "reason": "Outside authoritative clipped land cell; no mainland snapping."
+    }
+  ],
+  "geography": {
+    "max_absolute_latitude": 70,
+    "american_sectors": "North and South American roots stay within their source sector (boundary 7 degrees north); a separate crop/animal introduction requires another independent root. This is a conservative introduction guard, not a claim that the isthmus was impassable.",
+    "potato_south_america_polygon": [
+      [
+        -80,
+        12
+      ],
+      [
+        -70,
+        12
+      ],
+      [
+        -67,
+        -5
+      ],
+      [
+        -63,
+        -22
+      ],
+      [
+        -68,
+        -58
+      ],
+      [
+        -77,
+        -58
+      ],
+      [
+        -82,
+        -4
+      ],
+      [
+        -80,
+        12
+      ]
+    ],
+    "african_rice_bounds": [
+      -20,
+      0,
+      20,
+      20
+    ],
+    "maize_north_america_boundary": 24,
+    "maize_guard": "Mesoamerican roots do not automatically colonise all of North America from very early domestication dates. Cultivation north of 24 degrees requires an independent northern root; this is a model introduction guard, not a reconstructed cultural border.",
+    "limits": "Present-day land connectivity and coarse native-domain guards only. No global palaeocoast, climate, crop-suitability, elevation, historical road or river-travel model is claimed. Oceans are not crossed; independent destination evidence or existing explicitly cited route models are required."
+  },
+  "research": [
+    {
+      "title": "The Spatial Diffusion of Technology",
+      "author": "Comin, Dmitriev and Rossi-Hansberg, NBER Working Paper 18534, 2012",
+      "url": "https://www.nber.org/papers/w18534",
+      "role": "Supports treating geography as relevant, not any numerical parameter used here."
+    },
+    {
+      "title": "Tracing the Origin and Spread of Agriculture in Europe",
+      "author": "Pinhasi, Fort and Ammerman, PLoS Biology, 2005",
+      "url": "https://doi.org/10.1371/journal.pbio.0030410",
+      "role": "European Neolithic context only; does not validate speeds for other crops, animals, crafts or knowledge."
+    }
+  ]
+}

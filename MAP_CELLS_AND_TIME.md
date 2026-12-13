@@ -1,7 +1,13 @@
 # Map cells and sparse dated claims
 
+The [general spread model](GENERAL_SPREAD_MODEL.md) reuses these cells for sparse
+day-offset arrivals from independently dated evidence across all seven packages.
+Shared geometry is unchanged; no per-day world snapshots or recursive evidence
+roots are introduced. These are labelled access scenarios, not observed adoption
+dates or current agricultural/industrial activity.
+
 <!-- FIGURES: current as of data revision 5f433377139a6eeaeacbdc894b70f8805b72c8b5; regenerate with `python -m pipeline.report_figures --write` -->
-> **Figures current as of `5f43337`** — Sparse spread claims: 206 · Shared cell sets: 143 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14749537 · Technology packages: 7 · Technology attestations: 78 · Polity entities: 1444 · Polity shapes: 13412
+> **Figures current as of `5f43337`** — Sparse spread claims: 755 · Shared cell sets: 386 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14975624 · Technology packages: 7 · Technology attestations: 118 · Polity entities: 1444 · Polity shapes: 13412
 
 Implemented locally on 22 November 2026. This replaces the technology layer's fixed five-degree coverage ledger. Source polity and culture polygons remain preserved historical evidence; they are not replaced by a grid.
 
@@ -73,3 +79,9 @@ The follow-up now includes NRW WFD catchments and real river linework, with join
 Catchment panels now offer **Inspect this contact area**: overview cells are hidden and a claim-specific shared link allows local zoom to 11. Exit restores the session view; ordinary links remain limited to zoom 7. Fine display does not improve source precision. [Behaviour and limits](TECHNOLOGY_FOLLOWUP_IMPLEMENTATION.md#local-catchment-inspection-hynt-jrc).
 
 The 9 December catalogue adds optional `objects` and `evidence_reviews` metadata. Shared-object membership links independently sourced package observations; it neither expands capabilities nor creates transmission edges. Reviews have explicit material/text date roles and `research-only` status, without map coordinates or an occurrence envelope. They do not enter spread claims or milestone navigation. Material ranges, including modelled phase boundaries, cannot silently become copying or invention dates. These additions leave the sparse ledger schema unchanged.
+
+## Dated activity alongside retained history — 12 December 2026
+
+Crop/animal and industrial histories now distinguish source occurrence from an optional `activity` interval. Activity uses half-open day bounds, preserves reporting-year precision and has an explicit sourced `end_reason: ceased` only for known cessation. Missing/expired statistical data do not establish permanent absence. The activity view excludes unsourced polity/contact persistence and retains grey crossed markers for named ceased processes. Source occurrence and historical reach stay available independently.
+
+Annual positive country reports (1961-2024 crops/livestock; selected steel in 2025) are compacted into 321 phases and reuse country-to-S2 memberships. A checksummed 14,299-byte gzip sidecar holds phase metadata; country geometry and numerical values remain offline inputs. `read_published()` and the browser hydrator reconstruct the same evidence without changing dates or capabilities. [Full method and limits](CROPS_LIVESTOCK_AND_ACTIVITY.md).

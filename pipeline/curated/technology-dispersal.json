@@ -1,0 +1,1235 @@
+{
+  "packages": [],
+  "sources": {
+    "fao-potato-journey": {
+      "title": "The potato’s travel through ages and continents",
+      "author": "Food and Agriculture Organization of the United Nations (30 May 2024)",
+      "url": "https://www.fao.org/newsroom/story/the-potatos-travel-through-ages-and-continents/en",
+      "locator": "Andean domestication around 8,000 years ago; Spanish introduction to Europe in the sixteenth century; contemporary cultivation and diversity in Chiloe. Rounded historical dates are summaries, not radiocarbon determinations."
+    },
+    "aps-potato-europe": {
+      "title": "Potato late blight - arrival in Europe",
+      "author": "American Phytopathological Society, Plant Health Instructor",
+      "url": "https://www.apsnet.org/edcenter/apsnetfeatures/Pages/PotatoLateBlightPlantDiseasesArrival.aspx",
+      "locator": "Early European history: potatoes probably reached Spain around 1570. Similar names for sweet potato complicate accounts. This is not a precise first field or a surveyed shipping route."
+    },
+    "fao-potato-asia-2008": {
+      "title": "International Year of the Potato 2008 - Asia and Oceania",
+      "author": "Food and Agriculture Organization of the United Nations (2009)",
+      "url": "https://www.fao.org/4/i0500e/i0500e03d.pdf",
+      "locator": "Printed pages 59-60: probable coastal China arrival during the seventeenth century and a separate overland route to central China; India in the late sixteenth or early seventeenth century, probably through Portuguese shipping. Introduction windows are not uniform adoption or modern output."
+    },
+    "ngai-tahu-potato-history": {
+      "title": "Taewa - early potato introductions",
+      "author": "Te Karaka, Ngai Tahu, issue 7",
+      "url": "https://ngaitahu.iwi.nz/assets/Documents/TeKaraka07.pdf",
+      "locator": "Potato history: first recorded South Island planting by Furneaux’s Adventure crew in 1773; early introductions and subsequent Maori cultivation must be separated. Queen Charlotte Sound is an approximate voyage-context index, not a surveyed garden."
+    },
+    "ganj-goat-genomes": {
+      "title": "Herded and hunted goat genomes from the dawn of domestication in the Zagros Mountains",
+      "author": "Kevin G. Daly et al., PNAS (2021)",
+      "url": "https://doi.org/10.1073/pnas.2100901118",
+      "locator": "Abstract: genomic and zooarchaeological evidence supports management of genetically domestic goats at Ganj Dareh by circa 8200 cal BC. This does not identify one universal livestock origin or all later breeds."
+    },
+    "peters-chicken-dispersal": {
+      "title": "The biocultural origins and dispersal of domestic chickens",
+      "author": "Joris Peters et al., PNAS (2022)",
+      "url": "https://doi.org/10.1073/pnas.2121978119",
+      "locator": "Earliest unambiguous domestic chicken bones in this review: Ban Non Wat, central Thailand, c.1650-1250 BCE. Chickens reached Ethiopia and Mediterranean Europe by c.800 BCE. Regional chronology is not a unique first farm or proof of early meat production."
+    },
+    "librado-horse-origins": {
+      "title": "The origins and spread of domestic horses from the Western Eurasian steppes",
+      "author": "Pablo Librado et al., Nature 598 (2021), 634-640",
+      "url": "https://doi.org/10.1038/s41586-021-04018-9",
+      "locator": "Modern domestic DOM2 ancestry is associated with the lower Volga-Don region and widespread expansion after about 2200 BCE. This genomic reconstruction is distinct from earlier Botai management and is not a precisely located first domestication."
+    },
+    "skara-farming-hes": {
+      "title": "The story of Skara Brae",
+      "author": "Historic Environment Scotland (19 January 2026)",
+      "url": "https://blog.historicenvironment.scot/2026/01/the-story-of-skara-brae/",
+      "locator": "Animal bones support cattle, sheep and pig farming alongside hunting and fishing. This is a settlement-level account, not a date on every specimen or a map of all Neolithic herding."
+    },
+    "skara-chronology-unesco": {
+      "title": "Heart of Neolithic Orkney - nomination dossier",
+      "author": "Historic Scotland / UNESCO World Heritage",
+      "url": "https://whc.unesco.org/uploads/nominations/514rev.pdf",
+      "locator": "Skara Brae discussion, printed pp.31-32: occupation around/after 3100 BC to around/before 2500 BC. The village envelope is used, not a separately measured animal-bone age."
+    },
+    "fao-criollo-expansion": {
+      "title": "Criollo cattle of Latin America",
+      "author": "Jorge de Alba, FAO, Animal genetic resources: strategies for improved use and conservation",
+      "url": "https://www.fao.org/4/ah806e/ah806e06.htm",
+      "locator": "Section 2: cattle, sheep, goats and chickens provisioned at La Gomera in 1493; cattle, horses and pigs expanding in Hispaniola by 1510; cattle near Tampico in 1521. These are selected European livestock movements, not the first domesticated animals in the Americas. Approximate route/context anchors only."
+    },
+    "africarice-independent": {
+      "title": "Birthplace of African rice domestication identified in Mali",
+      "author": "AfricaRice, reporting the IRD/CEA genomic study",
+      "url": "https://www.africarice.org/post/birthplace-of-african-rice-domestication-identified-in-mali",
+      "locator": "African rice, Oryza glaberrima, has a separate domestication history associated with the Inner Niger Delta about 3,000 years ago. This is a genomic/geographic reconstruction, not a dated individual field."
+    },
+    "shangshan-rice-2017": {
+      "title": "Dating rice remains through phytolith carbon-14 study reveals domestication at the beginning of the Holocene",
+      "author": "Xinxin Zuo et al., PNAS (2017)",
+      "url": "https://doi.org/10.1073/pnas.1704304114",
+      "locator": "Shangshan-period phytolith contexts span about 10,000-8,000 cal BP; partly domesticated rice and a protracted cultivation/domestication process. The atlas uses a rounded 8000-6000 BCE period envelope, not an exact domestication instant or a direct grain date."
+    },
+    "cul-hyakumanto-paper": {
+      "title": "Hyakumanto darani (FG.870.1-4) and wooden pagoda",
+      "author": "Cambridge University Library, collection description",
+      "url": "https://artsandculture.google.com/asset/hyakumant%C5%8D-darani-fg-870-1-4-wooden-pagoda-lid/5QEv8KWbGGVtNg",
+      "locator": "764-770 CE printed Buddhist invocations; catalogue explicitly describes paper leaves. A Japan/Nara-period index does not locate a printing or papermaking workshop. Printing-matrix identification has alternative interpretations; no movable type is inferred."
+    },
+    "ieee-hyakumanto-context": {
+      "title": "The Hyakumanto Dharani Scroll, Nara, Japan, 764-770 CE",
+      "author": "IEEE REACH, primary-source teaching resource",
+      "url": "https://reach.ieee.org/primary-sources/the-hyakumanto-dharani-scroll-nara-japan-764-770-c-e/",
+      "locator": "Nara-period Japanese printed scroll context. The map uses a regional index and distinguishes paper use from manufacture; the selected printing capability does not choose between debated matrix technologies."
+    },
+    "powerhouse-sydney-gazette": {
+      "title": "First edition of the Sydney Gazette and New South Wales Advertiser",
+      "author": "Powerhouse Collection, object 348048",
+      "url": "https://collection.powerhouse.com.au/object/348048",
+      "locator": "First issue published by George Howe in Sydney on 5 March 1803. The newspaper supports separate printing and written-recording observations; not the first communication, knowledge or Indigenous history in Australia."
+    },
+    "loc-cherokee-phoenix": {
+      "title": "Cherokee Phoenix (New Echota, Georgia), 1828-1829",
+      "author": "Library of Congress, newspaper catalogue sn83020866",
+      "url": "https://www.loc.gov/item/sn83020866/",
+      "locator": "First issue 21 February 1828 at New Echota; used Sequoyah’s Cherokee syllabary developed in 1821. Cherokee agency and script creation are separate from the imported printing process. No universal literacy or transatlantic origin of the script follows."
+    },
+    "australia-paper-1818": {
+      "title": "Paper manufacture in Australia",
+      "author": "Australian Academy of Technological Sciences and Engineering, Technology in Australia 1788-1988",
+      "url": "https://www.austehc.unimelb.edu.au/tia/245.html",
+      "locator": "Chapter 4, p.245: Australian paper manufacture began with a mill near Sydney in 1818. Regional mill index only; the contemporary rag-supply advertisement is an establishment/intent claim, not a quantified output or continuous-production record."
+    },
+    "warren-duncan-ad": {
+      "title": "Paper manufactory, Sydney Gazette, 18 April 1818",
+      "author": "Warren and Duncan; catalogued by National Gallery of Australia, Australian Prints + Printmaking",
+      "url": "https://www.printsandprintmaking.gov.au/references/8283/",
+      "locator": "18 April 1818, p.2 col.2: mill erected near the road to Botany Bay, seeking linen and cotton rags. The advertisement alone does not measure successful output or a later operating lifespan."
+    },
+    "mactutor-qin-1247": {
+      "title": "Qin Jiushao",
+      "author": "J. J. O’Connor and E. F. Robertson, MacTutor, University of St Andrews",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Qin_Jiushao/",
+      "locator": "Shushu Jiuzhang appeared in 1247 during Qin’s mourning period at Hui-chou (Shexian, Anhui). Separate sections cover equations, field surveying and calculation. A regional authorship index is not an exact workshop or manuscript findspot."
+    },
+    "cardano-archive-1545": {
+      "title": "Artis magnae sive de regulis algebraicis, 1545",
+      "author": "Universita degli Studi di Milano, Cardano archive",
+      "url": "https://cardano.unimi.it/archivio/?idopera=N1545",
+      "locator": "Bibliographic entry for the 1545 Ars magna. Publication dates a selected algebra text, not the invention of algebra or its first use in Italy/Germany."
+    },
+    "cardano-nuremberg": {
+      "title": "Cardano and Tartaglia",
+      "author": "MacTutor History of Mathematics, University of St Andrews",
+      "url": "https://mathshistory.st-andrews.ac.uk/Strick/cardan.pdf",
+      "locator": "1545 Nuremberg publication of Ars magna; Italian authorship and a German publication index must not be conflated with an origin or adoption map."
+    },
+    "sheffield-bessemer-history": {
+      "title": "Bessemer converter",
+      "author": "Sheffield Museums Trust, Kelham Island Museum",
+      "url": "https://www.sheffieldmuseums.org.uk/whats-on/bessemer-converter/",
+      "locator": "By the 1880s Sheffield produced large quantities of Bessemer steel. The displayed converter operated in Workington until 1974 and moved later to the museum; Sheffield display is not its manufacturing provenance. Bessemer retirement is process-specific, not loss of steelmaking knowledge."
+    },
+    "edgar-thomson-history": {
+      "title": "Edgar Thomson Works - 1875",
+      "author": "National Iron and Steel Heritage Museum",
+      "url": "https://www.steelmuseum.org/pais300_exhibit_2017/edgar_thomson_works.cfm",
+      "locator": "Edgar Thomson Works began as a large Bessemer steel plant in 1875. The atlas uses the agreed opening year rather than choosing between differing reported first-blow days; no present-day operating certification follows."
+    },
+    "coflein-abbey-works": {
+      "title": "Abbey steelworks, Port Talbot, site 91392",
+      "author": "Royal Commission on the Ancient and Historical Monuments of Wales, Coflein",
+      "url": "https://coflein.gov.uk/cy/safleoedd/91392",
+      "locator": "Abbey Works planned in 1947, opened in 1951, fully operational by 1953. Distinguish this facility from earlier Port Talbot and Margam works with different closure dates."
+    },
+    "tata-port-talbot-end": {
+      "title": "End of an era at Port Talbot as transition begins",
+      "author": "Tata Steel, news release 30 September 2024",
+      "url": "https://www.tatasteel.com/media/22099/bsense-ser-30-09-24.pdf",
+      "locator": "30 September 2024: Blast Furnace 4 and associated iron/steelmaking assets cease operations. End of the legacy route at this site; rolling, finishing, imports, national output and possible future electric-arc production are separate. Planned reopening is not observed production."
+    },
+    "pri-maize-history": {
+      "title": "Cultural history of maize",
+      "author": "Elizabeth J. Hermsen and contributors, Paleontological Research Institution / Earth@Home, 2023",
+      "url": "https://evolution.earthathome.org/grasses/andropogoneae/maize-culture/",
+      "locator": "Sections on the Mississippian and Inca cultures and the introduction of maize outside the Americas. Century-scale summaries and regional context indices, not exact first planting sites. No source photographs are bundled."
+    },
+    "ars-maize-journeys": {
+      "title": "Milho, makka, and yu mai: early journeys of Zea mays to Asia",
+      "author": "Anne E. Desjardins and Susan A. McCarthy, USDA ARS, 2004",
+      "url": "https://www.ars.usda.gov/research/publications/publication/?seqNo115=154658",
+      "locator": "Public interpretive/technical abstract: historical and linguistic reconstruction places maize in China by the end of the sixteenth century. The precise entry route and index coordinate are not archaeological observations."
+    },
+    "jamestown-chicken-bones": {
+      "title": "Chicken Bones",
+      "author": "Jamestown Rediscovery Foundation, Historic Jamestowne collections",
+      "url": "https://historicjamestowne.org/collections/artifacts/chicken-bones/",
+      "locator": "Object number Various; date 1607–1610; early Fort Period archaeological contexts, including butchered/burned bones, and contemporary accounts. Live birds and consumption are supported; not a continent-wide breeding survey."
+    },
+    "aha-cortes-horses": {
+      "title": "What the Textbooks Have to Say about the Conquest of Mexico",
+      "author": "Nancy Fitch / American Historical Association, 2004",
+      "url": "https://www.historians.org/resource/what-the-textbooks-have-to-say-about-the-conquest-of-mexico-some-suggestions-for-questions-to-ask-of-the-evidence/",
+      "locator": "Comparative historical extracts describe horses with Cortés in Mexico in 1519. Arrival/presence context, not evidence that every region bred horses or a single site was the first mainland introduction."
+    }
+  },
+  "attestations": [
+    {
+      "id": "farming-potato-andes",
+      "package": "farming",
+      "name": "Potato domestication in the south-central Andes",
+      "place": "Lake Titicaca region (regional index)",
+      "coordinates": [
+        -69.3,
+        -15.8
+      ],
+      "date_from": -6000,
+      "date_to": -6000,
+      "approximate": true,
+      "date_label": "c.6000 BCE - rounded eight-millennia summary",
+      "components": [
+        "Potato cultivation"
+      ],
+      "sources": [
+        "fao-potato-journey"
+      ],
+      "summary": "An approximate eight-millennia domestication summary motivates this rounded Andean starting point.",
+      "evidence": "regional historical and agricultural synthesis",
+      "location_note": "Rounded c.6000 BCE index, not a dated tuber, one first farm or exact domestication event.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-potato-spain",
+      "package": "farming",
+      "name": "Potatoes reach Spain",
+      "place": "Spain (Seville regional index)",
+      "coordinates": [
+        -5.99,
+        37.39
+      ],
+      "date_from": 1570,
+      "date_to": 1570,
+      "approximate": true,
+      "date_label": "c.1570 CE - probable introduction",
+      "components": [
+        "Potato cultivation"
+      ],
+      "sources": [
+        "aps-potato-europe",
+        "fao-potato-journey"
+      ],
+      "summary": "A probable Spanish introduction around 1570 precedes wider European adoption.",
+      "evidence": "historical introduction synthesis",
+      "location_note": "Seville indexes the Spanish episode; the sources do not locate one first field or establish the exact shipping path.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-potato-india",
+      "package": "farming",
+      "name": "Potatoes introduced to India",
+      "place": "Western India (Goa regional index)",
+      "coordinates": [
+        73.83,
+        15.49
+      ],
+      "date_from": 1575,
+      "date_to": 1625,
+      "approximate": true,
+      "date_label": "Late 1500s–early 1600s CE - period envelope",
+      "components": [
+        "Potato cultivation"
+      ],
+      "sources": [
+        "fao-potato-asia-2008"
+      ],
+      "summary": "The FAO history associates introduction with Portuguese shipping in the late sixteenth or early seventeenth century.",
+      "evidence": "regional introduction account",
+      "location_note": "1575-1625 is an atlas period envelope for late/early centuries, not measured bounds. Goa is a contextual maritime index, not a confirmed first garden.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-potato-china",
+      "package": "farming",
+      "name": "Potatoes reach coastal China",
+      "place": "Coastal China (Fujian regional index)",
+      "coordinates": [
+        119.3,
+        26.1
+      ],
+      "date_from": 1600,
+      "date_to": 1699,
+      "approximate": true,
+      "date_label": "1600s CE - probable maritime introduction",
+      "components": [
+        "Potato cultivation"
+      ],
+      "sources": [
+        "fao-potato-asia-2008"
+      ],
+      "summary": "A probable seventeenth-century maritime arrival is distinct from another route into central China.",
+      "evidence": "regional introduction account",
+      "location_note": "Fujian is a regional display index. The source does not identify a unique port or prove adoption along every route.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-potato-aotearoa",
+      "package": "farming",
+      "name": "Recorded potato planting in Aotearoa",
+      "place": "Queen Charlotte Sound (voyage-context index)",
+      "coordinates": [
+        174.25,
+        -41.1
+      ],
+      "date_from": 1773,
+      "date_to": 1773,
+      "approximate": true,
+      "date_label": "1773 CE - recorded South Island planting",
+      "components": [
+        "Potato cultivation"
+      ],
+      "sources": [
+        "ngai-tahu-potato-history"
+      ],
+      "summary": "The account identifies a recorded South Island potato planting in 1773; subsequent Maori cultivation was a distinct process.",
+      "evidence": "recorded introduction/planting history",
+      "location_note": "Approximate voyage-context location, not a surveyed garden. Earlier introduction claims are debated; planting does not establish uninterrupted cultivation.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-potato-chiloe",
+      "package": "farming",
+      "name": "Native potato cultivation in Chiloe",
+      "place": "Chiloe archipelago (regional index)",
+      "coordinates": [
+        -73.8,
+        -42.5
+      ],
+      "date_from": 2024,
+      "date_to": 2024,
+      "approximate": true,
+      "date_label": "2024 CE",
+      "components": [
+        "Potato cultivation"
+      ],
+      "sources": [
+        "fao-potato-journey"
+      ],
+      "summary": "FAO describes contemporary potato cultivation and Indigenous conservation of varieties on Chiloe.",
+      "evidence": "contemporary agricultural heritage account",
+      "location_note": "Regional index, not the polygon of potato fields or a claim about every island farm.",
+      "polity_eligible": false,
+      "activity": {
+        "from_year": 2024,
+        "through_year": 2024,
+        "kind": "cultivation",
+        "note": "Documented in the 2024 heritage account; continuity and daily work after that reporting year are not certified.",
+        "sources": [
+          "fao-potato-journey"
+        ]
+      }
+    },
+    {
+      "id": "farming-rice-shangshan",
+      "package": "farming",
+      "name": "Rice cultivation and domestication at Shangshan",
+      "place": "Shangshan region, Zhejiang (site index)",
+      "coordinates": [
+        119.91,
+        29.46
+      ],
+      "date_from": -8000,
+      "date_to": -6000,
+      "approximate": true,
+      "date_label": "8000 BCE–6000 BCE",
+      "components": [
+        "Rice cultivation"
+      ],
+      "sources": [
+        "shangshan-rice-2017"
+      ],
+      "summary": "Phytolith evidence supports a protracted process of cultivation and partial domestication during the Shangshan period.",
+      "evidence": "archaeobotanical phytolith study",
+      "location_note": "Rounded 8000-6000 BCE period envelope from approximately 10000-8000 cal BP. This is neither an exact first domestication nor a dated modern crop field.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-rice-african",
+      "package": "farming",
+      "name": "Independent African rice domestication",
+      "place": "Inner Niger Delta, Mali (regional index)",
+      "coordinates": [
+        -4.2,
+        15.0
+      ],
+      "date_from": -1000,
+      "date_to": -1000,
+      "approximate": true,
+      "date_label": "c.1000 BCE - rounded genomic history",
+      "components": [
+        "African rice (Oryza glaberrima)"
+      ],
+      "sources": [
+        "africarice-independent"
+      ],
+      "summary": "Genomic reconstruction associates African rice with a separate domestication history in the Inner Niger Delta.",
+      "evidence": "genomic/geographic reconstruction",
+      "location_note": "Rounded c.1000 BCE index for about 3000 years ago. Oryza glaberrima is not automatically connected to Asian rice; modern aggregate rice statistics do not distinguish species.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-goats-ganj-dareh",
+      "package": "farming",
+      "name": "Managed goats at Ganj Dareh",
+      "place": "Ganj Dareh, Zagros (site index)",
+      "coordinates": [
+        47.47,
+        34.27
+      ],
+      "date_from": -8200,
+      "date_to": -8200,
+      "approximate": true,
+      "date_label": "c.8200 cal BCE - management context",
+      "components": [
+        "Goat husbandry"
+      ],
+      "sources": [
+        "ganj-goat-genomes"
+      ],
+      "summary": "Genomes and animal-management evidence support domestic goat management by about 8200 cal BCE.",
+      "evidence": "ancient genomes and zooarchaeology",
+      "location_note": "Approximate archaeological site index. This is a local early-management finding, not the sole origin of all livestock.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-chickens-ban-non-wat",
+      "package": "farming",
+      "name": "Early domestic chickens at Ban Non Wat",
+      "place": "Ban Non Wat, Thailand (site index)",
+      "coordinates": [
+        102.28,
+        15.27
+      ],
+      "date_from": -1650,
+      "date_to": -1250,
+      "approximate": true,
+      "date_label": "1650 BCE–1250 BCE",
+      "components": [
+        "Chicken husbandry"
+      ],
+      "sources": [
+        "peters-chicken-dispersal"
+      ],
+      "summary": "The review identifies unambiguous domestic chicken bones in this dated archaeological context.",
+      "evidence": "archaeozoological review",
+      "location_note": "Site and date-window index, not a universal invention instant. Domestic presence does not establish meat production or continuous use.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-chickens-mediterranean",
+      "package": "farming",
+      "name": "Chickens reach Mediterranean Europe",
+      "place": "Mediterranean Europe (Greek regional index)",
+      "coordinates": [
+        23.73,
+        37.98
+      ],
+      "date_from": -800,
+      "date_to": -800,
+      "approximate": true,
+      "date_label": "c.800 BCE - regional arrival synthesis",
+      "components": [
+        "Chicken husbandry"
+      ],
+      "sources": [
+        "peters-chicken-dispersal"
+      ],
+      "summary": "The review places chickens in Mediterranean Europe by about 800 BCE.",
+      "evidence": "regional archaeozoological synthesis",
+      "location_note": "Greek index represents the broad regional finding, not a claim of the first chicken in Athens. Early ritual presence is distinct from intensive food production.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-horses-dom2",
+      "package": "farming",
+      "name": "Expansion of modern domestic horse ancestry",
+      "place": "Lower Volga-Don (regional index)",
+      "coordinates": [
+        43.5,
+        48.5
+      ],
+      "date_from": -2200,
+      "date_to": -2200,
+      "approximate": true,
+      "date_label": "c.2200 BCE - DOM2 expansion summary",
+      "components": [
+        "Horse husbandry"
+      ],
+      "sources": [
+        "librado-horse-origins"
+      ],
+      "summary": "The DOM2 horse lineage expanded from the western Eurasian steppe after about 2200 BCE.",
+      "evidence": "ancient-DNA population reconstruction",
+      "location_note": "Approximate homeland index, not an excavated first stable. Earlier Botai management and later horse lineages are distinct histories.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-skara-brae-stock",
+      "package": "farming",
+      "name": "Cattle, sheep and pigs at Skara Brae",
+      "place": "Skara Brae, Orkney",
+      "coordinates": [
+        -3.343,
+        59.048
+      ],
+      "date_from": -3100,
+      "date_to": -2500,
+      "approximate": true,
+      "date_label": "3100 BCE–2500 BCE",
+      "components": [
+        "Cattle husbandry",
+        "Sheep husbandry",
+        "Pig husbandry"
+      ],
+      "sources": [
+        "skara-farming-hes",
+        "skara-chronology-unesco"
+      ],
+      "summary": "Animal bones support several domestic livestock species within the village farming economy.",
+      "evidence": "settlement animal remains and heritage synthesis",
+      "location_note": "Village occupation envelope, not individual animal-bone dates or uniform husbandry throughout Orkney. No goat capability is assigned.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-stock-la-gomera",
+      "package": "farming",
+      "name": "Domestic stock provisioned for an Atlantic voyage",
+      "place": "La Gomera (port-context index)",
+      "coordinates": [
+        -17.11,
+        28.09
+      ],
+      "date_from": 1493,
+      "date_to": 1493,
+      "approximate": true,
+      "date_label": "1493 CE",
+      "components": [
+        "Cattle husbandry",
+        "Sheep husbandry",
+        "Goat husbandry",
+        "Chicken husbandry"
+      ],
+      "sources": [
+        "fao-criollo-expansion"
+      ],
+      "summary": "The account records named domestic species provisioned for the second Columbian voyage.",
+      "evidence": "documented transport of domestic stock",
+      "location_note": "Transport context, not first domestication, proof of breeding here, or the first domestic animals in the Americas. The Canary port is approximate.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-stock-hispaniola",
+      "package": "farming",
+      "name": "Expanding cattle, horse and pig herds on Hispaniola",
+      "place": "Hispaniola interior (regional index)",
+      "coordinates": [
+        -70.7,
+        19.4
+      ],
+      "date_from": 1510,
+      "date_to": 1510,
+      "approximate": true,
+      "date_label": "1510 CE",
+      "components": [
+        "Cattle husbandry",
+        "Horse husbandry",
+        "Pig husbandry"
+      ],
+      "sources": [
+        "fao-criollo-expansion"
+      ],
+      "summary": "The history describes expanding herds of introduced cattle, horses and pigs by 1510.",
+      "evidence": "regional livestock expansion history",
+      "location_note": "Regional index, not a particular ranch or coverage of every community. Earlier Indigenous domesticated species are separate histories.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-cattle-tampico",
+      "package": "farming",
+      "name": "Cattle introduced near Tampico",
+      "place": "Tampico region, Mexico",
+      "coordinates": [
+        -97.86,
+        22.25
+      ],
+      "date_from": 1521,
+      "date_to": 1521,
+      "approximate": true,
+      "date_label": "1521 CE",
+      "components": [
+        "Cattle husbandry"
+      ],
+      "sources": [
+        "fao-criollo-expansion"
+      ],
+      "summary": "A named 1521 introduction near Tampico provides a selected mainland livestock milestone.",
+      "evidence": "historical livestock introduction account",
+      "location_note": "Approximate regional index, not the first cattle everywhere in Mexico or a surveyed ranch. Subsequent local establishment remains a separate question.",
+      "polity_eligible": false
+    },
+    {
+      "id": "iron-sheffield-bessemer",
+      "package": "iron",
+      "name": "Bessemer steel production in Sheffield",
+      "place": "Sheffield (industrial district index)",
+      "coordinates": [
+        -1.47,
+        53.39
+      ],
+      "date_from": 1880,
+      "date_to": 1889,
+      "approximate": true,
+      "date_label": "1880s CE - reported production decade",
+      "components": [
+        "Bessemer steel production"
+      ],
+      "sources": [
+        "sheffield-bessemer-history"
+      ],
+      "summary": "The museum history documents large-scale Sheffield Bessemer steel output during the 1880s.",
+      "evidence": "industrial production history",
+      "location_note": "District index, not a particular surviving converter or the 1856 patent location. The Workington converter later displayed in Sheffield has separate provenance.",
+      "polity_eligible": false
+    },
+    {
+      "id": "iron-edgar-thomson",
+      "package": "iron",
+      "name": "Bessemer steel at Edgar Thomson Works",
+      "place": "Braddock, Pennsylvania (works index)",
+      "coordinates": [
+        -79.86,
+        40.39
+      ],
+      "date_from": 1875,
+      "date_to": 1875,
+      "approximate": true,
+      "date_label": "1875 CE",
+      "components": [
+        "Bessemer steel production"
+      ],
+      "sources": [
+        "edgar-thomson-history"
+      ],
+      "summary": "The works began Bessemer steel production in 1875, a selected industrial expansion milestone.",
+      "evidence": "industrial works opening/production history",
+      "location_note": "Approximate works index. Year precision avoids differing first-blow day accounts and establishes no present-day operating status.",
+      "polity_eligible": false,
+      "activity": {
+        "from_year": 1875,
+        "through_year": 1875,
+        "kind": "production",
+        "note": "Production is documented in the opening year only. Later operating continuity is not established by this record.",
+        "sources": [
+          "edgar-thomson-history"
+        ]
+      }
+    },
+    {
+      "id": "iron-workington-bessemer-end",
+      "package": "iron",
+      "name": "Final working Bessemer converter in Workington",
+      "place": "Workington (production provenance index)",
+      "coordinates": [
+        -3.55,
+        54.64
+      ],
+      "date_from": 1974,
+      "date_to": 1974,
+      "approximate": true,
+      "date_label": "1974 CE",
+      "components": [
+        "Bessemer steel production"
+      ],
+      "sources": [
+        "sheffield-bessemer-history"
+      ],
+      "summary": "The converter’s last operating year was 1974, before its later museum display in Sheffield.",
+      "evidence": "machine operating history and retirement",
+      "location_note": "Workington is its production provenance, not the museum location. Retirement concerns this converter/process, not all local steel technology.",
+      "polity_eligible": false,
+      "activity": {
+        "from_year": 1974,
+        "through_year": 1974,
+        "kind": "production",
+        "end_reason": "ceased",
+        "note": "Last operating year of this converter. Exact retirement day is not supplied; this year-level interval does not establish daily operation or loss of all steelmaking.",
+        "sources": [
+          "sheffield-bessemer-history"
+        ]
+      }
+    },
+    {
+      "id": "iron-port-talbot-legacy",
+      "package": "iron",
+      "name": "Legacy iron and steelmaking at Port Talbot",
+      "place": "Abbey Works, Port Talbot (works index)",
+      "coordinates": [
+        -3.76,
+        51.57
+      ],
+      "date_from": 1953,
+      "date_to": 1953,
+      "approximate": true,
+      "date_label": "1953 CE",
+      "components": [
+        "Steel production",
+        "Blast-furnace ironmaking"
+      ],
+      "sources": [
+        "coflein-abbey-works",
+        "tata-port-talbot-end"
+      ],
+      "summary": "The Abbey Works operating era ended for the legacy iron/steelmaking route on 30 September 2024.",
+      "evidence": "industrial works chronology and operator closure notice",
+      "location_note": "Approximate works index. Closure does not mean all rolling/finishing stopped, the UK stopped producing steel, or knowledge was lost. A planned electric-arc restart is not mapped as observed output.",
+      "polity_eligible": false,
+      "activity": {
+        "from_year": 1953,
+        "through_year": 2024,
+        "end_parts": {
+          "year": 2024,
+          "month": 9,
+          "day": 30
+        },
+        "kind": "production",
+        "end_reason": "ceased",
+        "note": "Era index from fully operational Abbey Works in 1953 to the last documented legacy-route day, 30 September 2024; not uninterrupted daily output. Proposed replacement processes require separate evidence.",
+        "sources": [
+          "coflein-abbey-works",
+          "tata-port-talbot-end"
+        ]
+      }
+    },
+    {
+      "id": "printing-hyakumanto",
+      "package": "printing",
+      "name": "Hyakumanto darani - printed text",
+      "place": "Nara-period Japan (regional index)",
+      "coordinates": [
+        135.83,
+        34.68
+      ],
+      "date_from": 764,
+      "date_to": 770,
+      "approximate": true,
+      "date_label": "764 CE–770 CE",
+      "components": [
+        "Early printed text (matrix debated)"
+      ],
+      "sources": [
+        "cul-hyakumanto-paper",
+        "ieee-hyakumanto-context"
+      ],
+      "summary": "Dated Japanese Buddhist printed scrolls provide printing evidence without choosing a disputed matrix technique.",
+      "evidence": "catalogued printed scroll and paper material",
+      "location_note": "Japan/Nara-period context index, not the current Cambridge repository or an identified manufacturing workshop.",
+      "polity_eligible": false
+    },
+    {
+      "id": "paper-hyakumanto",
+      "package": "paper",
+      "name": "Hyakumanto darani - paper use",
+      "place": "Nara-period Japan (regional index)",
+      "coordinates": [
+        135.83,
+        34.68
+      ],
+      "date_from": 764,
+      "date_to": 770,
+      "approximate": true,
+      "date_label": "764 CE–770 CE",
+      "components": [
+        "Paper use"
+      ],
+      "sources": [
+        "cul-hyakumanto-paper",
+        "ieee-hyakumanto-context"
+      ],
+      "summary": "Dated Japanese Buddhist printed scrolls provide evidence of paper use, independent of papermaking.",
+      "evidence": "catalogued printed scroll and paper material",
+      "location_note": "Japan/Nara-period context index, not the current Cambridge repository or an identified manufacturing workshop.",
+      "polity_eligible": false
+    },
+    {
+      "id": "printing-sydney-gazette",
+      "package": "printing",
+      "name": "Sydney Gazette - press operation",
+      "place": "Sydney (publication index)",
+      "coordinates": [
+        151.21,
+        -33.87
+      ],
+      "date_from": 1803,
+      "date_to": 1803,
+      "approximate": false,
+      "date_label": "5 March 1803 CE - issue date",
+      "components": [
+        "Press operation"
+      ],
+      "sources": [
+        "powerhouse-sydney-gazette"
+      ],
+      "summary": "The first newspaper issue provides a dated printing operation.",
+      "evidence": "catalogued newspaper publication",
+      "location_note": "City index, not an exact press location, first Australian communication or absence of Indigenous knowledge.",
+      "polity_eligible": false,
+      "date_parts": {
+        "year": 1803,
+        "month": 3,
+        "day": 5
+      }
+    },
+    {
+      "id": "writing-sydney-gazette",
+      "package": "writing",
+      "name": "Sydney Gazette - written newspaper",
+      "place": "Sydney (publication index)",
+      "coordinates": [
+        151.21,
+        -33.87
+      ],
+      "date_from": 1803,
+      "date_to": 1803,
+      "approximate": false,
+      "date_label": "5 March 1803 CE - issue date",
+      "components": [
+        "Written recording"
+      ],
+      "sources": [
+        "powerhouse-sydney-gazette"
+      ],
+      "summary": "The first newspaper issue provides a dated written record in the colony.",
+      "evidence": "catalogued newspaper publication",
+      "location_note": "City index, not an exact press location, first Australian communication or absence of Indigenous knowledge.",
+      "polity_eligible": false,
+      "date_parts": {
+        "year": 1803,
+        "month": 3,
+        "day": 5
+      }
+    },
+    {
+      "id": "printing-cherokee-phoenix",
+      "package": "printing",
+      "name": "Cherokee Phoenix - Cherokee-owned printing",
+      "place": "New Echota, Cherokee Nation (historic town index)",
+      "coordinates": [
+        -84.91,
+        34.54
+      ],
+      "date_from": 1828,
+      "date_to": 1828,
+      "approximate": false,
+      "date_label": "21 February 1828 CE - first issue",
+      "components": [
+        "Press operation"
+      ],
+      "sources": [
+        "loc-cherokee-phoenix"
+      ],
+      "summary": "The first issue documents a Cherokee-owned newspaper press.",
+      "evidence": "catalogued Indigenous-owned newspaper publication",
+      "location_note": "Approximate historic town index. Cherokee script development and printing technology are separate; this does not imply universal literacy.",
+      "polity_eligible": false,
+      "date_parts": {
+        "year": 1828,
+        "month": 2,
+        "day": 21
+      }
+    },
+    {
+      "id": "writing-cherokee-phoenix",
+      "package": "writing",
+      "name": "Cherokee Phoenix - Cherokee written newspaper",
+      "place": "New Echota, Cherokee Nation (historic town index)",
+      "coordinates": [
+        -84.91,
+        34.54
+      ],
+      "date_from": 1828,
+      "date_to": 1828,
+      "approximate": false,
+      "date_label": "21 February 1828 CE - first issue",
+      "components": [
+        "Written recording"
+      ],
+      "sources": [
+        "loc-cherokee-phoenix"
+      ],
+      "summary": "The first issue documents use of Sequoyah’s Cherokee syllabary in a newspaper.",
+      "evidence": "catalogued Indigenous-owned newspaper publication",
+      "location_note": "Approximate historic town index. Cherokee script development and printing technology are separate; this does not imply universal literacy.",
+      "polity_eligible": false,
+      "date_parts": {
+        "year": 1828,
+        "month": 2,
+        "day": 21
+      }
+    },
+    {
+      "id": "paper-sydney-mill-1818",
+      "package": "paper",
+      "name": "Paper mill established near Sydney",
+      "place": "Sydney/Botany Road vicinity (regional mill index)",
+      "coordinates": [
+        151.2,
+        -33.91
+      ],
+      "date_from": 1818,
+      "date_to": 1818,
+      "approximate": true,
+      "date_label": "1818 CE",
+      "components": [
+        "Papermaking"
+      ],
+      "sources": [
+        "australia-paper-1818",
+        "warren-duncan-ad"
+      ],
+      "summary": "A mill establishment and rag-supply advertisement supports an early local papermaking episode.",
+      "evidence": "contemporary establishment advertisement with historical synthesis",
+      "location_note": "Approximate mill vicinity. The advertisement alone does not establish measured output, precise first-sheet date or a later operating lifespan.",
+      "polity_eligible": false
+    },
+    {
+      "id": "algebra-qin-1247",
+      "package": "algebra",
+      "name": "Qin Jiushao - equations in the Shushu Jiuzhang",
+      "place": "Hui-chou/Shexian, Anhui (authorship-region index)",
+      "coordinates": [
+        118.43,
+        29.87
+      ],
+      "date_from": 1247,
+      "date_to": 1247,
+      "approximate": true,
+      "date_label": "1247 CE",
+      "components": [
+        "Equation-solving and teaching"
+      ],
+      "sources": [
+        "mactutor-qin-1247"
+      ],
+      "summary": "The treatise presents polynomial and indeterminate equation methods within a Chinese mathematical tradition.",
+      "evidence": "dated treatise authorship/content history",
+      "location_note": "Approximate authorship-region index, not an original surviving manuscript location or an inferred Baghdad-to-China route.",
+      "polity_eligible": false
+    },
+    {
+      "id": "mathematics-qin-1247",
+      "package": "mathematics",
+      "name": "Qin Jiushao - calculation and field surveying",
+      "place": "Hui-chou/Shexian, Anhui (authorship-region index)",
+      "coordinates": [
+        118.43,
+        29.87
+      ],
+      "date_from": 1247,
+      "date_to": 1247,
+      "approximate": true,
+      "date_label": "1247 CE",
+      "components": [
+        "Calculation",
+        "Surveying"
+      ],
+      "sources": [
+        "mactutor-qin-1247"
+      ],
+      "summary": "Separate parts of the 1247 treatise address calculation and land measurement.",
+      "evidence": "dated mathematical treatise content",
+      "location_note": "Authorship-region index, not a surveyed classroom or a claim of proficiency throughout China.",
+      "polity_eligible": false
+    },
+    {
+      "id": "algebra-cardano-1545",
+      "package": "algebra",
+      "name": "Ars magna - printed algebra in Nuremberg",
+      "place": "Nuremberg (publication index)",
+      "coordinates": [
+        11.08,
+        49.45
+      ],
+      "date_from": 1545,
+      "date_to": 1545,
+      "approximate": true,
+      "date_label": "1545 CE",
+      "components": [
+        "Equation-solving and teaching"
+      ],
+      "sources": [
+        "cardano-archive-1545",
+        "cardano-nuremberg"
+      ],
+      "summary": "Cardano’s printed work records sixteenth-century equation-solving methods and their publication.",
+      "evidence": "bibliographic publication evidence",
+      "location_note": "Publication city, not an invention location or first algebra in Germany. Italian authorship and German printing are distinct roles.",
+      "polity_eligible": false
+    },
+    {
+      "id": "mathematics-euclid-elements",
+      "package": "mathematics",
+      "name": "Euclid’s Elements - geometric exposition",
+      "place": "Alexandria (regional teaching/authorship index)",
+      "coordinates": [
+        29.92,
+        31.2
+      ],
+      "date_from": -300,
+      "date_to": -300,
+      "approximate": true,
+      "date_label": "c.300 BCE - conventional text context",
+      "components": [
+        "Geometry and measurement"
+      ],
+      "sources": [
+        "mactutor-euclid"
+      ],
+      "summary": "The Elements provides a selected source for systematic geometric exposition in the Alexandrian context.",
+      "evidence": "historical mathematical-text synthesis",
+      "location_note": "Rounded c.300 BCE context, not a dated surviving autograph, a first mathematics claim or universal local proficiency.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-maize-mississippian",
+      "package": "farming",
+      "name": "Maize cultivation in Mississippian societies",
+      "place": "Mississippi valley regional context",
+      "coordinates": [
+        -90.1,
+        38.65
+      ],
+      "date_from": 950,
+      "date_to": 1000,
+      "approximate": true,
+      "date_label": "c.950–1000 CE: rounded early Mississippian cultivation context",
+      "components": [
+        "Maize cultivation"
+      ],
+      "sources": [
+        "pri-maize-history"
+      ],
+      "summary": "A regional agricultural synthesis describes maize cultivation during the rise of Mississippian societies. The rounded 950–1000 window does not replace earlier maize-presence dates or establish one first farm.",
+      "evidence": "selected historical synthesis",
+      "location_note": "Regional context index, not an exact first planting or introduction coordinate. Date limits preserve the source account; wider reach is modelled separately.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-maize-southwest",
+      "package": "farming",
+      "name": "Maize cultivation in the American Southwest",
+      "place": "New Mexico regional context",
+      "coordinates": [
+        -107,
+        33
+      ],
+      "date_from": -2200,
+      "date_to": -2000,
+      "approximate": true,
+      "date_label": "c.2200–2000 BCE: rounded early Southwestern agricultural context",
+      "components": [
+        "Maize cultivation"
+      ],
+      "sources": [
+        "pri-maize-history"
+      ],
+      "summary": "The regional synthesis describes ancient maize cultivation and remains around 4200 years old in New Mexico. The rounded interval preserves the approximate summary and is not a new laboratory date or a claim of immediate staple dependence.",
+      "evidence": "selected historical synthesis",
+      "location_note": "Regional context index, not an exact first planting or introduction coordinate. Date limits preserve the source account; wider reach is modelled separately.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-maize-inka",
+      "package": "farming",
+      "name": "Maize cultivation in Inca societies",
+      "place": "Cusco / Andean regional context",
+      "coordinates": [
+        -71.97,
+        -13.52
+      ],
+      "date_from": 1400,
+      "date_to": 1533,
+      "approximate": true,
+      "date_label": "1400–1533 CE: selected Inca cultivation context, not first arrival",
+      "components": [
+        "Maize cultivation"
+      ],
+      "sources": [
+        "pri-maize-history"
+      ],
+      "summary": "Maize was an Inca staple. This conservative selected-context window is not its arrival in South America; earlier cultivation remains a source-research gap.",
+      "evidence": "selected historical synthesis",
+      "location_note": "Regional context index, not an exact first planting or introduction coordinate. Date limits preserve the source account; wider reach is modelled separately.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-maize-europe",
+      "package": "farming",
+      "name": "Maize cultivation in early-sixteenth-century Europe",
+      "place": "Iberian regional context",
+      "coordinates": [
+        -4,
+        40
+      ],
+      "date_from": 1500,
+      "date_to": 1525,
+      "approximate": true,
+      "date_label": "c.1500–1525 CE: rounded early-sixteenth-century cultivation context",
+      "components": [
+        "Maize cultivation"
+      ],
+      "sources": [
+        "pri-maize-history"
+      ],
+      "summary": "After the 1493 arrival of maize seeds, further introductions adapted to cooler conditions supported cultivation. This rounded early-sixteenth-century context distinguishes cultivation from the first cargo.",
+      "evidence": "selected historical synthesis",
+      "location_note": "Regional context index, not an exact first planting or introduction coordinate. Date limits preserve the source account; wider reach is modelled separately.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-maize-china",
+      "package": "farming",
+      "name": "Maize reaches China",
+      "place": "Southwestern Chinese regional context",
+      "coordinates": [
+        105,
+        28
+      ],
+      "date_from": 1500,
+      "date_to": 1599,
+      "approximate": true,
+      "date_label": "By the end of the sixteenth century: 1500–1599 CE envelope",
+      "components": [
+        "Maize cultivation"
+      ],
+      "sources": [
+        "ars-maize-journeys"
+      ],
+      "summary": "The public USDA historical synthesis places maize in China by the end of the sixteenth century. The regional coordinate is an index, not a claim about a specific first Chinese farm or uniquely established entry route.",
+      "evidence": "selected historical synthesis",
+      "location_note": "Regional context index, not an exact first planting or introduction coordinate. Date limits preserve the source account; wider reach is modelled separately.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-maize-africa",
+      "package": "farming",
+      "name": "Maize cultivated in Africa",
+      "place": "West African coastal regional context",
+      "coordinates": [
+        -1,
+        7
+      ],
+      "date_from": 1600,
+      "date_to": 1699,
+      "approximate": true,
+      "date_label": "1600–1699 CE: conservative seventeenth-century cultivation context",
+      "components": [
+        "Maize cultivation"
+      ],
+      "sources": [
+        "pri-maize-history"
+      ],
+      "summary": "The synthesis places maize in Africa by the seventeenth century. This West African context index supplies a conservative selected root; it does not establish the first African introduction or uniform continental adoption.",
+      "evidence": "selected historical synthesis",
+      "location_note": "Regional context index, not an exact first planting or introduction coordinate. Date limits preserve the source account; wider reach is modelled separately.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-maize-india",
+      "package": "farming",
+      "name": "Maize cultivation in India",
+      "place": "Northern Indian regional context",
+      "coordinates": [
+        78,
+        26
+      ],
+      "date_from": 1700,
+      "date_to": 1799,
+      "approximate": true,
+      "date_label": "1700–1799 CE: selected eighteenth-century context; earlier introductions possible",
+      "components": [
+        "Maize cultivation"
+      ],
+      "sources": [
+        "pri-maize-history"
+      ],
+      "summary": "The synthesis reports maize in India by the eighteenth century or earlier. The selected eighteenth-century envelope is deliberately later than some proposed introductions, and is not a first-arrival date.",
+      "evidence": "selected historical synthesis",
+      "location_note": "Regional context index, not an exact first planting or introduction coordinate. Date limits preserve the source account; wider reach is modelled separately.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-chickens-jamestown",
+      "package": "farming",
+      "name": "Chickens at early Jamestown",
+      "place": "James Fort, Virginia",
+      "coordinates": [
+        -76.778,
+        37.209
+      ],
+      "date_from": 1607,
+      "date_to": 1610,
+      "approximate": true,
+      "date_label": "1607–1610 CE: early Fort Period archaeological contexts",
+      "components": [
+        "Chicken husbandry"
+      ],
+      "sources": [
+        "jamestown-chicken-bones"
+      ],
+      "summary": "Chicken remains in early Fort Period contexts and contemporary descriptions support live birds and consumption at Jamestown. This supplies an American source independently of Old World points.",
+      "evidence": "archaeological remains and historical synthesis",
+      "location_note": "Regional context index, not an exact first planting or introduction coordinate. Date limits preserve the source account; wider reach is modelled separately.",
+      "polity_eligible": false
+    },
+    {
+      "id": "farming-horses-mexico",
+      "package": "farming",
+      "name": "Horses arrive with the Cortés expedition",
+      "place": "Veracruz region (inland expedition context index, not landing site)",
+      "coordinates": [
+        -96.4,
+        19.4
+      ],
+      "date_from": 1519,
+      "date_to": 1519,
+      "approximate": true,
+      "date_label": "1519 CE: expedition arrival/presence context",
+      "components": [
+        "Horse husbandry"
+      ],
+      "sources": [
+        "aha-cortes-horses"
+      ],
+      "summary": "The historical accounts describe horses with the 1519 expedition to Mexico. This establishes arrival/presence, not local breeding or continental prevalence.",
+      "evidence": "selected historical synthesis",
+      "location_note": "Regional context index, not an exact first planting or introduction coordinate. Date limits preserve the source account; wider reach is modelled separately.",
+      "polity_eligible": false
+    }
+  ],
+  "transmissions": [
+    {
+      "id": "potato-andes-spain",
+      "package": "farming",
+      "origin": "farming-potato-andes",
+      "destination": "farming-potato-spain",
+      "kind": "reported transatlantic introduction",
+      "sources": [
+        "fao-potato-journey",
+        "aps-potato-europe"
+      ],
+      "summary": "Spanish transport from Peru to Europe motivates this schematic connection between regional indices. It is not a surveyed voyage, known port pair, confirmed cultivation at sea or a claim that every later potato variety followed this path."
+    }
+  ]
+}

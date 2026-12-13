@@ -65,3 +65,32 @@ The separate IntCal20 comparison caches the official curve only in ignored `pipe
 ## Offline Neolithic validation dataset
 
 `curated/validation/pinhasi-2005-sites.json` is a selected and normalized derivative of Pinhasi, Fort and Ammerman (2005), *Tracing the Origin and Spread of Agriculture in Europe*, PLoS Biology 3(12):e410, [Table S1](https://doi.org/10.1371/journal.pbio.0030410.st001). The [publication](https://doi.org/10.1371/journal.pbio.0030410) explicitly grants Creative Commons Attribution reuse with author/source credit; this derivative retains that attribution and is not covered by the original-summary CC0 dedication above. Changes: retain 765 SITE rows and selected columns with source-row provenance; preserve blanks as null, source labels and date summaries; omit hypothetical centres and published distances. No article text, workbook or images are copied into the viewer. `arrival-validation-results.json` contains independently computed predictions and evaluation metrics. [Import provenance and limits](../ARRIVAL_VALIDATION.md).
+
+## Crop, livestock and production histories
+
+`diffusion.py` and `curated/diffusion-rules.json` define original, explicitly
+uncalibrated access scenarios; cited papers provide research context, not a
+licence to treat the selected speeds as measured historical rates. Numerical
+arrival offsets and scenario outputs are original derived model results.
+The additional PRI, USDA ARS, Jamestown Rediscovery and AHA records are original
+factual summaries with attribution and context/precision notes. No source article
+prose, museum photographs or diagrams are redistributed.
+
+The historical potato/chicken envelopes in `technology-coverage.json` are original
+schematic atlas hypotheses informed by attributed factual histories (Nunn and
+Qian, FAO, Peters and colleagues, Best and colleagues, Irish Potato Federation
+and Canada's archived potato collection, with the 1746 review adding Earle,
+Messer, Sobrado Correa, Zhang Jian and Zhu and colleagues). They do not reproduce published
+distribution maps or article prose. Some envelopes intersect the existing
+public-domain Natural Earth outlines to limit their geographic context; those
+modern outlines do not establish historical borders. Source works retain their
+own terms. Dates, source roles and geographic assumptions are explained in the
+record details and [methods](../CROPS_LIVESTOCK_AND_ACTIVITY.md).
+
+The selected annual numerical series in `curated/production-observations.json` derive from **Food and Agriculture Organization of the United Nations (2025), processed by Our World in Data**, with provider URLs and raw CSV/metadata SHA-256 pins. FAO statistical databases are distributed under [CC BY 4.0 and the FAO database terms](https://www.fao.org/contact-us/terms/db-terms-of-use/); Our World in Data credits its processing and supplies source citations on each linked data page. This derivative retains attribution and is not part of the original-summary CC0 dedication. Changes: retain selected species, 1961-2024 country values (including zeros), exact units and missing-year gaps; dictionary-encode series; derive positive-presence phases and generalised country indices. Source figures, images and page prose are not copied. Raw caches remain ignored.
+
+Nine selected 2025 crude-steel observations are original factual annotations attributed to the World Steel Association's *World Steel in Figures 2026*, not a redistribution of its complete publication or charts. Historical crop/animal, object/text and industrial records in `technology-dispersal.json` are original factual summaries with source locators; linked source works retain their own terms. Museum images, manuscripts and newspaper scans are not bundled.
+
+`production-country-scopes.json` is a public-domain Natural Earth v5.1.2 derivative, with pinned raw hash, `ISO_A3_EH` selection, geometry repair/rounding and the metropolitan-France clipping step recorded in the file. It is an approximate reporting-unit index, not a statistical-border certification or a map of fields/factories. Viewer About and record details retain source attribution. See [CROPS_LIVESTOCK_AND_ACTIVITY.md](../CROPS_LIVESTOCK_AND_ACTIVITY.md) for derivation, omissions, reproduction and historical-date roles.
+
+The canonical normalized production-series file is exempt from Git text conversion, and its importer writes UTF-8/LF bytes, so the documented numerical-input reproduction hash survives platform and checkout changes.

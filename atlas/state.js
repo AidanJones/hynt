@@ -19,7 +19,7 @@ export function readState(hash = location.hash) {
     polity: !params.has('l') || params.get('l').split(',').includes('polity'),
     technology: !params.has('l') || params.get('l').split(',').includes('technology'),
     technologyPackage: /^[a-z-]{1,30}$/.test(params.get('t') || '') ? params.get('t') : params.has('l')?'all':'writing',
-    technologyMode: params.get('tm') === 'window' ? 'window' : 'cumulative',
+    technologyMode: ['window','active'].includes(params.get('tm')) ? params.get('tm') : 'cumulative',
     technologyCapability: /^[a-z-]{1,50}$/.test(params.get('cap')||'')?params.get('cap'):'all',
     technologyJourney: params.get('journey')==='evidence'?'evidence':'milestones',
     technologyInspection: inspection,
@@ -66,7 +66,7 @@ export function serializeState(state) {
   if (state.britainKind && state.britainKind !== 'all') params.set('bk',state.britainKind);
   if (state.britainMode === 'window') params.set('bm','window');
   if (state.technologyPackage) params.set('t',state.technologyPackage);
-  if (state.technologyMode === 'window') params.set('tm','window');
+  if (['window','active'].includes(state.technologyMode)) params.set('tm',state.technologyMode);
   if (state.technologyCapability && state.technologyCapability!=='all') params.set('cap',state.technologyCapability);
   if (state.technologyJourney==='evidence') params.set('journey','evidence');
   if (state.technologyInspection) params.set('inspect',state.technologyInspection);

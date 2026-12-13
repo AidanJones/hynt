@@ -85,17 +85,19 @@
       <select id="technology-package"><option value="all">All technology packages</option></select>
       <label for="technology-capability">Show a component</label>
       <select id="technology-capability"><option value="all">All components</option></select>
+      <div class="technology-examples" role="group" aria-label="Example technology journeys"><button data-technology-example="farming" data-capability="farming-potatoes">Potatoes</button><button data-technology-example="farming" data-capability="farming-rice">Rice</button><button data-technology-example="farming" data-capability="farming-chickens">Chickens</button><button data-technology-example="farming" data-capability="farming-cattle">Cattle</button><button data-technology-example="iron" data-capability="iron-steelmaking">Steel production</button></div>
       <label for="technology-journey">Journey dates</label>
       <select id="technology-journey"><option value="milestones">Evidence and regional milestones</option><option value="evidence">Evidence dates only</option></select>
       <button id="technology-start" class="quiet">Start at first selected evidence ↗</button>
       <p>Follow writing, ironworking, mathematics and more using the evidence-date buttons above the timeline. This is a small sourced selection, not a complete map of invention or adoption. Separate inventions are not automatically connected.</p>
       <label for="technology-mode">Evidence display</label>
-      <select id="technology-mode"><option value="cumulative">Recorded by this year</option><option value="window">Dated to this year</option></select>
+      <select id="technology-mode"><option value="cumulative">Recorded by this year</option><option value="window">Dated to this year</option><option value="active">Documented activity at this date</option></select>
       <label for="technology-coverage">Regional coverage · retained through time</label>
       <select id="technology-coverage"><option value="model">Inferred reach · default</option><option value="polity">Polity assumptions only</option><option value="evidence">Evidence only</option><option value="off">Hide regional coverage</option></select>
+      <p id="technology-activity-hint" hidden>Only source-bounded activity is shown. Missing or expired records mean unknown activity, not inability to produce. Annual statistics do not locate farms or prove daily operation.</p>
       <p id="technology-regional-hint">Choose one package to see its regional coverage.</p>
       <div id="technology-regional-controls" hidden>
-        <p class="technology-key">Green: evidence cells. Blue: sourced regional coverage or availability assumptions. Ochre hatching: polity assumptions. Teal: possible contact. Purple: hypothetical relocation corridor. Click for sources, components and assumptions. Blank means a gap in this selection.</p>
+        <p class="technology-key">Green: evidence cells. Blue: regional coverage. Ochre hatching: inferred access from polity assumptions or evolving spread. Teal: possible contact. Purple: hypothetical relocation corridor. Click for sources, components and assumptions. Blank means a gap in this selection.</p>
         <p>Contact scenarios use source-specific bounds and parameters. The two catchment pilots follow present-day drainage links; river lines show current geography. Relocation paths and intermediate adoption remain hypotheses. These are not calibrated probabilities or reconstructions of ancient waterways.</p>
         <p>Map chunks use present-day land as an approximate display mask. Polity overlap can mark a whole chunk; this is an explicit hypothesis, not proof of use everywhere.</p>
         <div id="technology-region-count" role="status"></div>
@@ -173,8 +175,11 @@
     </ol>
     <button id="help-start" class="technology-entry" disabled>Explore technology spread ↗</button>
     <h3>Evidence and inferred reach</h3>
-    <p>“Inferred reach” is the default. It includes labelled regional, polity and contact assumptions alongside evidence. Switch “Regional coverage” to “Evidence only” to compare with observations, or hide it to see the markers. The <strong>Map key</strong> button explains every colour and line style.</p>
+    <p>“Inferred reach” is the default. It includes labelled regional, polity and contact assumptions alongside evidence. Hatched areas also grow from dated evidence through connected land as time advances. Click an area to inspect its evidence, estimated timing and spread assumptions. Different crops, animals, knowledge and crafts use different scenario rules. These estimates do not prove that every place farmed the crop, made the material or had an operating factory. Switch “Regional coverage” to “Evidence only” to compare with observations, or hide it to see the markers. The <strong>Map key</strong> button explains every colour and line style.</p>
     <p>A point locates selected evidence; it does not say that only that point had the skill. A shaded map cell is a display area, not a surveyed border. Valleys, trade contacts and routes can suggest possible reach, but they do not prove intermediate adoption. Colours and opacity are not probability scores.</p>
+    <h3>Spread, production and closures</h3>
+    <p>Choose Farming &amp; herding, then a crop or animal under “Show a component”, or try the Potatoes, Rice, Chickens and Cattle buttons in the technology controls. Steel production and individual ironworking processes have separate components.</p>
+    <p>“Recorded by this year” shows historical reach. “Documented activity at this date” shows only source-bounded cultivation, husbandry and industrial activity. Grey crossed markers retain explicitly ceased processes for inspection. An expired annual report means later activity is unknown; it does not prove closure or lost knowledge. A country production total does not locate its farms or factories. “Latest documented activity” jumps to the available reporting year rather than pretending it is today's production.</p>
     <h3>What the dates mean</h3>
     <p>“Recorded by this year” retains earlier evidence; it does not prove continuous or universal use. “Dated to this year” selects overlapping date windows. “Exact day” refines navigation, not the precision of a source. There is no civil year zero. BP counts back from 1950 CE; ya counts back from 2026 CE.</p>
     <h3>Find, compare and share</h3>
@@ -192,7 +197,7 @@
     <dl class="legend-list">
       <div><dt><span class="legend-symbol evidence" aria-hidden="true"></span>Green · evidence cell</dt><dd>Selected dated evidence in a display cell. Lighter green marks a date window; it does not imply every place in the cell used the technology.</dd></div>
       <div><dt><span class="legend-symbol regional" aria-hidden="true"></span>Blue · regional coverage</dt><dd>A sourced regional scope or availability assumption. Read the selected area's date, capabilities and limits.</dd></div>
-      <div><dt><span class="legend-symbol polity" aria-hidden="true"></span>Ochre hatching · polity assumption</dt><dd>Coverage inferred from a dated polity overlap, not proof of use across the whole polity or map cell.</dd></div>
+      <div><dt><span class="legend-symbol polity" aria-hidden="true"></span>Ochre hatching · inferred access</dt><dd>A dated polity assumption or evolving land-connected spread scenario. Click for source evidence, model timing and limits; neither proves use throughout the cell.</dd></div>
       <div><dt><span class="legend-symbol contact" aria-hidden="true"></span>Teal · possible contact</dt><dd>A bounded local, valley or catchment scenario. Contact and adoption are hypotheses; terrain is present-day.</dd></div>
       <div><dt><span class="legend-symbol relocation" aria-hidden="true"></span>Purple · relocation corridor</dt><dd>A hypothetical corridor between linked observations, not confirmed use at every intermediate place.</dd></div>
       <div><dt><span class="legend-symbol network" aria-hidden="true"></span>Blue-violet · trade-network reach</dt><dd>Possible reach using selected dated route contacts. A trade connection does not establish adoption.</dd></div>
@@ -200,6 +205,7 @@
     <h3>Markers, routes and other layers</h3>
     <dl class="legend-list">
       <div><dt><span class="legend-symbol marker" aria-hidden="true"></span>Evidence icons</dt><dd>A selected observation, object, place or account. A hollow icon indicates a date window; marker colours distinguish technologies, not confidence.</dd></div>
+      <div><dt><span class="legend-symbol ceased" aria-hidden="true">×</span>Grey crossed marker · documented activity ceased</dt><dd>In the activity view, the named process has a sourced end. Click for its dates and scope. This does not mean a whole country lost the technology; expired statistical snapshots do not receive this symbol.</dd></div>
       <div><dt><span class="legend-symbol route" aria-hidden="true"></span>Dashed connections</dt><dd>Schematic technology, migration or trade connections. They are not surveyed paths. Trade-route details distinguish active dates, inactive history and proposed links.</dd></div>
       <div><dt><span class="legend-symbol territory" aria-hidden="true"></span>Coloured territories</dt><dd>With the polity layer enabled, colours distinguish approximate claims or control. Culture and religion layers have their own source-specific meanings; none defines a single ethnicity or language.</dd></div>
       <div><dt><span class="legend-symbol blank" aria-hidden="true"></span>Blank land</dt><dd>No matching record in this selection. It is not evidence of absence. Overlapping layers can mix colours; hide a layer to compare.</dd></div>

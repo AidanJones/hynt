@@ -1,9 +1,11 @@
+import {activeAt, ceasedAt} from './activity.js';
+import {hydrateTechnologyData} from './technology-data.js';
 import {bindHelp} from './help.js';
 import {cameraControls, renderWorldCopies, wrapLongitude} from './camera.js';
 import {bindTimeline, formatYear} from './timeline.js';
 import {readState, writeState, writeStateSoon, flushState, cancelState} from './state.js';
 import {EraStore, loadJSON, makeLayers, updateFilters,representativeYear} from './layers.js';
-import {element, showDetails} from './panel.js';
+import {element, link, showDetails} from './panel.js';
 import {TechnologyLayer, visibleAttestations, evidenceNavigation, journeyNavigation, matchesCapability} from './technology.js';
 import {TechnologyRegions, RegionalStatus} from './technology-regions.js';
 import {EventsLayer,dayOfYear} from './events.js';
@@ -119,7 +121,8 @@ function selectBritish(record,jump = false) {
 }
 
 function syncTechnology() {
-  if(state.technologyInspection&&(!state.technology||state.technologyCoverage!=='model'||state.technologyPackage==='all')){inspectTechnologyClaim(null);return;}
+  $('#technology-activity-hint').hidden=state.technologyMode!=='active';
+  if(state.technologyInspection&&(!state.technology||state.technologyCoverage!=='model'||state.technologyPackage==='all'||state.technologyMode==='active')){inspectTechnologyClaim(null);return;}
   const maxZoom=state.technologyInspection?11:7;
   if(map.getMaxZoom()!==maxZoom)map.setMaxZoom(maxZoom);
   $('#technology-inspection-exit').hidden=!state.technologyInspection;
@@ -274,10 +277,17 @@ function countActive() {
   $('#feature-count').textContent = state.polity ? `${count.toLocaleString()} polities ${state.bounds?'touching window':'recorded'} · ${formatYear(state.year)}` : 'Polity layer hidden';
   const focused = entities.find(e => e.id === state.focus);
   if (!state.polity && state.technology && technologies && state.technologyPackage!=='all') {
-    const total=visibleAttestations(technologies.data,state.year,state.technologyPackage,state.technologyMode,state.day).length;
+    const total=visibleAttestations(technologies.data,state.year,state.technologyPackage,state.technologyMode,state.day,state.technologyCapability).length;
     const label=technologies.packages.get(state.technologyPackage)?.name || 'Technology';
     $('#feature-count').textContent=`${total} selected evidence records`;
-    status(`${label} · ${total} selected records. Blank land means a gap in this selection.`);
+    if(state.technologyMode==='active'&&state.technology){
+      const tick=state.day??dayNumber(state.year,12,31);
+      const matches=a=>(state.technologyPackage==='all'||a.package===state.technologyPackage)&&matchesCapability(a,state.technologyCapability);
+      const reports=state.technologyCoverage==='off'?0:technologies.data.coverage.filter(a=>matches(a)&&activeAt(a,tick)).length;
+      const ended=technologies.data.attestations.filter(a=>matches(a)&&ceasedAt(a,tick)).length;
+      $('#feature-count').textContent=`${total} active observations · ${reports} reporting areas · ${ended} ceased processes`;
+      status(`${label} · ${reports} documented reporting areas; other activity is unknown.`);
+    }else status(`${label} · ${total} selected records. Blank land means a gap in this selection.`);
   }
   else if(!state.polity&&state.trade&&tradeLayer){
     $('#feature-count').textContent=`${tradeLayer.visibleCount} route phases displayed`;
@@ -455,14 +465,17 @@ function startTechnology() {
 }
 $('#technology-tour').onclick=startTechnology;
 $('#technology-start').onclick=startTechnology;
+for(const button of document.querySelectorAll('[data-technology-example]'))button.onclick=()=>{
+  if(!technologies)return;
+  state.technologyPackage=button.dataset.technologyExample;state.technologyCapability=button.dataset.capability;state.technologyJourney='milestones';
+  startTechnology();
+};
 function fitTechnologyCoverage(record) {
   if(!isDesktop()&&!$('#map-controls').hidden)$('#controls-toggle').click();
   let bounds=[[-179,-55],[179,80]];
   if(record?.scope.kind==='geometry') {
-    const points=[];
-    function collect(value){if(typeof value[0]==='number')points.push(value);else value.forEach(collect);}
-    collect(record.scope.geometry.coordinates);
-    bounds=points.reduce((b,p)=>b.extend(p),new maplibregl.LngLatBounds());
+    const [w,s,e,n]=record.scope.bounds;
+    bounds=[[w,s],[e,n]];
   }
   mapCamera.fitBounds(bounds,{maxZoom:3,padding:mapPadding('coverage',{timelineHeight:timelineHeight()}),duration:0});
 }
@@ -477,7 +490,10 @@ $('#technology-coverage-next').onclick=()=>{
 $('#technology-modern').onclick=()=>{
   if(!technologies)return;
   state.technologyCoverage='model';state.polity=false;state.trade=false;
-  technologyDate(2026);
+  const activityYear=Number($('#technology-modern').dataset.activityYear);
+  if(activityYear)state.technologyMode='active';
+  else if(state.technologyMode==='active')state.technologyMode='cumulative';
+  technologyDate(activityYear||2026);
   fitTechnologyCoverage();
 };
 for(const direction of ['first','previous','next'])$('#technology-'+direction).onclick=()=>{
@@ -567,7 +583,7 @@ async function init() {
   const context = probe.getContext('webgl2');
   if (!context) throw new Error('WebGL 2 is not available in this browser.');
   context.getExtension('WEBGL_lose_context')?.loseContext();
-  const [manifest, sourceData, entityData, technologyData, britainData, migrationData, notes, eventData, religionData] = await Promise.all(['manifest', 'sources', 'entities', 'technologies', 'britain', 'migrations', 'review-notes', 'events', 'religion'].map(file => loadJSON(`data/${file}.json`)));
+  const [manifest, sourceData, entityData, technologyData, britainData, migrationData, notes, eventData, religionData] = await Promise.all(['manifest', 'sources', 'entities', 'technologies', 'britain', 'migrations', 'review-notes', 'events', 'religion'].map(async file => {const data=await loadJSON(`data/${file}.json`);return file==='technologies'?hydrateTechnologyData(data):data;}));
   reviewNotes=notes;
   sources = sourceData; entities = entityData; store = new EraStore(manifest);
   if (!entities.some(e => e.id === state.focus)) state.focus = '';
@@ -616,6 +632,10 @@ async function init() {
   $('#about').append(element('h3','Britain & Wales evidence'),element('p','A small cited selection of monuments, objects, named rulers and community attestations. Dates may refer to construction, object dating or one historical episode; each record explains which. Regional anchors are illustrative, not borders. The compilation is CC0; linked sources retain their own rights.'));
   const note = element('p','Technology markers are a small curated selection of dated evidence for farming, ironworking, algebra, printing, writing, paper and mathematics. Regional and city anchors are approximate. Past evidence persists in the cumulative display; it does not imply continued or universal adoption. Dashed connections have their own citations. The original factual compilation is CC0; linked publications retain their own rights.');
   $('#about').append(element('h3','Technology & knowledge'),note);
+  const productionNote=element('p','Annual crop and livestock reports: Food and Agriculture Organization of the United Nations (2025), processed by Our World in Data, CC BY 4.0. Atlas changes: selected species/years, normalized country values, positive-presence intervals and generalized country indices. These derived data retain source attribution; they are not included in the original-summary CC0 dedication.');
+  productionNote.append(element('br'),link('FAO statistical database terms','https://www.fao.org/contact-us/terms/db-terms-of-use/'),element('br'),link('Our World in Data source and processing','https://ourworldindata.org/grapher/live-farmed-animals'));
+  $('#about').append(element('h3','Crop, livestock and production reports'),productionNote);
+
   const reviewLink=element('a','Browse source-review flags ↗');reviewLink.href='./review.html';
   $('#about').append(element('h3','Review the historical record'),reviewLink,element('p','Regional technology coverage can optionally include a labelled polity assumption. Events/campaigns and religion proxies are selected sourced records, with their own date and scope limits. Rankings measure mapped territorial extent; overlapping entities are not additive.'));
   if (state.technologyPackage !== 'all' && !technologies.packages.has(state.technologyPackage)) state.technologyPackage = 'all';

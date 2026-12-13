@@ -3,55 +3,102 @@
     "farming": [
       {
         "id": "farming-cultivation",
-        "name": "Cultivation"
+        "name": "Cultivation",
+        "group": "Crops and plant evidence"
       },
       {
         "id": "farming-herding",
-        "name": "Herding"
+        "name": "Animal husbandry",
+        "group": "Domesticated animals"
       },
       {
         "id": "farming-wheat-barley",
         "name": "Wheat/barley cultivation",
-        "parent": "farming-cultivation"
+        "parent": "farming-cultivation",
+        "group": "Crops and plant evidence"
       },
       {
         "id": "farming-maize",
         "name": "Maize cultivation",
-        "parent": "farming-cultivation"
+        "parent": "farming-cultivation",
+        "group": "Crops and plant evidence"
       },
       {
         "id": "farming-squash",
         "name": "Squash cultivation",
-        "parent": "farming-cultivation"
+        "parent": "farming-cultivation",
+        "group": "Crops and plant evidence"
       },
       {
         "id": "farming-goats",
         "name": "Goat husbandry",
-        "parent": "farming-herding"
+        "parent": "farming-herding",
+        "group": "Domesticated animals"
       },
       {
         "id": "farming-sheep",
         "name": "Sheep husbandry",
-        "parent": "farming-herding"
+        "parent": "farming-herding",
+        "group": "Domesticated animals"
       },
       {
         "id": "farming-cattle",
         "name": "Cattle husbandry",
-        "parent": "farming-herding"
+        "parent": "farming-herding",
+        "group": "Domesticated animals"
       },
       {
         "id": "farming-pigs",
         "name": "Pig husbandry",
-        "parent": "farming-herding"
+        "parent": "farming-herding",
+        "group": "Domesticated animals"
       },
       {
         "id": "farming-pearl-millet",
         "name": "Pearl millet cultivation",
-        "parent": "farming-cultivation"
+        "parent": "farming-cultivation",
+        "group": "Crops and plant evidence"
       },
       {
         "id": "farming-maize-use",
-        "name": "Maize use / presence"
+        "name": "Maize use / presence",
+        "group": "Crops and plant evidence"
+      },
+      {
+        "id": "farming-potatoes",
+        "name": "Potato cultivation",
+        "parent": "farming-cultivation",
+        "group": "Crops and plant evidence"
+      },
+      {
+        "id": "farming-rice",
+        "name": "Rice cultivation",
+        "parent": "farming-cultivation",
+        "group": "Crops and plant evidence"
+      },
+      {
+        "id": "farming-wheat",
+        "name": "Wheat cultivation",
+        "parent": "farming-wheat-barley",
+        "group": "Crops and plant evidence"
+      },
+      {
+        "id": "farming-chickens",
+        "name": "Chicken husbandry",
+        "parent": "farming-herding",
+        "group": "Domesticated animals"
+      },
+      {
+        "id": "farming-horses",
+        "name": "Horse husbandry",
+        "parent": "farming-herding",
+        "group": "Domesticated animals"
+      },
+      {
+        "id": "farming-african-rice",
+        "name": "African rice (Oryza glaberrima)",
+        "parent": "farming-rice",
+        "group": "Crops and plant evidence"
       }
     ],
     "iron": [
@@ -89,6 +136,16 @@
       {
         "id": "iron-cast-production",
         "name": "Cast-iron production"
+      },
+      {
+        "id": "iron-bessemer",
+        "name": "Bessemer steel production",
+        "parent": "iron-steelmaking"
+      },
+      {
+        "id": "iron-blast-furnace",
+        "name": "Blast-furnace ironmaking",
+        "parent": "iron-smelting"
       }
     ],
     "algebra": [
@@ -113,6 +170,10 @@
       {
         "id": "printing-woodblock",
         "name": "Woodblock-printed objects"
+      },
+      {
+        "id": "printing-impressed-text",
+        "name": "Early printed text (matrix debated)"
       }
     ],
     "paper": [
@@ -430,6 +491,166 @@
     ],
     "writing-tamihana-letters-1835": [
       "writing-recording"
+    ],
+    "farming-potato-andes": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "farming-potato-spain": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "farming-potato-india": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "farming-potato-china": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "farming-potato-aotearoa": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "farming-potato-chiloe": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "farming-rice-shangshan": [
+      "farming-cultivation",
+      "farming-rice"
+    ],
+    "farming-rice-african": [
+      "farming-african-rice",
+      "farming-cultivation",
+      "farming-rice"
+    ],
+    "farming-goats-ganj-dareh": [
+      "farming-goats",
+      "farming-herding"
+    ],
+    "farming-chickens-ban-non-wat": [
+      "farming-chickens",
+      "farming-herding"
+    ],
+    "farming-chickens-mediterranean": [
+      "farming-chickens",
+      "farming-herding"
+    ],
+    "farming-horses-dom2": [
+      "farming-herding",
+      "farming-horses"
+    ],
+    "farming-skara-brae-stock": [
+      "farming-cattle",
+      "farming-herding",
+      "farming-pigs",
+      "farming-sheep"
+    ],
+    "farming-stock-la-gomera": [
+      "farming-cattle",
+      "farming-chickens",
+      "farming-goats",
+      "farming-herding",
+      "farming-sheep"
+    ],
+    "farming-stock-hispaniola": [
+      "farming-cattle",
+      "farming-herding",
+      "farming-horses",
+      "farming-pigs"
+    ],
+    "farming-cattle-tampico": [
+      "farming-cattle",
+      "farming-herding"
+    ],
+    "iron-sheffield-bessemer": [
+      "iron-bessemer",
+      "iron-steelmaking"
+    ],
+    "iron-edgar-thomson": [
+      "iron-bessemer",
+      "iron-steelmaking"
+    ],
+    "iron-workington-bessemer-end": [
+      "iron-bessemer",
+      "iron-steelmaking"
+    ],
+    "iron-port-talbot-legacy": [
+      "iron-blast-furnace",
+      "iron-smelting",
+      "iron-steelmaking"
+    ],
+    "printing-hyakumanto": [
+      "printing-impressed-text"
+    ],
+    "paper-hyakumanto": [
+      "paper-use"
+    ],
+    "printing-sydney-gazette": [
+      "printing-press"
+    ],
+    "writing-sydney-gazette": [
+      "writing-recording"
+    ],
+    "printing-cherokee-phoenix": [
+      "printing-press"
+    ],
+    "writing-cherokee-phoenix": [
+      "writing-recording"
+    ],
+    "paper-sydney-mill-1818": [
+      "paper-making"
+    ],
+    "algebra-qin-1247": [
+      "algebra-equations"
+    ],
+    "mathematics-qin-1247": [
+      "mathematics-calculation",
+      "mathematics-geometry",
+      "mathematics-surveying"
+    ],
+    "algebra-cardano-1545": [
+      "algebra-equations"
+    ],
+    "mathematics-euclid-elements": [
+      "mathematics-geometry"
+    ],
+    "farming-maize-mississippian": [
+      "farming-cultivation",
+      "farming-maize"
+    ],
+    "farming-maize-inka": [
+      "farming-cultivation",
+      "farming-maize"
+    ],
+    "farming-maize-europe": [
+      "farming-cultivation",
+      "farming-maize"
+    ],
+    "farming-maize-china": [
+      "farming-cultivation",
+      "farming-maize"
+    ],
+    "farming-maize-africa": [
+      "farming-cultivation",
+      "farming-maize"
+    ],
+    "farming-maize-india": [
+      "farming-cultivation",
+      "farming-maize"
+    ],
+    "farming-chickens-jamestown": [
+      "farming-herding",
+      "farming-chickens"
+    ],
+    "farming-horses-mexico": [
+      "farming-herding",
+      "farming-horses"
+    ],
+    "farming-maize-southwest": [
+      "farming-cultivation",
+      "farming-maize"
     ]
   },
   "coverage": {
@@ -691,6 +912,221 @@
     ],
     "regional-maketu-mathematics-access": [
       "mathematics-calculation"
+    ],
+    "vicinity-farming-potato-andes": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "vicinity-farming-potato-spain": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "vicinity-farming-potato-india": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "vicinity-farming-potato-china": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "vicinity-farming-potato-aotearoa": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "vicinity-farming-potato-chiloe": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "vicinity-farming-rice-shangshan": [
+      "farming-cultivation",
+      "farming-rice"
+    ],
+    "vicinity-farming-rice-african": [
+      "farming-african-rice",
+      "farming-cultivation",
+      "farming-rice"
+    ],
+    "vicinity-farming-goats-ganj-dareh": [
+      "farming-goats",
+      "farming-herding"
+    ],
+    "vicinity-farming-chickens-ban-non-wat": [
+      "farming-chickens",
+      "farming-herding"
+    ],
+    "vicinity-farming-stock-hispaniola": [
+      "farming-cattle",
+      "farming-herding",
+      "farming-horses",
+      "farming-pigs"
+    ],
+    "vicinity-farming-cattle-tampico": [
+      "farming-cattle",
+      "farming-herding"
+    ],
+    "historical-potato-ireland": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-lancashire": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-flanders": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-eastern-france": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-scotland": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-sweden": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-norway": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-bengal": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-southwest-china": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-japan": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-aotearoa": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-new-england": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-chicken-khorat": [
+      "farming-herding",
+      "farming-chickens"
+    ],
+    "historical-chicken-central-china": [
+      "farming-herding",
+      "farming-chickens"
+    ],
+    "historical-chicken-deccan": [
+      "farming-herding",
+      "farming-chickens"
+    ],
+    "historical-chicken-italy": [
+      "farming-herding",
+      "farming-chickens"
+    ],
+    "historical-chicken-central-europe": [
+      "farming-herding",
+      "farming-chickens"
+    ],
+    "historical-chicken-france": [
+      "farming-herding",
+      "farming-chickens"
+    ],
+    "historical-chicken-southern-britain": [
+      "farming-herding",
+      "farming-chickens"
+    ],
+    "historical-chicken-north-atlantic": [
+      "farming-herding",
+      "farming-chickens"
+    ],
+    "historical-chicken-southern-scandinavia": [
+      "farming-herding",
+      "farming-chickens"
+    ],
+    "historical-chicken-lower-nile": [
+      "farming-herding",
+      "farming-chickens"
+    ],
+    "historical-chicken-upper-nile": [
+      "farming-herding",
+      "farming-chickens"
+    ],
+    "historical-chicken-ethiopian-highlands": [
+      "farming-herding",
+      "farming-chickens"
+    ],
+    "historical-chicken-morocco": [
+      "farming-herding",
+      "farming-chickens"
+    ],
+    "historical-chicken-madagascar": [
+      "farming-herding",
+      "farming-chickens"
+    ],
+    "historical-chicken-korea-japan": [
+      "farming-herding",
+      "farming-chickens"
+    ],
+    "historical-potato-northern-europe": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-eastern-north-america": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-spain-circulation": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-galicia": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-england-wales": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-scottish-lowlands": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-german-gardens": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-italian-gardens": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-dutch-central": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-dutch-eastern": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-china-coastal": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-western-yunnan": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-north-andes": [
+      "farming-cultivation",
+      "farming-potatoes"
+    ],
+    "historical-potato-central-andes": [
+      "farming-cultivation",
+      "farming-potatoes"
     ]
   }
 }

@@ -110,7 +110,8 @@ def main():
               'shared_cell_sets_bytes':data['cell_sets']['bytes'],
               'claims':sum(p['claims'] for p in data['packages'])}
         raw=gzip.decompress((ROOT/'benchmarks/technology-regions-v1.json.gz').read_bytes());data=json.loads(raw)
-    technologies = json.loads((ROOT / 'atlas/data/technologies.json').read_text(encoding='utf-8'))
+    from pipeline.technologies import read_published
+    technologies = read_published()
     result = study(data, technologies, raw)
     if live:result['implemented_v2']=live
     if live:result['baseline_note']='The v1 experiment uses the archived pre-migration ledger. implemented_v2 reports current shipped partitions; the separate S2 pilot measures grid resolution.'

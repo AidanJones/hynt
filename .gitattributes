@@ -8,3 +8,6 @@ atlas/** -text
 pipeline/curated/basin-pilot.geojson -text
 pipeline/curated/wales-basins.geojson -text
 pipeline/curated/wales-rivers.geojson -text
+
+# Preserve the canonical numerical-series bytes used by the reproduction hash.
+pipeline/curated/production-observations.json -text

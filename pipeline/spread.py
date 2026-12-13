@@ -10,14 +10,15 @@ from pipeline.package import deterministic_gzip
 from pipeline.io import iter_chunks
 from pipeline.temporal import occurrence,civil_year,year_bounds
 from pipeline.validate import require
+from pipeline.activity import activity_window
 
 ROOT=Path(__file__).resolve().parents[1];DATA=ROOT/'atlas/data'
 
 
 def build_claims(cells,technology,polities):
-    from pipeline.technologies import coverage_start
+    from pipeline.technologies import coverage_start, country_scopes
     records={a['id']:a for a in technology['attestations']}
-    ids=[f['id'] for f in cells];geometries=[shape(f['geometry']) for f in cells]
+    ids=[f['id'] for f in cells];known_ids=set(ids);geometries=[shape(f['geometry']) for f in cells]
     tree=STRtree(geometries);cellsets={};claims=[]
     # Parse each polity at most once, and only if some attestation year finds
     # it alive. The year filter already skipped the polities that were not
@@ -44,7 +45,7 @@ def build_claims(cells,technology,polities):
         # A coastal/island anchor absent from the coarse land mask still retains its S2 index.
         # Such a claim can be searched; no substitute land location is invented.
         claims.append({'id':f'evidence:{a["id"]}','technology':a['package'],'basis':'direct',
-                       'evidence':a['id'],'target':target_set([key]),'occurrence':time,
+                       'evidence':a['id'],'target':target_set([key] if key in known_ids else []),'grid_status':'indexed' if key in known_ids else 'outside-land-mask','occurrence':time,
                        'effective_from':time['earliest'],'valid_to':None,'sources':a['sources'],
                        'method':'evidence-history-v1','coordinates':a['coordinates'],'capabilities':a.get('capabilities',[])})
         year=civil_year(time['latest_exclusive']-1);point=Point(a['coordinates'])
@@ -61,18 +62,31 @@ def build_claims(cells,technology,polities):
                            'sources':a['sources'],'method':'dated-polity-intersection-v2',
                            'polity':{k:p[k] for k in ['id','entity','name','from','to','source_id'] if k in p},
                            'wikipedia':p.get('wikipedia',''),'source':'cliopatria','capabilities':a.get('capabilities',[])})
+    country_members={}
+    countries=country_scopes() if any(c['scope']['kind']=='modern-country' for c in technology.get('coverage',[])) else {}
     for c in technology.get('coverage', []):
         if c['scope']['kind'] == 'world-land':
             members = ids
         else:
-            area = shape(c['scope']['geometry'])
-            members = [ids[int(i)] for i in tree.query(area, predicate='intersects')
-                       if area.intersection(geometries[int(i)]).area > 1e-9]
+            code=c['scope'].get('code')
+            if c['scope']['kind']=='modern-country' and code in country_members:
+                members=country_members[code]
+            else:
+                area = shape(countries[code]['geometry'] if c['scope']['kind']=='modern-country' else c['scope']['geometry'])
+                members = [ids[int(i)] for i in tree.query(area, predicate='intersects')
+                           if area.intersection(geometries[int(i)]).area > 1e-9]
+                if c['scope']['kind']=='modern-country':country_members[code]=members
         claims.append({'id':f'coverage:{c["id"]}', 'technology':c['package'],
                        'basis':c['basis'], 'coverage_id':c['id'], 'target':target_set(members),
                        'effective_from':coverage_start(c,records),
                        'valid_to':year_bounds(c['through_year'])[1],
                        'sources':c['sources'], 'method':'source-defined-regional-coverage-v1','capabilities':c.get('capabilities',[])})
+    by_evidence={a['id']:a for a in technology['attestations']}
+    by_coverage={c['id']:c for c in technology.get('coverage',[])}
+    for claim in claims:
+        record=by_coverage.get(claim.get('coverage_id')) or by_evidence.get(claim.get('evidence'))
+        if record and record.get('activity') and claim['basis']!='polity assumption':
+            claim['activity']=activity_window(record['activity'],technology['sources'])
     return claims,cellsets
 
 
@@ -88,7 +102,7 @@ def package_entry(package,rows,content):
 
 
 def main(cells=None,grid_manifest=None):
-    from pipeline.technologies import validate,load_curated
+    from pipeline.technologies import validate,load_curated,country_scopes
     from pipeline.trade_routes import main as build_trade_routes
     build_trade_routes()
     if grid_manifest is None:grid_manifest=json.loads((DATA/'map-cells.json').read_text(encoding='utf-8'))
@@ -113,8 +127,12 @@ def main(cells=None,grid_manifest=None):
     catalogue=trade_data();claims.extend(build_trade_reach(technology,land,catalogue))
     from pipeline.basins import build_all_basin_reach,basin_inputs
     claims.extend(build_all_basin_reach(technology,land))
-    code='\n'.join((ROOT/'pipeline'/name).read_text(encoding='utf-8').replace('\r\n','\n') for name in ['spread.py','reach.py','basins.py','technologies.py','temporal.py','map_cells.py'])
-    revision=hashlib.sha256(json.dumps({'technology':technology,'basins':basin_inputs(),'mechanisms':load_mechanisms(),'trade_routes':catalogue,'grid':grid_manifest,
+    from pipeline.diffusion import build_diffusion, load_rules
+    diffusion, diffusion_report=build_diffusion(cells,technology)
+    claims.extend(diffusion)
+    (ROOT/'pipeline/diffusion-report.json').write_text(json.dumps(diffusion_report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    code='\n'.join((ROOT/'pipeline'/name).read_text(encoding='utf-8').replace('\r\n','\n') for name in ['spread.py','reach.py','basins.py','technologies.py','temporal.py','map_cells.py','activity.py','production.py','diffusion.py'])
+    revision=hashlib.sha256(json.dumps({'technology':technology,'country_scopes':country_scopes(),'basins':basin_inputs(),'mechanisms':load_mechanisms(),'diffusion':load_rules(),'trade_routes':catalogue,'grid':grid_manifest,
         'polities':manifest['revision'],'model_code_sha256':hashlib.sha256(code.encode()).hexdigest()},sort_keys=True,separators=(',',':')).encode()).hexdigest()
     for claim in claims:claim.update(recorded_revision=revision,supersedes=None)
     folder=DATA/'spread';folder.mkdir(exist_ok=True);packages=[]
@@ -129,6 +147,7 @@ def main(cells=None,grid_manifest=None):
         filename=package['id']+'.json.gz';(folder/filename).write_bytes(content)
         packages.append(package_entry(package,rows,content))
     index={'schema_version':2,'grid':grid_manifest,'packages':packages,'cell_sets':target_manifest,'polity_revision':manifest['revision'],
+           'diffusion':{'method':diffusion_report['method'],'profiles':diffusion_report['profiles'],'meaning':diffusion_report['meaning'],'cell_order':'lexicographic-id','geography':diffusion_report['geography']},
            'chronology':{'epoch':'0001-01-01 CE Gregorian','unit':'day','bounds':'half-open','year_view':'last Gregorian day of selected civil year'},
            'legacy':{'grid':'latlon5-v1','links':'Existing year/package links remain valid; legacy cell IDs are searchable geographic aids.'}}
     (DATA/'technology-regions.json').write_text(json.dumps(index,separators=(',',':')),encoding='utf-8')

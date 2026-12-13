@@ -1,5 +1,26 @@
 # Technology exploration behaviours
 
+`test_diffusion.py` checks connected land paths, blocked/disconnected targets,
+maximum path cost, source dating windows, source/capability preservation,
+coastal fragments, crop introduction guards and BCE/CE day arithmetic.
+`diffusion.test.js` checks computed arrival boundaries for every technology
+package and excludes scenarios from evidence-only, polity-only and documented
+activity views. Imported objects and other species cannot gain manufacturing
+or husbandry capabilities through the model. `diffusion_e2e.py` follows actual
+shaded cells into source citations across all seven packages on desktop and
+phone-sized viewports, using model-derived dates rather than a fixed year.
+
+`historical-farming.test.js` checks that sourced regional potato/chicken adoption
+appears before 1961, waits for each regional scenario date, spans multiple cells,
+and remains separate from direct observations, other species and documented activity.
+`historical_farming_e2e.py` clicks actual shaded areas for Ireland in 1700,
+Highland Scotland in 1775, southwest China in 1800 and southern Britain in 300 BCE
+on desktop and phone-sized viewports, checking assumptions and source links.
+The same script also checks actual 1746 shading and source panels in mainland
+Spain, southeast China, German-speaking Europe and the Peruvian Andes.
+The 1746 unit scenario checks earlier garden/circulation phases without
+backdating the later northern-European staple or southwest-China adoption phases.
+
 `institutional_history_e2e.py` now also checks Tāmihana's year-level writing record and the exact source-day gates for Ōtaki teacher testimony, Maketū's teacher account and later Ōtaki assessment on desktop/mobile. It verifies source links, account/proficiency caveats and exclusion from the geometry component. `test_school_access.py` checks independent subjects, no school-opening backdating, bounded vicinity geometry, and unchanged national policy dates.
 
 `test_radiocarbon_check.py` verifies calendar-year alignment, missing-support mass, malformed external probabilities, optional-software/version/source drift and committed-result provenance. It checks both wide-cutoff density agreement and the documented native HPD boundary difference. These ordinary-CI tests require no IOSACal installation. The separate optional research command executes the installed, pinned external implementation; [method and results](../INDEPENDENT_CALIBRATION_CHECK.md).
@@ -51,3 +72,11 @@ These tests validate application behaviour and the current curated selection. Th
 ### Help, legends and keyboard access
 
 `help_e2e.py` verifies Help and Map key at 1440, 390 and 320 pixel widths: reachable header buttons, named native dialogs, focus containment and return, Escape and close buttons, scrolling without overflow, a visible close button at the bottom, the `?` shortcut without intercepting typing, unchanged shared-view state, paused playback, quick-start controls and continued access to About & sources. The map key pairs every visual sample with a text explanation and distinguishes coverage hypotheses from observations. It is registered in the shared browser suite.
+
+### Crops, livestock and dated activity
+
+`crop_activity_e2e.py` follows potato and chicken components, checks grouped species controls and example buttons, clicks the actual rendered India reporting area, opens its source, crosses the annual-report endpoint, reloads a shared activity view, and crosses the last documented Port Talbot legacy-route day on desktop/mobile. A sourced closure remains a grey crossed marker; expired crop statistics do not become closure markers. Separate UK output still exists in the 2025 country report. The browser test pans targets into the unobscured phone map area before clicking.
+
+`test_activity.py` and `activity.test.js` check half-open cessation dates, unknown activity on archaeological windows, no inferred daily operation from annual snapshots, species and manufacturing separation, lossless phase compaction, missing/zero-year gaps, retained history, country scope omissions, compressed hydration and checksum refusal. A La Gomera source point outside the coarse land mask keeps its coordinates and has an empty cell target, never an invented mainland location.
+
+The activity browser journey also selects a New Zealand cell from a world overview, checking that the regional-list camera uses the same date-line policy as direct evidence selection. Switching from an activity view to mathematics keeps the modern-availability action reachable and changes explicitly to the separate cumulative availability view.

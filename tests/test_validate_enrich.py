@@ -57,7 +57,7 @@ def test_enriching_the_events_attaches_the_temporal_envelope():
 
 
 def test_the_published_technologies_are_the_enriched_evidence():
-    published = json.loads((ROOT / 'atlas/data/technologies.json').read_text(encoding='utf-8'))
+    published = technologies.read_published()
     assert published == technologies.enrich(technologies.validate(technologies.load_curated()))
 
 

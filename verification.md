@@ -1,5 +1,118 @@
 # First-increment verification
 
+## General spread model and crash recovery — 13 December 2026
+
+Resumed the uncommitted crop/livestock, dated-activity and general-inference work
+after interrupted sessions. `connected-land-access-v1` now supplies 135 evolving
+access scenarios across all seven packages, with 30,895 sparse cell/day-offset
+arrivals. Roots retain dated evidence, citations and exact capabilities; inferred
+cells never become independent evidence. Connected-land paths, dominant land
+fragments, distance/latitude limits and explicit introduction guards constrain
+the scenarios. Profile rates remain uncalibrated assumptions, inspectable on click.
+
+Nine additional agricultural contexts and four references bring the catalogue to
+118 observations, 139 sources and 448 regional records. The complete ledger has
+755 claims and 386 shared memberships. Separate checksummed regional and annual
+production sidecars retain authoritative polygons while avoiding repeated
+date/geometry snapshots. Published atlas size is 14,975,624 bytes, within 15 MB.
+
+The full unit suites passed: **386 Python + 151 Node = 537 tests**. The complete
+30-script browser run initially passed 28; its two remaining scripts were reviewed
+separately. The technology journey exposed an informational caption intercepting
+a phone marker click; the caption now permits clicks through to the map and that
+journey passed again on desktop/mobile, including source clicks, sharing, package
+switching, keyboard navigation, download retry and polity-only controls.
+
+The inference test now distinguishes evolving access from the original polity
+assumptions and separately verifies polity-only source drill-down and dated route
+limits. Its branch uses source text rather than CSS-transformed visible text.
+The new cross-package diffusion script and the crop/activity, historical farming
+and Help scripts passed in the full run. Both remaining scripts subsequently
+passed on desktop/mobile; all 30 registered scripts have passing results across
+the complete run and targeted reruns. This is not a claim of a single clean
+30/30 invocation. The inference rerun also required explicit fresh-page readiness
+waits. Help/Map key checks were repeated successfully after the caption fix.
+Phone screenshots were inspected, and Ruff, ESLint, CSS formatting and whitespace
+checks passed. H3 browser summaries were refreshed from the saved 36-configuration,
+108-sample report with their desktop/physical-device limits retained.
+
+Methods and limits are in [GENERAL_SPREAD_MODEL.md](GENERAL_SPREAD_MODEL.md).
+Follow-ons `hynt-mqs` (sourced crop/introduction constraints) and `hynt-8n4`
+(missing regional capability roots) were created. `hynt-of5` now explicitly
+includes independent comparison of these fronts; existing Neolithic baseline
+scores are not claimed as validation of the new model.
+
+Closed the implemented `hynt-rvu` feature and its three implementation/research
+children; the source, suitability and empirical-calibration follow-ons remain
+open. Exported the complete 73-issue Beads snapshot. Local validation used
+`http://127.0.0.1:9009/` after recovery.
+
+## Potato availability at 1746 — 12 December 2026
+
+Added 12 earlier source-linked potato availability scenarios and five references,
+distinguishing gardening and circulation from later staple adoption. They cover
+mainland Spain/Galicia, English/Welsh and Lowland Scottish networks, German-speaking
+and Italian gardens, staged Dutch diffusion, the southeast Chinese coast, an
+explicitly uncertain western Yunnan reconstruction and northern/central Andean
+cultivated regions. Source observations and annual production histories are unchanged.
+
+The actual 1746 runtime selection marks 329 potato cells versus 53 when these
+12 new claims are excluded. These are map-cell memberships, not farm acreage
+or the proportion of land cultivated. Each footprint has its own source and
+explanation of inferred extent and model date. China is not filled as one polity,
+and Spain's overseas empire is not inferred from Seville.
+
+The expanded desktop/phone Playwright script passed all 16 historical examples,
+including real source-panel clicks in Spain, coastal China, Germany and Peru
+at 1746. New unit coverage preserves date gates, species separation and exclusion
+from evidence-only/documented-activity views. The current catalogue contains
+135 sources and 448 regional records; the ledger contains 611 claims and 378
+shared memberships. Published atlas size is 14,971,610 bytes, within 15 MB.
+Documentation and the open `hynt-2ed` research notes were updated. The existing
+server remains running on port 8771; no restart is required.
+
+Final checks passed: **380 Python and 148 Node tests (528 total)**, Ruff,
+ESLint and whitespace validation. The five new source records and retained
+11 annual numerical series validate alongside the rebuilt sparse claims.
+
+## Earlier potato and chicken regional reach — 12 December 2026
+
+Added 29 source-linked regional availability hypotheses (14 potato, 15 chicken),
+using five additional references and the existing revised chicken synthesis.
+The catalogue now has 130 sources and 436 regional records, while the 109 direct
+observations and annual reports remain unchanged. The ledger has 599 claims and
+368 shared memberships. Published atlas size: 14,943,050 bytes, below 15 MB.
+
+Desktop and phone-sized Playwright checks passed real map shading/clicks and
+source details for Irish potatoes in 1700, Highland Scotland in 1775, southwest
+China in 1800 and southern British chickens in 300 BCE. The initial browser
+test reused the same document URL with hash-only navigation; independent example
+loads corrected that test setup and passed. The phone evidence panel was visually
+reviewed. New behavioural checks cover scenario boundaries, broader memberships,
+species separation, and exclusion from evidence-only and documented-activity views.
+
+The complete unit suites passed: **380 Python + 147 Node = 527 tests**.
+Ruff, ESLint and whitespace checks passed. Current documentation figures and the
+exported Beads snapshot were checked against the published files.
+
+These are bounded, retained availability hypotheses, not surveyed farm extents
+or annual production intervals. `hynt-2ed` remains open for the documented regional
+research gaps. The existing server remains running on port 8771.
+
+## Species journeys, annual activity and industrial cessation — 12 December 2026
+
+Completed the first `hynt-b5b` pass and children `hynt-ywy`, `hynt-jbn`, `hynt-urt`: 31 historical observations across all seven packages, twelve bounded vicinity hypotheses, crop/animal/process example buttons, source-bounded activity and inspectable ceased-process markers. The catalogue now contains 109 observations, 125 sources, 407 regional records and four cited connections; the ledger has 570 claims and 344 shared memberships. Source dates, reporting periods, country indices, uncertain contexts and actual operating eras are distinguished. [Methods, source roles and coverage](CROPS_LIVESTOCK_AND_ACTIVITY.md).
+
+The reviewed input retains 87,250 annual numerical values, compacted into 321 positive-presence phases in a 14,299-byte checksummed gzip sidecar. Missing/zero years break activity without proving permanent loss. Crop/livestock years cover available 1961-2024 reports; nine selected steel-country observations cover 2025. A normalized re-import reproduced byte-for-byte with canonical UTF-8/LF SHA-256 `65f1e8cc7d2c615ec51d6ee2ac73a096aaf8395f78e83b7ba7ea9ea9175cece8`; Git attributes preserve those bytes. Numerical values and shared country geometry stay outside the published viewer.
+
+**380 Python and 145 Node tests passed (525 total)**. Tests cover exact-day cessation, retained history, missing activity, species/manufacturing separation, annual phase compaction and missing/zero-year gaps, compressed hydration/checksum refusal, source import pins and the original coordinates of an island omitted by the coarse land mask. The source point is retained with an empty cell target, never moved to invented land. Ruff, ESLint, CSS formatting and whitespace checks passed; documentation figures and live Beads references were checked again.
+
+The complete expanded browser runner initially passed **26/28**. The two failures were addressed: the algebra journey's former endpoint was extended through the new 1247/1545 records; the H3 source-click test now pans its same representative geographic cell into uncovered map space when the caption/timeline overlaps it. Both scripts then passed sequentially, including all 36 H3/S2 configurations and 108 timing samples. All 28 registered scripts have passing results across the full run and targeted reruns; this is not a claim of one clean 28/28 full-run invocation. H3 browser figures and their desktop-measurement limits were refreshed.
+
+Further desktop/mobile reruns passed the crop/activity journey, Help and modern coverage. These cover real country-area clicks and citations, report expiry, share/reload, source-bounded closure, the distinction between Port Talbot and UK national output, New Zealand region-list centring from a world overview, and recovery from an activity view to separate modern mathematics availability. Visual review found a hovered map marker painting over its phone evidence panel; the panel stacking rule and an actual hit-test regression were added, and the complete crop/activity script was repeated. Screenshots of crop reports, grey markers and evidence panels were inspected.
+
+Published atlas size is 14,881,153 bytes, within the unchanged 15 MB budget. Documentation and the Beads snapshot are current. Follow-ups `hynt-2ed`, `hynt-1yl` and `hynt-72p` retain pre-1961, horse/camelid/territory and finer farm/industrial research limits. The user's existing server remains running on port 8771 for local review. These changes have not been published in this pass.
+
 ## Help, map key and release review — 12 December 2026
 
 Completed `hynt-f4x`: an accessible Help popup with quick start, evidence/inference and date explanations, keyboard/touch guidance, and a visual/text Map key. The header retains Help, Map key and About access on small phones; native dialogs support Escape, focus containment and return, scrolling and visible close buttons. Opening a guide pauses playback. The `?` shortcut does not intercept text entry. No automatic popup interrupts map browsing. README, behaviour notes and implementation documentation describe these controls.
@@ -83,7 +196,7 @@ Closed `hynt-m2u` with a measured decision: keep S2 primary. The development-onl
 **267 Python and 129 Node tests passed (396 total).** Ruff, ESLint and CSS formatting checks passed. The complete browser suite passed **20/20 in one sequential run**, including all three bug regressions and 36 desktop/mobile-sized H3/S2 configurations with three local timing samples each and 36 representative provenance clicks. Screenshots were inspected. Published `atlas/data` is unchanged; no H3 runtime dependency or experimental geometry is shipped. This does not certify real valley inference, physical phones, internet transfer performance or historical diffusion accuracy. At that verification checkpoint the work was local and uncommitted.
 
 <!-- FIGURES: current as of data revision 5f433377139a6eeaeacbdc894b70f8805b72c8b5; regenerate with `python -m pipeline.report_figures --write` -->
-> **Figures current as of `5f43337`** — Sparse spread claims: 206 · Shared cell sets: 143 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14749537 · Technology packages: 7 · Technology attestations: 78 · Polity entities: 1444 · Polity shapes: 13412
+> **Figures current as of `5f43337`** — Sparse spread claims: 755 · Shared cell sets: 386 · S2 land cells: 8412 · Era chunks: 17 · Packed era bytes: 10925000 · Published atlas bytes: 14975624 · Technology packages: 7 · Technology attestations: 118 · Polity entities: 1444 · Polity shapes: 13412
 
 ## American mathematics before 1771 — 23 November 2026
 

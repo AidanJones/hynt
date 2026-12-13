@@ -27,6 +27,9 @@ SCRIPTS = [
     'institutional_history_e2e.py',
     'production_provenance_e2e.py',
     'help_e2e.py',
+    'crop_activity_e2e.py',
+    'historical_farming_e2e.py',
+    'diffusion_e2e.py',
 ]
 
 failed = []

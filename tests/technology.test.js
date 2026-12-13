@@ -1,9 +1,9 @@
+import {technologyFixture} from './spread-fixture.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {visibleAttestations, visibleTransmissions} from '../atlas/technology.js';
 import {readState, serializeState} from '../atlas/state.js';
-const data = JSON.parse(readFileSync(new URL('../atlas/data/technologies.json', import.meta.url)));
+const data=technologyFixture();
 test('evidence accumulates without leaking future attestations', () => {
   assert.equal(visibleAttestations(data, -10000).length, 0);
   assert.equal(visibleAttestations(data, -9000, 'farming').length, 1);

@@ -7,7 +7,9 @@ export function wrapLongitude(longitude) {
   return ((longitude + 180) % 360 + 360) % 360 - 180;
 }
 
+const controllers = new WeakMap();
 export function cameraControls(map) {
+  if (controllers.has(map)) return controllers.get(map);
   const prepare = zoom => map.setRenderWorldCopies(renderWorldCopies(zoom, map.getContainer().clientWidth));
   const controls = {};
   for (const method of ['jumpTo', 'flyTo', 'fitBounds']) {
@@ -19,5 +21,6 @@ export function cameraControls(map) {
   }
   map.on('zoomend', () => prepare(map.getZoom()));
   map.on('resize', () => prepare(map.getZoom()));
+  controllers.set(map, controls);
   return controls;
 }
